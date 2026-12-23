@@ -5,7 +5,6 @@ from ..types.utils.cast_models import cast_models
 from ..types.utils.base_model import construct_lenient
 from ..types import CapabilitiesEnvelope
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -51,7 +50,7 @@ class CapabilitiesClient(BaseService):
     @cast_models
     def get(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[CapabilitiesEnvelope]:
+    ) -> CapabilitiesEnvelope:
         """
         Lists the social and ad networks this Peal server has switched on, with the API version it uses for each.
 
@@ -62,7 +61,7 @@ class CapabilitiesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CapabilitiesEnvelope]
+        CapabilitiesEnvelope
             Envelope wrapping live platform capabilities.
 
         Examples
@@ -90,9 +89,10 @@ class CapabilitiesClient(BaseService):
             .set_method("GET")
         )
 
-        response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        response, _, _ = self.send_request(serialized_request)
+        return _typing_cast(
+            CapabilitiesEnvelope,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -100,10 +100,6 @@ class CapabilitiesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CapabilitiesEnvelope, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -123,7 +119,7 @@ class RawCapabilitiesClient:
 
     def get(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[CapabilitiesEnvelope]]:
+    ) -> HttpResponse[CapabilitiesEnvelope]:
         data = CapabilitiesClient.get(self._client, request_options=request_options)
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -189,7 +185,7 @@ class AsyncRawCapabilitiesClient:
 
     async def get(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[CapabilitiesEnvelope]]:
+    ) -> HttpResponse[CapabilitiesEnvelope]:
         data = await AsyncCapabilitiesClient.get(
             self._client, request_options=request_options
         )

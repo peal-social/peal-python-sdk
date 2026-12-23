@@ -35,7 +35,6 @@ from ..requests.record_review_decision_input_params import (
 )
 from ..requests.create_review_batch_input_params import CreateReviewBatchInputParams
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -119,7 +118,7 @@ class ReviewsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreateReviewBatchResponse]:
+    ) -> CreateReviewBatchResponse:
         """
         Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
 
@@ -138,7 +137,7 @@ class ReviewsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreateReviewBatchResponse]
+        CreateReviewBatchResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -197,8 +196,9 @@ class ReviewsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreateReviewBatchResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -206,10 +206,6 @@ class ReviewsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CreateReviewBatchResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -221,7 +217,7 @@ class ReviewsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
 
@@ -240,7 +236,7 @@ class ReviewsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -296,8 +292,9 @@ class ReviewsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -305,10 +302,6 @@ class ReviewsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -320,7 +313,7 @@ class ReviewsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Turns off a client review link. Decisions already made are kept.
 
@@ -339,7 +332,7 @@ class ReviewsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -391,8 +384,9 @@ class ReviewsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -400,10 +394,6 @@ class ReviewsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -416,7 +406,7 @@ class ReviewsClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetReviewsResponse]:
+    ) -> GetReviewsResponse:
         """
         Returns review batches with how many posts have been decided.
 
@@ -439,7 +429,7 @@ class ReviewsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetReviewsResponse]
+        GetReviewsResponse
             Success
 
         Examples
@@ -482,8 +472,9 @@ class ReviewsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetReviewsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -491,10 +482,6 @@ class ReviewsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetReviewsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -519,7 +506,7 @@ class RawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateReviewBatchResponse]]:
+    ) -> HttpResponse[CreateReviewBatchResponse]:
         data = ReviewsClient.create_batch(
             self._client,
             input=input,
@@ -544,7 +531,7 @@ class RawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = ReviewsClient.record_decision(
             self._client,
             input=input,
@@ -569,7 +556,7 @@ class RawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = ReviewsClient.revoke_batch(
             self._client,
             input=input,
@@ -595,7 +582,7 @@ class RawReviewsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetReviewsResponse]]:
+    ) -> HttpResponse[GetReviewsResponse]:
         data = ReviewsClient.get(
             self._client,
             key,
@@ -927,7 +914,7 @@ class AsyncRawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateReviewBatchResponse]]:
+    ) -> HttpResponse[CreateReviewBatchResponse]:
         data = await AsyncReviewsClient.create_batch(
             self._client,
             input=input,
@@ -952,7 +939,7 @@ class AsyncRawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncReviewsClient.record_decision(
             self._client,
             input=input,
@@ -977,7 +964,7 @@ class AsyncRawReviewsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncReviewsClient.revoke_batch(
             self._client,
             input=input,
@@ -1003,7 +990,7 @@ class AsyncRawReviewsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetReviewsResponse]]:
+    ) -> HttpResponse[GetReviewsResponse]:
         data = await AsyncReviewsClient.get(
             self._client,
             key,

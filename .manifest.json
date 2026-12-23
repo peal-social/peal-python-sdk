@@ -52,7 +52,7 @@
         "methods": ["GET", "PUT", "DELETE", "HEAD", "OPTIONS"],
         "maxRetryAfterDelayMs": 60000
       },
-      "responseHeaders": true,
+      "responseHeaders": false,
       "multiTenant": false,
       "additionalConstructorParameters": [],
       "timeoutMs": 60000,
@@ -890,7 +890,6 @@
     "src/peal_social/types/utils/sentinel.py",
     ".env.example",
     "examples/.env.example",
-    "src/peal_social/net/transport/peal_response.py",
     "src/peal_social/net/sdk_config.py",
     ".github/workflows/ci.yml",
     "src/peal_social/workspaces/types/accept_invitation_forbidden_response.py",

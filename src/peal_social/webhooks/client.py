@@ -44,7 +44,6 @@ from ..requests.register_webhook_endpoint_input_params import (
     RegisterWebhookEndpointInputParams,
 )
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -139,7 +138,7 @@ class WebhooksClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[RegisterWebhookEndpointResponse]:
+    ) -> RegisterWebhookEndpointResponse:
         """
         Adds an HTTPS address that Peal calls when the events you choose happen.
 
@@ -158,7 +157,7 @@ class WebhooksClient(BaseService):
 
         Returns
         -------
-        PealResponse[RegisterWebhookEndpointResponse]
+        RegisterWebhookEndpointResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -220,8 +219,9 @@ class WebhooksClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            RegisterWebhookEndpointResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -229,10 +229,6 @@ class WebhooksClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(RegisterWebhookEndpointResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -244,7 +240,7 @@ class WebhooksClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Stops sending events to an address.
 
@@ -263,7 +259,7 @@ class WebhooksClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -315,8 +311,9 @@ class WebhooksClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -324,10 +321,6 @@ class WebhooksClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -338,7 +331,7 @@ class WebhooksClient(BaseService):
         delivery_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ReplayDeliveryWebhooksResponse]:
+    ) -> ReplayDeliveryWebhooksResponse:
         """
         Sends a failed webhook delivery again.
 
@@ -353,7 +346,7 @@ class WebhooksClient(BaseService):
 
         Returns
         -------
-        PealResponse[ReplayDeliveryWebhooksResponse]
+        ReplayDeliveryWebhooksResponse
             Success
 
         Examples
@@ -396,8 +389,9 @@ class WebhooksClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ReplayDeliveryWebhooksResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -405,10 +399,6 @@ class WebhooksClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ReplayDeliveryWebhooksResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -419,7 +409,7 @@ class WebhooksClient(BaseService):
         *,
         event_type: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[SendTestWebhooksResponse]:
+    ) -> SendTestWebhooksResponse:
         """
         Sends a signed test event to a webhook.
 
@@ -434,7 +424,7 @@ class WebhooksClient(BaseService):
 
         Returns
         -------
-        PealResponse[SendTestWebhooksResponse]
+        SendTestWebhooksResponse
             Success
 
         Examples
@@ -486,8 +476,9 @@ class WebhooksClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            SendTestWebhooksResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -495,10 +486,6 @@ class WebhooksClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(SendTestWebhooksResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -511,7 +498,7 @@ class WebhooksClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ListWebhooksResponse]:
+    ) -> ListWebhooksResponse:
         """
         Lists active webhook endpoints with their URL, events and creation time. Signing secrets are never returned. Requires an owner; API keys need the `workspace:write` scope.
 
@@ -534,7 +521,7 @@ class WebhooksClient(BaseService):
 
         Returns
         -------
-        PealResponse[ListWebhooksResponse]
+        ListWebhooksResponse
             Success
 
         Examples
@@ -577,8 +564,9 @@ class WebhooksClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ListWebhooksResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -586,10 +574,6 @@ class WebhooksClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ListWebhooksResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -614,7 +598,7 @@ class RawWebhooksClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[RegisterWebhookEndpointResponse]]:
+    ) -> HttpResponse[RegisterWebhookEndpointResponse]:
         data = WebhooksClient.register(
             self._client,
             input=input,
@@ -639,7 +623,7 @@ class RawWebhooksClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WebhooksClient.revoke(
             self._client,
             input=input,
@@ -663,7 +647,7 @@ class RawWebhooksClient:
         delivery_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ReplayDeliveryWebhooksResponse]]:
+    ) -> HttpResponse[ReplayDeliveryWebhooksResponse]:
         data = WebhooksClient.replay_delivery(
             self._client, endpoint_id, delivery_id, request_options=request_options
         )
@@ -675,7 +659,7 @@ class RawWebhooksClient:
         *,
         event_type: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[SendTestWebhooksResponse]]:
+    ) -> HttpResponse[SendTestWebhooksResponse]:
         data = WebhooksClient.send_test(
             self._client,
             endpoint_id,
@@ -698,7 +682,7 @@ class RawWebhooksClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ListWebhooksResponse]]:
+    ) -> HttpResponse[ListWebhooksResponse]:
         data = WebhooksClient.list(
             self._client,
             key,
@@ -1066,7 +1050,7 @@ class AsyncRawWebhooksClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[RegisterWebhookEndpointResponse]]:
+    ) -> HttpResponse[RegisterWebhookEndpointResponse]:
         data = await AsyncWebhooksClient.register(
             self._client,
             input=input,
@@ -1091,7 +1075,7 @@ class AsyncRawWebhooksClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWebhooksClient.revoke(
             self._client,
             input=input,
@@ -1115,7 +1099,7 @@ class AsyncRawWebhooksClient:
         delivery_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ReplayDeliveryWebhooksResponse]]:
+    ) -> HttpResponse[ReplayDeliveryWebhooksResponse]:
         data = await AsyncWebhooksClient.replay_delivery(
             self._client, endpoint_id, delivery_id, request_options=request_options
         )
@@ -1127,7 +1111,7 @@ class AsyncRawWebhooksClient:
         *,
         event_type: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[SendTestWebhooksResponse]]:
+    ) -> HttpResponse[SendTestWebhooksResponse]:
         data = await AsyncWebhooksClient.send_test(
             self._client,
             endpoint_id,
@@ -1150,7 +1134,7 @@ class AsyncRawWebhooksClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ListWebhooksResponse]]:
+    ) -> HttpResponse[ListWebhooksResponse]:
         data = await AsyncWebhooksClient.list(
             self._client,
             key,

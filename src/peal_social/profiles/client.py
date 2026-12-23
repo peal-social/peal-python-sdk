@@ -20,7 +20,6 @@ from ..types import (
     UpsertProfileBody,
 )
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -104,7 +103,7 @@ class ProfilesClient(BaseService):
         external_id: Optional[str] = SENTINEL,
         limit: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ListProfilesResponse]:
+    ) -> ListProfilesResponse:
         """
         Lists the customer profiles in your workspace. Filter by `externalId` to find one by your own ID.
 
@@ -121,7 +120,7 @@ class ProfilesClient(BaseService):
 
         Returns
         -------
-        PealResponse[ListProfilesResponse]
+        ListProfilesResponse
             Success
 
         Examples
@@ -165,8 +164,9 @@ class ProfilesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ListProfilesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -174,10 +174,6 @@ class ProfilesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ListProfilesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -190,7 +186,7 @@ class ProfilesClient(BaseService):
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreateProfilesResponse]:
+    ) -> CreateProfilesResponse:
         """
         Creates a profile that groups one customer's accounts. To create or update in one call, use the upsert endpoint.
 
@@ -209,7 +205,7 @@ class ProfilesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreateProfilesResponse]
+        CreateProfilesResponse
             Success
 
         Examples
@@ -261,8 +257,9 @@ class ProfilesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreateProfilesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -271,16 +268,12 @@ class ProfilesClient(BaseService):
                     else construct_lenient(CreateProfilesResponse, response)
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
     def get(
         self, profile_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[GetProfilesResponse]:
+    ) -> GetProfilesResponse:
         """
         Returns one customer profile.
 
@@ -293,7 +286,7 @@ class ProfilesClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetProfilesResponse]
+        GetProfilesResponse
             Success
 
         Examples
@@ -331,8 +324,9 @@ class ProfilesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetProfilesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -340,10 +334,6 @@ class ProfilesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetProfilesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -356,7 +346,7 @@ class ProfilesClient(BaseService):
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[UpsertByExternalIdProfilesResponse]:
+    ) -> UpsertByExternalIdProfilesResponse:
         """
         Creates a profile for your own customer ID, or updates it if it already exists. You can call it as often as you like.
 
@@ -375,7 +365,7 @@ class ProfilesClient(BaseService):
 
         Returns
         -------
-        PealResponse[UpsertByExternalIdProfilesResponse]
+        UpsertByExternalIdProfilesResponse
             Success
 
         Examples
@@ -429,8 +419,9 @@ class ProfilesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            UpsertByExternalIdProfilesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -438,10 +429,6 @@ class ProfilesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(UpsertByExternalIdProfilesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -466,7 +453,7 @@ class RawProfilesClient:
         external_id: Optional[str] = SENTINEL,
         limit: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ListProfilesResponse]]:
+    ) -> HttpResponse[ListProfilesResponse]:
         data = ProfilesClient.list(
             self._client,
             **dict[str, Any](
@@ -492,7 +479,7 @@ class RawProfilesClient:
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateProfilesResponse]]:
+    ) -> HttpResponse[CreateProfilesResponse]:
         data = ProfilesClient.create(
             self._client,
             display_name=display_name,
@@ -510,7 +497,7 @@ class RawProfilesClient:
 
     def get(
         self, profile_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetProfilesResponse]]:
+    ) -> HttpResponse[GetProfilesResponse]:
         data = ProfilesClient.get(
             self._client, profile_id, request_options=request_options
         )
@@ -524,7 +511,7 @@ class RawProfilesClient:
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[UpsertByExternalIdProfilesResponse]]:
+    ) -> HttpResponse[UpsertByExternalIdProfilesResponse]:
         data = ProfilesClient.upsert_by_external_id(
             self._client,
             external_id,
@@ -800,7 +787,7 @@ class AsyncRawProfilesClient:
         external_id: Optional[str] = SENTINEL,
         limit: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ListProfilesResponse]]:
+    ) -> HttpResponse[ListProfilesResponse]:
         data = await AsyncProfilesClient.list(
             self._client,
             **dict[str, Any](
@@ -826,7 +813,7 @@ class AsyncRawProfilesClient:
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateProfilesResponse]]:
+    ) -> HttpResponse[CreateProfilesResponse]:
         data = await AsyncProfilesClient.create(
             self._client,
             display_name=display_name,
@@ -844,7 +831,7 @@ class AsyncRawProfilesClient:
 
     async def get(
         self, profile_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetProfilesResponse]]:
+    ) -> HttpResponse[GetProfilesResponse]:
         data = await AsyncProfilesClient.get(
             self._client, profile_id, request_options=request_options
         )
@@ -858,7 +845,7 @@ class AsyncRawProfilesClient:
         metadata: Optional[dict] = SENTINEL,
         time_zone: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[UpsertByExternalIdProfilesResponse]]:
+    ) -> HttpResponse[UpsertByExternalIdProfilesResponse]:
         data = await AsyncProfilesClient.upsert_by_external_id(
             self._client,
             external_id,
