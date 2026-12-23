@@ -21,7 +21,6 @@ from ..types import (
     SocialPlatform,
 )
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -100,7 +99,7 @@ class ConnectSessionsClient(BaseService):
         scopes: Optional[List[str]] = SENTINEL,
         ttl_seconds: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreateConnectSessionsResponse]:
+    ) -> CreateConnectSessionsResponse:
         """
         Creates a link where one of your customers can connect a social account. It covers one platform and works once.
 
@@ -126,7 +125,7 @@ class ConnectSessionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreateConnectSessionsResponse]
+        CreateConnectSessionsResponse
             Success
 
         Examples
@@ -185,8 +184,9 @@ class ConnectSessionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreateConnectSessionsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -195,16 +195,12 @@ class ConnectSessionsClient(BaseService):
                     else construct_lenient(CreateConnectSessionsResponse, response)
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
     def get(
         self, session_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[GetConnectSessionsResponse]:
+    ) -> GetConnectSessionsResponse:
         """
         Returns a connect session's status, so you can tell whether the customer finished.
 
@@ -217,7 +213,7 @@ class ConnectSessionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetConnectSessionsResponse]
+        GetConnectSessionsResponse
             Success
 
         Examples
@@ -255,8 +251,9 @@ class ConnectSessionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetConnectSessionsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -264,10 +261,6 @@ class ConnectSessionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetConnectSessionsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -278,7 +271,7 @@ class ConnectSessionsClient(BaseService):
         *,
         selected_account_ids: List[str],
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[FinalizeConnectSessionsResponse]:
+    ) -> FinalizeConnectSessionsResponse:
         """
         Completes a session by choosing which connected accounts to keep. The accounts have to be connected first.
 
@@ -293,7 +286,7 @@ class ConnectSessionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[FinalizeConnectSessionsResponse]
+        FinalizeConnectSessionsResponse
             Success
 
         Examples
@@ -341,8 +334,9 @@ class ConnectSessionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            FinalizeConnectSessionsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -350,10 +344,6 @@ class ConnectSessionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(FinalizeConnectSessionsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -384,7 +374,7 @@ class RawConnectSessionsClient:
         scopes: Optional[List[str]] = SENTINEL,
         ttl_seconds: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateConnectSessionsResponse]]:
+    ) -> HttpResponse[CreateConnectSessionsResponse]:
         data = ConnectSessionsClient.create(
             self._client,
             platform=platform,
@@ -408,7 +398,7 @@ class RawConnectSessionsClient:
 
     def get(
         self, session_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetConnectSessionsResponse]]:
+    ) -> HttpResponse[GetConnectSessionsResponse]:
         data = ConnectSessionsClient.get(
             self._client, session_id, request_options=request_options
         )
@@ -420,7 +410,7 @@ class RawConnectSessionsClient:
         *,
         selected_account_ids: List[str],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[FinalizeConnectSessionsResponse]]:
+    ) -> HttpResponse[FinalizeConnectSessionsResponse]:
         data = ConnectSessionsClient.finalize(
             self._client,
             session_id,
@@ -640,7 +630,7 @@ class AsyncRawConnectSessionsClient:
         scopes: Optional[List[str]] = SENTINEL,
         ttl_seconds: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateConnectSessionsResponse]]:
+    ) -> HttpResponse[CreateConnectSessionsResponse]:
         data = await AsyncConnectSessionsClient.create(
             self._client,
             platform=platform,
@@ -664,7 +654,7 @@ class AsyncRawConnectSessionsClient:
 
     async def get(
         self, session_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetConnectSessionsResponse]]:
+    ) -> HttpResponse[GetConnectSessionsResponse]:
         data = await AsyncConnectSessionsClient.get(
             self._client, session_id, request_options=request_options
         )
@@ -676,7 +666,7 @@ class AsyncRawConnectSessionsClient:
         *,
         selected_account_ids: List[str],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[FinalizeConnectSessionsResponse]]:
+    ) -> HttpResponse[FinalizeConnectSessionsResponse]:
         data = await AsyncConnectSessionsClient.finalize(
             self._client,
             session_id,

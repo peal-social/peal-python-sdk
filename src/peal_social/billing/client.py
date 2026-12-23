@@ -51,7 +51,6 @@ from ..requests.remove_payment_method_input_params import RemovePaymentMethodInp
 from ..requests.configure_x_guardrail_input_params import ConfigureXGuardrailInputParams
 from ..requests.cancel_subscription_input_params import CancelSubscriptionInputParams
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -146,7 +145,7 @@ class BillingClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Cancels the workspace's plan. Set `cancelImmediately` to `false` to keep it until the end of the paid period.
 
@@ -165,7 +164,7 @@ class BillingClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -217,8 +216,9 @@ class BillingClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -226,10 +226,6 @@ class BillingClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -241,7 +237,7 @@ class BillingClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
 
@@ -260,7 +256,7 @@ class BillingClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -313,8 +309,9 @@ class BillingClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -322,10 +319,6 @@ class BillingClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -337,7 +330,7 @@ class BillingClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Deletes the workspace's saved card. Cancel an active subscription first.
 
@@ -356,7 +349,7 @@ class BillingClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -407,8 +400,9 @@ class BillingClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -417,16 +411,12 @@ class BillingClient(BaseService):
                     else construct_lenient(CommandReceipt, response)
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
     def get_usage(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[GetUsageBillingResponse]:
+    ) -> GetUsageBillingResponse:
         """
         Returns the plan, connected accounts, posts published this month, and failed webhook deliveries.
 
@@ -437,7 +427,7 @@ class BillingClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetUsageBillingResponse]
+        GetUsageBillingResponse
             Success
 
         Examples
@@ -472,8 +462,9 @@ class BillingClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetUsageBillingResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -481,10 +472,6 @@ class BillingClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetUsageBillingResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -497,7 +484,7 @@ class BillingClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetEntitlementsBillingResponse]:
+    ) -> GetEntitlementsBillingResponse:
         """
         Returns the workspace's plan, its limits, and X usage this month.
 
@@ -520,7 +507,7 @@ class BillingClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetEntitlementsBillingResponse]
+        GetEntitlementsBillingResponse
             Success
 
         Examples
@@ -565,8 +552,9 @@ class BillingClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetEntitlementsBillingResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -574,10 +562,6 @@ class BillingClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetEntitlementsBillingResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -602,7 +586,7 @@ class RawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = BillingClient.cancel_subscription(
             self._client,
             input=input,
@@ -627,7 +611,7 @@ class RawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = BillingClient.configure_x_guardrail(
             self._client,
             input=input,
@@ -652,7 +636,7 @@ class RawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = BillingClient.remove_payment_method(
             self._client,
             input=input,
@@ -672,7 +656,7 @@ class RawBillingClient:
 
     def get_usage(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetUsageBillingResponse]]:
+    ) -> HttpResponse[GetUsageBillingResponse]:
         data = BillingClient.get_usage(self._client, request_options=request_options)
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -684,7 +668,7 @@ class RawBillingClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetEntitlementsBillingResponse]]:
+    ) -> HttpResponse[GetEntitlementsBillingResponse]:
         data = BillingClient.get_entitlements(
             self._client,
             key,
@@ -1040,7 +1024,7 @@ class AsyncRawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncBillingClient.cancel_subscription(
             self._client,
             input=input,
@@ -1065,7 +1049,7 @@ class AsyncRawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncBillingClient.configure_x_guardrail(
             self._client,
             input=input,
@@ -1090,7 +1074,7 @@ class AsyncRawBillingClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncBillingClient.remove_payment_method(
             self._client,
             input=input,
@@ -1110,7 +1094,7 @@ class AsyncRawBillingClient:
 
     async def get_usage(
         self, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetUsageBillingResponse]]:
+    ) -> HttpResponse[GetUsageBillingResponse]:
         data = await AsyncBillingClient.get_usage(
             self._client, request_options=request_options
         )
@@ -1124,7 +1108,7 @@ class AsyncRawBillingClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetEntitlementsBillingResponse]]:
+    ) -> HttpResponse[GetEntitlementsBillingResponse]:
         data = await AsyncBillingClient.get_entitlements(
             self._client,
             key,

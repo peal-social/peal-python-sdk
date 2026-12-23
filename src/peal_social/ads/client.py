@@ -94,7 +94,6 @@ from ..requests.approve_ad_change_input_params import ApproveAdChangeInputParams
 from ..net.transport.stream import Stream, iter_stream_events
 from ..net.transport.serializer import Serializer
 from ..net.transport.response import deserialize_sse_event
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -266,7 +265,7 @@ class AdsClient(BaseService):
         current_daily_budget_minor_units: Optional[int] = SENTINEL,
         proposed_daily_budget_minor_units: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ProposeChangeSheetAdsResponse]:
+    ) -> ProposeChangeSheetAdsResponse:
         """
         Proposes an ad change that waits for an owner's approval. A budget change of more than 50% is refused by default, and more than 20% adds a warning.
 
@@ -302,7 +301,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ProposeChangeSheetAdsResponse]
+        ProposeChangeSheetAdsResponse
             Success
 
         Examples
@@ -371,8 +370,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ProposeChangeSheetAdsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -381,16 +381,12 @@ class AdsClient(BaseService):
                     else construct_lenient(ProposeChangeSheetAdsResponse, response)
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
     def get_change_sheet(
         self, change_sheet_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[GetChangeSheetAdsResponse]:
+    ) -> GetChangeSheetAdsResponse:
         """
         Returns a proposed ad change and its status.
 
@@ -403,7 +399,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetChangeSheetAdsResponse]
+        GetChangeSheetAdsResponse
             Success
 
         Examples
@@ -443,8 +439,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetChangeSheetAdsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -452,10 +449,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetChangeSheetAdsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -467,7 +460,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Approves a proposed ad change. Peal checks it against the account's limits, applies it, and confirms it on the ad network.
 
@@ -486,7 +479,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -542,8 +535,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -551,10 +545,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -566,7 +556,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Allows or blocks approved changes on an ad account, and sets its daily cap and monthly ceiling.
 
@@ -585,7 +575,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -642,8 +632,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -651,10 +642,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -666,7 +653,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ConnectAdAccountResponse]:
+    ) -> ConnectAdAccountResponse:
         """
         Adds an ad account, which starts as read-only. The Peal app calls this for you after sign-in on the ad network.
 
@@ -685,7 +672,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ConnectAdAccountResponse]
+        ConnectAdAccountResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -742,8 +729,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ConnectAdAccountResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -751,10 +739,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ConnectAdAccountResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -766,7 +750,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Disconnects an ad account and deletes its stored access.
 
@@ -785,7 +769,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -837,8 +821,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -846,10 +831,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -861,7 +842,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ProposeAdChangeResponse]:
+    ) -> ProposeAdChangeResponse:
         """
         Creates a Change Sheet that waits for an owner's approval. Nothing changes on the ad network until then.
 
@@ -880,7 +861,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ProposeAdChangeResponse]
+        ProposeAdChangeResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -945,8 +926,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ProposeAdChangeResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -954,10 +936,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ProposeAdChangeResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -969,7 +947,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Rejects a proposed ad change, with a reason.
 
@@ -988,7 +966,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -1041,8 +1019,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1050,10 +1029,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1065,7 +1040,7 @@ class AdsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Restores the value from before a verified change.
 
@@ -1084,7 +1059,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -1138,8 +1113,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1147,10 +1123,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1163,7 +1135,7 @@ class AdsClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetAdsResponse]:
+    ) -> GetAdsResponse:
         """
         Returns connected ad accounts, campaigns, and proposed changes.
 
@@ -1186,7 +1158,7 @@ class AdsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetAdsResponse]
+        GetAdsResponse
             Success
 
         Examples
@@ -1229,8 +1201,9 @@ class AdsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetAdsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1238,10 +1211,6 @@ class AdsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetAdsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1345,7 +1314,7 @@ class RawAdsClient:
         current_daily_budget_minor_units: Optional[int] = SENTINEL,
         proposed_daily_budget_minor_units: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ProposeChangeSheetAdsResponse]]:
+    ) -> HttpResponse[ProposeChangeSheetAdsResponse]:
         data = AdsClient.propose_change_sheet(
             self._client,
             ad_account_id=ad_account_id,
@@ -1373,7 +1342,7 @@ class RawAdsClient:
 
     def get_change_sheet(
         self, change_sheet_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetChangeSheetAdsResponse]]:
+    ) -> HttpResponse[GetChangeSheetAdsResponse]:
         data = AdsClient.get_change_sheet(
             self._client, change_sheet_id, request_options=request_options
         )
@@ -1386,7 +1355,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = AdsClient.approve_change(
             self._client,
             input=input,
@@ -1411,7 +1380,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = AdsClient.configure_writes(
             self._client,
             input=input,
@@ -1436,7 +1405,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectAdAccountResponse]]:
+    ) -> HttpResponse[ConnectAdAccountResponse]:
         data = AdsClient.connect_account(
             self._client,
             input=input,
@@ -1461,7 +1430,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = AdsClient.disconnect_account(
             self._client,
             input=input,
@@ -1486,7 +1455,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ProposeAdChangeResponse]]:
+    ) -> HttpResponse[ProposeAdChangeResponse]:
         data = AdsClient.propose_change(
             self._client,
             input=input,
@@ -1511,7 +1480,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = AdsClient.reject_change(
             self._client,
             input=input,
@@ -1536,7 +1505,7 @@ class RawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = AdsClient.rollback_change(
             self._client,
             input=input,
@@ -1562,7 +1531,7 @@ class RawAdsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetAdsResponse]]:
+    ) -> HttpResponse[GetAdsResponse]:
         data = AdsClient.get(
             self._client,
             key,
@@ -2406,7 +2375,7 @@ class AsyncRawAdsClient:
         current_daily_budget_minor_units: Optional[int] = SENTINEL,
         proposed_daily_budget_minor_units: Optional[int] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ProposeChangeSheetAdsResponse]]:
+    ) -> HttpResponse[ProposeChangeSheetAdsResponse]:
         data = await AsyncAdsClient.propose_change_sheet(
             self._client,
             ad_account_id=ad_account_id,
@@ -2434,7 +2403,7 @@ class AsyncRawAdsClient:
 
     async def get_change_sheet(
         self, change_sheet_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[GetChangeSheetAdsResponse]]:
+    ) -> HttpResponse[GetChangeSheetAdsResponse]:
         data = await AsyncAdsClient.get_change_sheet(
             self._client, change_sheet_id, request_options=request_options
         )
@@ -2447,7 +2416,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncAdsClient.approve_change(
             self._client,
             input=input,
@@ -2472,7 +2441,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncAdsClient.configure_writes(
             self._client,
             input=input,
@@ -2497,7 +2466,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectAdAccountResponse]]:
+    ) -> HttpResponse[ConnectAdAccountResponse]:
         data = await AsyncAdsClient.connect_account(
             self._client,
             input=input,
@@ -2522,7 +2491,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncAdsClient.disconnect_account(
             self._client,
             input=input,
@@ -2547,7 +2516,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ProposeAdChangeResponse]]:
+    ) -> HttpResponse[ProposeAdChangeResponse]:
         data = await AsyncAdsClient.propose_change(
             self._client,
             input=input,
@@ -2572,7 +2541,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncAdsClient.reject_change(
             self._client,
             input=input,
@@ -2597,7 +2566,7 @@ class AsyncRawAdsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncAdsClient.rollback_change(
             self._client,
             input=input,
@@ -2623,7 +2592,7 @@ class AsyncRawAdsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetAdsResponse]]:
+    ) -> HttpResponse[GetAdsResponse]:
         data = await AsyncAdsClient.get(
             self._client,
             key,

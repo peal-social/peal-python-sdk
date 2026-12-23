@@ -22,7 +22,6 @@ from ..types import (
     PaidAdsAnalyticsResponse,
 )
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.transport.api_error import ApiError
 from ..net.sdk_config import should_validate_response
@@ -120,7 +119,7 @@ class AnalyticsClient(BaseService):
         platform: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[OrganicAccountsAnalyticsResponse]:
+    ) -> OrganicAccountsAnalyticsResponse:
         """
         Returns followers and totals for each account. A metric the network doesn't provide is `null`.
 
@@ -141,7 +140,7 @@ class AnalyticsClient(BaseService):
 
         Returns
         -------
-        PealResponse[OrganicAccountsAnalyticsResponse]
+        OrganicAccountsAnalyticsResponse
             Strictly organic account-level analytics snapshots.
 
         Examples
@@ -195,8 +194,9 @@ class AnalyticsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            OrganicAccountsAnalyticsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -204,10 +204,6 @@ class AnalyticsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(OrganicAccountsAnalyticsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -221,7 +217,7 @@ class AnalyticsClient(BaseService):
         network: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[PaidAdsAnalyticsResponse]:
+    ) -> PaidAdsAnalyticsResponse:
         """
         Returns daily ad results. Amounts are in the ad account's currency, in its smallest unit.
 
@@ -242,7 +238,7 @@ class AnalyticsClient(BaseService):
 
         Returns
         -------
-        PealResponse[PaidAdsAnalyticsResponse]
+        PaidAdsAnalyticsResponse
             Strictly paid ad campaign/adset/ad daily metrics (requires `ads:read` scope).
 
         Examples
@@ -296,8 +292,9 @@ class AnalyticsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            PaidAdsAnalyticsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -305,10 +302,6 @@ class AnalyticsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(PaidAdsAnalyticsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -322,7 +315,7 @@ class AnalyticsClient(BaseService):
         profile_id: Optional[str] = SENTINEL,
         since: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetDeltaAnalyticsResponse]:
+    ) -> GetDeltaAnalyticsResponse:
         """
         Returns rows added or updated since a cursor. Leave out `since` to start from the beginning. Without the `ads:read` scope, ad results are left out.
 
@@ -343,7 +336,7 @@ class AnalyticsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetDeltaAnalyticsResponse]
+        GetDeltaAnalyticsResponse
             Success
 
         Examples
@@ -399,8 +392,9 @@ class AnalyticsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetDeltaAnalyticsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -408,10 +402,6 @@ class AnalyticsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetDeltaAnalyticsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -425,9 +415,7 @@ class AnalyticsClient(BaseService):
         platform: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[
-        Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
-    ]:
+    ) -> Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]:
         """
         Returns results for each post. A metric the network doesn't provide is `null`. While a new account's history loads, the response is `202`.
 
@@ -448,7 +436,7 @@ class AnalyticsClient(BaseService):
 
         Returns
         -------
-        PealResponse[typing.Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]]
+        typing.Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
             Strictly organic post-level analytics snapshots (unavailable metrics are null).
 
         Examples
@@ -503,16 +491,18 @@ class AnalyticsClient(BaseService):
 
         response, status, _ = self.send_request(serialized_request)
         if status in {200, 202} and response in (b"", ""):
-            return PealResponse(
-                data=None,
-                raw=self._last_response.raw,
-                metadata=PealMetadata(
-                    headers=self._last_response.headers, status_code=status
-                ),
+            return _typing_cast(
+                Union[
+                    OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse
+                ],
+                None,
             )
         if status == 200:
-            return PealResponse(
-                data=(
+            return _typing_cast(
+                Union[
+                    OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse
+                ],
+                (
                     None
                     if response in (b"", "")
                     else (
@@ -523,14 +513,13 @@ class AnalyticsClient(BaseService):
                         )
                     )
                 ),
-                raw=self._last_response.raw,
-                metadata=PealMetadata(
-                    headers=self._last_response.headers, status_code=status
-                ),
             )
         if status == 202:
-            return PealResponse(
-                data=(
+            return _typing_cast(
+                Union[
+                    OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse
+                ],
+                (
                     None
                     if response in (b"", "")
                     else (
@@ -541,14 +530,8 @@ class AnalyticsClient(BaseService):
                         )
                     )
                 ),
-                raw=self._last_response.raw,
-                metadata=PealMetadata(
-                    headers=self._last_response.headers, status_code=status
-                ),
             )
-        raise ApiError(
-            "Error on deserializing the response.", status_code=status, body=response
-        )
+        raise ApiError("Error on deserializing the response.", status, response)
 
     @cast_models
     def get(
@@ -559,7 +542,7 @@ class AnalyticsClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetAnalyticsResponse]:
+    ) -> GetAnalyticsResponse:
         """
         Returns post results and ad results for the workspace, kept separate.
 
@@ -582,7 +565,7 @@ class AnalyticsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetAnalyticsResponse]
+        GetAnalyticsResponse
             Success
 
         Examples
@@ -625,8 +608,9 @@ class AnalyticsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetAnalyticsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -634,10 +618,6 @@ class AnalyticsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetAnalyticsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -664,7 +644,7 @@ class RawAnalyticsClient:
         platform: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[OrganicAccountsAnalyticsResponse]]:
+    ) -> HttpResponse[OrganicAccountsAnalyticsResponse]:
         data = AnalyticsClient.list_account_metrics(
             self._client,
             **dict[str, Any](
@@ -693,7 +673,7 @@ class RawAnalyticsClient:
         network: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[PaidAdsAnalyticsResponse]]:
+    ) -> HttpResponse[PaidAdsAnalyticsResponse]:
         data = AnalyticsClient.list_paid_ad_metrics(
             self._client,
             **dict[str, Any](
@@ -722,7 +702,7 @@ class RawAnalyticsClient:
         profile_id: Optional[str] = SENTINEL,
         since: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetDeltaAnalyticsResponse]]:
+    ) -> HttpResponse[GetDeltaAnalyticsResponse]:
         data = AnalyticsClient.get_delta(
             self._client,
             **dict[str, Any](
@@ -752,9 +732,7 @@ class RawAnalyticsClient:
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[
-        PealResponse[
-            Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
-        ]
+        Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
     ]:
         data = AnalyticsClient.list_post_metrics(
             self._client,
@@ -783,7 +761,7 @@ class RawAnalyticsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetAnalyticsResponse]]:
+    ) -> HttpResponse[GetAnalyticsResponse]:
         data = AnalyticsClient.get(
             self._client,
             key,
@@ -1202,7 +1180,7 @@ class AsyncRawAnalyticsClient:
         platform: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[OrganicAccountsAnalyticsResponse]]:
+    ) -> HttpResponse[OrganicAccountsAnalyticsResponse]:
         data = await AsyncAnalyticsClient.list_account_metrics(
             self._client,
             **dict[str, Any](
@@ -1231,7 +1209,7 @@ class AsyncRawAnalyticsClient:
         network: Optional[str] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[PaidAdsAnalyticsResponse]]:
+    ) -> HttpResponse[PaidAdsAnalyticsResponse]:
         data = await AsyncAnalyticsClient.list_paid_ad_metrics(
             self._client,
             **dict[str, Any](
@@ -1260,7 +1238,7 @@ class AsyncRawAnalyticsClient:
         profile_id: Optional[str] = SENTINEL,
         since: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetDeltaAnalyticsResponse]]:
+    ) -> HttpResponse[GetDeltaAnalyticsResponse]:
         data = await AsyncAnalyticsClient.get_delta(
             self._client,
             **dict[str, Any](
@@ -1290,9 +1268,7 @@ class AsyncRawAnalyticsClient:
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[
-        PealResponse[
-            Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
-        ]
+        Union[OrganicPostsAnalyticsReadyResponse, AnalyticsBackfillPendingResponse]
     ]:
         data = await AsyncAnalyticsClient.list_post_metrics(
             self._client,
@@ -1321,7 +1297,7 @@ class AsyncRawAnalyticsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetAnalyticsResponse]]:
+    ) -> HttpResponse[GetAnalyticsResponse]:
         data = await AsyncAnalyticsClient.get(
             self._client,
             key,

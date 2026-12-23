@@ -77,7 +77,6 @@ from ..requests.connect_social_account_input_params import (
 from ..net.transport.stream import Stream, iter_stream_events
 from ..net.transport.serializer import Serializer
 from ..net.transport.response import deserialize_sse_event
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -209,7 +208,7 @@ class ConnectionsClient(BaseService):
         profile_id: Optional[str] = SENTINEL,
         service_url: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ConnectBlueskyAppPasswordConnectionsResponse]:
+    ) -> ConnectBlueskyAppPasswordConnectionsResponse:
         """
         Connects a Bluesky account with its handle and an app password. Peal stores the password encrypted.
 
@@ -228,7 +227,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ConnectBlueskyAppPasswordConnectionsResponse]
+        ConnectBlueskyAppPasswordConnectionsResponse
             Success
 
         Examples
@@ -285,8 +284,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ConnectBlueskyAppPasswordConnectionsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -299,10 +299,6 @@ class ConnectionsClient(BaseService):
                     )
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
@@ -313,7 +309,7 @@ class ConnectionsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ConnectSocialAccountResponse]:
+    ) -> ConnectSocialAccountResponse:
         """
         Adds a social account. The Peal app calls this for you after sign-in on the network. To connect accounts from your own product, use connect sessions.
 
@@ -332,7 +328,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ConnectSocialAccountResponse]
+        ConnectSocialAccountResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -391,8 +387,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ConnectSocialAccountResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -400,10 +397,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ConnectSocialAccountResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -415,7 +408,7 @@ class ConnectionsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreateConnectLinkResponse]:
+    ) -> CreateConnectLinkResponse:
         """
         Creates a link where a client can connect their accounts to your workspace without a Peal login.
 
@@ -434,7 +427,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreateConnectLinkResponse]
+        CreateConnectLinkResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -499,8 +492,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreateConnectLinkResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -508,10 +502,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CreateConnectLinkResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -523,7 +513,7 @@ class ConnectionsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Disconnects a social account and deletes its stored access. Posts that are already live stay up.
 
@@ -542,7 +532,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -594,8 +584,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -603,10 +594,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -618,7 +605,7 @@ class ConnectionsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Turns off a client connect link. Accounts it already connected stay connected.
 
@@ -637,7 +624,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -689,8 +676,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -698,10 +686,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -713,7 +697,7 @@ class ConnectionsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Turns stats on or off for one X account. X charges $0.005 for each read, so they're off by default.
 
@@ -732,7 +716,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -785,8 +769,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -794,10 +779,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -810,7 +791,7 @@ class ConnectionsClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetConnectionsResponse]:
+    ) -> GetConnectionsResponse:
         """
         Returns connected social accounts with their status, and active client connect links.
 
@@ -833,7 +814,7 @@ class ConnectionsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetConnectionsResponse]
+        GetConnectionsResponse
             Success
 
         Examples
@@ -876,8 +857,9 @@ class ConnectionsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetConnectionsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -885,10 +867,6 @@ class ConnectionsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetConnectionsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -987,7 +965,7 @@ class RawConnectionsClient:
         profile_id: Optional[str] = SENTINEL,
         service_url: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectBlueskyAppPasswordConnectionsResponse]]:
+    ) -> HttpResponse[ConnectBlueskyAppPasswordConnectionsResponse]:
         data = ConnectionsClient.connect_bluesky_app_password(
             self._client,
             app_password=app_password,
@@ -1013,7 +991,7 @@ class RawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectSocialAccountResponse]]:
+    ) -> HttpResponse[ConnectSocialAccountResponse]:
         data = ConnectionsClient.connect(
             self._client,
             input=input,
@@ -1038,7 +1016,7 @@ class RawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateConnectLinkResponse]]:
+    ) -> HttpResponse[CreateConnectLinkResponse]:
         data = ConnectionsClient.create_connect_link(
             self._client,
             input=input,
@@ -1063,7 +1041,7 @@ class RawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = ConnectionsClient.disconnect(
             self._client,
             input=input,
@@ -1088,7 +1066,7 @@ class RawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = ConnectionsClient.revoke_connect_link(
             self._client,
             input=input,
@@ -1113,7 +1091,7 @@ class RawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = ConnectionsClient.set_x_analytics_opt_in(
             self._client,
             input=input,
@@ -1139,7 +1117,7 @@ class RawConnectionsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetConnectionsResponse]]:
+    ) -> HttpResponse[GetConnectionsResponse]:
         data = ConnectionsClient.get(
             self._client,
             key,
@@ -1760,7 +1738,7 @@ class AsyncRawConnectionsClient:
         profile_id: Optional[str] = SENTINEL,
         service_url: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectBlueskyAppPasswordConnectionsResponse]]:
+    ) -> HttpResponse[ConnectBlueskyAppPasswordConnectionsResponse]:
         data = await AsyncConnectionsClient.connect_bluesky_app_password(
             self._client,
             app_password=app_password,
@@ -1786,7 +1764,7 @@ class AsyncRawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ConnectSocialAccountResponse]]:
+    ) -> HttpResponse[ConnectSocialAccountResponse]:
         data = await AsyncConnectionsClient.connect(
             self._client,
             input=input,
@@ -1811,7 +1789,7 @@ class AsyncRawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateConnectLinkResponse]]:
+    ) -> HttpResponse[CreateConnectLinkResponse]:
         data = await AsyncConnectionsClient.create_connect_link(
             self._client,
             input=input,
@@ -1836,7 +1814,7 @@ class AsyncRawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncConnectionsClient.disconnect(
             self._client,
             input=input,
@@ -1861,7 +1839,7 @@ class AsyncRawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncConnectionsClient.revoke_connect_link(
             self._client,
             input=input,
@@ -1886,7 +1864,7 @@ class AsyncRawConnectionsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncConnectionsClient.set_x_analytics_opt_in(
             self._client,
             input=input,
@@ -1912,7 +1890,7 @@ class AsyncRawConnectionsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetConnectionsResponse]]:
+    ) -> HttpResponse[GetConnectionsResponse]:
         data = await AsyncConnectionsClient.get(
             self._client,
             key,

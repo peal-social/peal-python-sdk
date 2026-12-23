@@ -50,7 +50,6 @@ from ..requests.complete_media_upload_request_parts_item_params import (
     CompleteMediaUploadRequestPartsItemParams,
 )
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -178,7 +177,7 @@ class MediaClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Deletes a file from the media library.
 
@@ -197,7 +196,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -249,8 +248,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -258,10 +258,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -273,7 +269,7 @@ class MediaClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Marks a reserved file as uploaded and records its size and dimensions. Most integrations should finish uploads with the complete endpoint instead.
 
@@ -292,7 +288,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -349,8 +345,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -358,10 +355,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -374,7 +367,7 @@ class MediaClient(BaseService):
         mime_type: Optional[MediaType] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[FromUrlMediaResponse]:
+    ) -> FromUrlMediaResponse:
         """
         Adds a file that's already online. The address has to be public, use HTTPS, and stay available until the post is published.
 
@@ -394,7 +387,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[FromUrlMediaResponse]
+        FromUrlMediaResponse
             Success
 
         Examples
@@ -449,8 +442,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            FromUrlMediaResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -458,10 +452,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(FromUrlMediaResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -476,7 +466,7 @@ class MediaClient(BaseService):
         part_size_bytes: Optional[int] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[InitiateUploadMediaResponse]:
+    ) -> InitiateUploadMediaResponse:
         """
         Returns an address to send your file to. Files over 90 MB are split into parts.
 
@@ -500,7 +490,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[InitiateUploadMediaResponse]
+        InitiateUploadMediaResponse
             Success
 
         Examples
@@ -558,8 +548,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            InitiateUploadMediaResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -568,16 +559,12 @@ class MediaClient(BaseService):
                     else construct_lenient(InitiateUploadMediaResponse, response)
                 )
             ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
-            ),
         )
 
     @cast_models
     def abort_upload(
         self, media_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> PealResponse[AbortUploadMediaResponse]:
+    ) -> AbortUploadMediaResponse:
         """
         Stops an unfinished upload and removes the parts you've already sent.
 
@@ -590,7 +577,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[AbortUploadMediaResponse]
+        AbortUploadMediaResponse
             Success
 
         Examples
@@ -630,8 +617,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            AbortUploadMediaResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -639,10 +627,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(AbortUploadMediaResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -654,7 +638,7 @@ class MediaClient(BaseService):
         parts: Optional[List[CompleteMediaUploadRequestPartsItemParams]] = SENTINEL,
         sha256: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CompleteUploadMediaResponse]:
+    ) -> CompleteUploadMediaResponse:
         """
         Marks the file as ready to use in posts. For a file sent in parts, include each part's `etag`.
 
@@ -671,7 +655,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[CompleteUploadMediaResponse]
+        CompleteUploadMediaResponse
             Success
 
         Examples
@@ -723,8 +707,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CompleteUploadMediaResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -732,10 +717,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CompleteUploadMediaResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -746,7 +727,7 @@ class MediaClient(BaseService):
         *,
         part_numbers: List[int],
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ResignUploadPartsMediaResponse]:
+    ) -> ResignUploadPartsMediaResponse:
         """
         Returns new addresses for parts of a large upload whose addresses have expired.
 
@@ -761,7 +742,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[ResignUploadPartsMediaResponse]
+        ResignUploadPartsMediaResponse
             Success
 
         Examples
@@ -809,8 +790,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ResignUploadPartsMediaResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -818,10 +800,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ResignUploadPartsMediaResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -833,7 +811,7 @@ class MediaClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ReserveMediaUploadResponse]:
+    ) -> ReserveMediaUploadResponse:
         """
         Registers a file before it's uploaded. Most integrations should start uploads with the uploads endpoint instead, which also returns an address to send the file to.
 
@@ -852,7 +830,7 @@ class MediaClient(BaseService):
 
         Returns
         -------
-        PealResponse[ReserveMediaUploadResponse]
+        ReserveMediaUploadResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -909,8 +887,9 @@ class MediaClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ReserveMediaUploadResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -918,10 +897,6 @@ class MediaClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ReserveMediaUploadResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -946,7 +921,7 @@ class RawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = MediaClient.delete(
             self._client,
             input=input,
@@ -971,7 +946,7 @@ class RawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = MediaClient.mark_ready(
             self._client,
             input=input,
@@ -997,7 +972,7 @@ class RawMediaClient:
         mime_type: Optional[MediaType] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[FromUrlMediaResponse]]:
+    ) -> HttpResponse[FromUrlMediaResponse]:
         data = MediaClient.from_url(
             self._client,
             file_name=file_name,
@@ -1026,7 +1001,7 @@ class RawMediaClient:
         part_size_bytes: Optional[int] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[InitiateUploadMediaResponse]]:
+    ) -> HttpResponse[InitiateUploadMediaResponse]:
         data = MediaClient.initiate_upload(
             self._client,
             byte_size=byte_size,
@@ -1049,7 +1024,7 @@ class RawMediaClient:
 
     def abort_upload(
         self, media_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[AbortUploadMediaResponse]]:
+    ) -> HttpResponse[AbortUploadMediaResponse]:
         data = MediaClient.abort_upload(
             self._client, media_id, request_options=request_options
         )
@@ -1062,7 +1037,7 @@ class RawMediaClient:
         parts: Optional[List[CompleteMediaUploadRequestPartsItemParams]] = SENTINEL,
         sha256: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CompleteUploadMediaResponse]]:
+    ) -> HttpResponse[CompleteUploadMediaResponse]:
         data = MediaClient.complete_upload(
             self._client,
             media_id,
@@ -1083,7 +1058,7 @@ class RawMediaClient:
         *,
         part_numbers: List[int],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ResignUploadPartsMediaResponse]]:
+    ) -> HttpResponse[ResignUploadPartsMediaResponse]:
         data = MediaClient.resign_upload_parts(
             self._client,
             media_id,
@@ -1099,7 +1074,7 @@ class RawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ReserveMediaUploadResponse]]:
+    ) -> HttpResponse[ReserveMediaUploadResponse]:
         data = MediaClient.reserve_upload(
             self._client,
             input=input,
@@ -1647,7 +1622,7 @@ class AsyncRawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncMediaClient.delete(
             self._client,
             input=input,
@@ -1672,7 +1647,7 @@ class AsyncRawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncMediaClient.mark_ready(
             self._client,
             input=input,
@@ -1698,7 +1673,7 @@ class AsyncRawMediaClient:
         mime_type: Optional[MediaType] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[FromUrlMediaResponse]]:
+    ) -> HttpResponse[FromUrlMediaResponse]:
         data = await AsyncMediaClient.from_url(
             self._client,
             file_name=file_name,
@@ -1727,7 +1702,7 @@ class AsyncRawMediaClient:
         part_size_bytes: Optional[int] = SENTINEL,
         profile_id: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[InitiateUploadMediaResponse]]:
+    ) -> HttpResponse[InitiateUploadMediaResponse]:
         data = await AsyncMediaClient.initiate_upload(
             self._client,
             byte_size=byte_size,
@@ -1750,7 +1725,7 @@ class AsyncRawMediaClient:
 
     async def abort_upload(
         self, media_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[PealResponse[AbortUploadMediaResponse]]:
+    ) -> HttpResponse[AbortUploadMediaResponse]:
         data = await AsyncMediaClient.abort_upload(
             self._client, media_id, request_options=request_options
         )
@@ -1763,7 +1738,7 @@ class AsyncRawMediaClient:
         parts: Optional[List[CompleteMediaUploadRequestPartsItemParams]] = SENTINEL,
         sha256: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CompleteUploadMediaResponse]]:
+    ) -> HttpResponse[CompleteUploadMediaResponse]:
         data = await AsyncMediaClient.complete_upload(
             self._client,
             media_id,
@@ -1784,7 +1759,7 @@ class AsyncRawMediaClient:
         *,
         part_numbers: List[int],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ResignUploadPartsMediaResponse]]:
+    ) -> HttpResponse[ResignUploadPartsMediaResponse]:
         data = await AsyncMediaClient.resign_upload_parts(
             self._client,
             media_id,
@@ -1800,7 +1775,7 @@ class AsyncRawMediaClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ReserveMediaUploadResponse]]:
+    ) -> HttpResponse[ReserveMediaUploadResponse]:
         data = await AsyncMediaClient.reserve_upload(
             self._client,
             input=input,

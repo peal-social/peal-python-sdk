@@ -109,7 +109,6 @@ from ..requests.create_workspace_input_params import CreateWorkspaceInputParams
 from ..requests.change_member_role_input_params import ChangeMemberRoleInputParams
 from ..requests.accept_invitation_input_params import AcceptInvitationInputParams
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -281,7 +280,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Union[ConsistencyMode, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Adds the signed-in person to the workspace that invited them.
 
@@ -300,7 +299,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -354,8 +353,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -363,10 +363,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -378,7 +374,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Makes a member an `owner`, `editor`, or `approver`. A workspace always keeps at least one owner.
 
@@ -397,7 +393,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -450,8 +446,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -459,10 +456,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -474,7 +467,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreateWorkspaceResponse]:
+    ) -> CreateWorkspaceResponse:
         """
         Creates a workspace owned by the signed-in person.
 
@@ -493,7 +486,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreateWorkspaceResponse]
+        CreateWorkspaceResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -548,8 +541,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreateWorkspaceResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -557,10 +551,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CreateWorkspaceResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -572,7 +562,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Permanently deletes the workspace with its posts, media, analytics, and account access. It can't be undone.
 
@@ -591,7 +581,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -640,8 +630,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -649,10 +640,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -664,7 +651,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Emails someone an invitation to join as an `owner`, `editor`, or `approver`.
 
@@ -683,7 +670,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -737,8 +724,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -746,10 +734,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -761,7 +745,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[IssueApiKeyResponse]:
+    ) -> IssueApiKeyResponse:
         """
         Creates an API key with the scopes you choose.
 
@@ -780,7 +764,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[IssueApiKeyResponse]
+        IssueApiKeyResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -838,8 +822,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            IssueApiKeyResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -847,10 +832,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(IssueApiKeyResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -862,7 +843,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Removes someone from the workspace. The last owner can't be removed.
 
@@ -881,7 +862,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -933,8 +914,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -942,10 +924,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -957,7 +935,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Changes the workspace's name and timezone.
 
@@ -976,7 +954,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -1029,8 +1007,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1038,10 +1017,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1053,7 +1028,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Revokes an API key. It stops working right away.
 
@@ -1072,7 +1047,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -1124,8 +1099,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1133,10 +1109,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1148,7 +1120,7 @@ class WorkspacesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Cancels an invitation that hasn't been accepted.
 
@@ -1167,7 +1139,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -1219,8 +1191,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1228,10 +1201,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1244,7 +1213,7 @@ class WorkspacesClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetKeysWorkspacesResponse]:
+    ) -> GetKeysWorkspacesResponse:
         """
         Lists API keys with their name, scopes, and status. It never returns the keys themselves.
 
@@ -1267,7 +1236,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetKeysWorkspacesResponse]
+        GetKeysWorkspacesResponse
             Success
 
         Examples
@@ -1312,8 +1281,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetKeysWorkspacesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1321,10 +1291,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetKeysWorkspacesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1337,7 +1303,7 @@ class WorkspacesClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetMembersWorkspacesResponse]:
+    ) -> GetMembersWorkspacesResponse:
         """
         Lists members with their roles, and invitations that are still open.
 
@@ -1360,7 +1326,7 @@ class WorkspacesClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetMembersWorkspacesResponse]
+        GetMembersWorkspacesResponse
             Success
 
         Examples
@@ -1405,8 +1371,9 @@ class WorkspacesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetMembersWorkspacesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1414,10 +1381,6 @@ class WorkspacesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetMembersWorkspacesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1442,7 +1405,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Union[ConsistencyMode, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.accept_invitation(
             self._client,
             input=input,
@@ -1467,7 +1430,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.change_member_role(
             self._client,
             input=input,
@@ -1492,7 +1455,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateWorkspaceResponse]]:
+    ) -> HttpResponse[CreateWorkspaceResponse]:
         data = WorkspacesClient.create(
             self._client,
             input=input,
@@ -1517,7 +1480,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.erase(
             self._client,
             input=input,
@@ -1542,7 +1505,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.invite_member(
             self._client,
             input=input,
@@ -1567,7 +1530,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[IssueApiKeyResponse]]:
+    ) -> HttpResponse[IssueApiKeyResponse]:
         data = WorkspacesClient.issue_api_key(
             self._client,
             input=input,
@@ -1592,7 +1555,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.remove_member(
             self._client,
             input=input,
@@ -1617,7 +1580,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.rename(
             self._client,
             input=input,
@@ -1642,7 +1605,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.revoke_api_key(
             self._client,
             input=input,
@@ -1667,7 +1630,7 @@ class RawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = WorkspacesClient.revoke_invitation(
             self._client,
             input=input,
@@ -1693,7 +1656,7 @@ class RawWorkspacesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetKeysWorkspacesResponse]]:
+    ) -> HttpResponse[GetKeysWorkspacesResponse]:
         data = WorkspacesClient.get_keys(
             self._client,
             key,
@@ -1720,7 +1683,7 @@ class RawWorkspacesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetMembersWorkspacesResponse]]:
+    ) -> HttpResponse[GetMembersWorkspacesResponse]:
         data = WorkspacesClient.get_members(
             self._client,
             key,
@@ -2589,7 +2552,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Union[ConsistencyMode, None] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.accept_invitation(
             self._client,
             input=input,
@@ -2614,7 +2577,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.change_member_role(
             self._client,
             input=input,
@@ -2639,7 +2602,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreateWorkspaceResponse]]:
+    ) -> HttpResponse[CreateWorkspaceResponse]:
         data = await AsyncWorkspacesClient.create(
             self._client,
             input=input,
@@ -2664,7 +2627,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.erase(
             self._client,
             input=input,
@@ -2689,7 +2652,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.invite_member(
             self._client,
             input=input,
@@ -2714,7 +2677,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[IssueApiKeyResponse]]:
+    ) -> HttpResponse[IssueApiKeyResponse]:
         data = await AsyncWorkspacesClient.issue_api_key(
             self._client,
             input=input,
@@ -2739,7 +2702,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.remove_member(
             self._client,
             input=input,
@@ -2764,7 +2727,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.rename(
             self._client,
             input=input,
@@ -2789,7 +2752,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.revoke_api_key(
             self._client,
             input=input,
@@ -2814,7 +2777,7 @@ class AsyncRawWorkspacesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncWorkspacesClient.revoke_invitation(
             self._client,
             input=input,
@@ -2840,7 +2803,7 @@ class AsyncRawWorkspacesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetKeysWorkspacesResponse]]:
+    ) -> HttpResponse[GetKeysWorkspacesResponse]:
         data = await AsyncWorkspacesClient.get_keys(
             self._client,
             key,
@@ -2867,7 +2830,7 @@ class AsyncRawWorkspacesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetMembersWorkspacesResponse]]:
+    ) -> HttpResponse[GetMembersWorkspacesResponse]:
         data = await AsyncWorkspacesClient.get_members(
             self._client,
             key,

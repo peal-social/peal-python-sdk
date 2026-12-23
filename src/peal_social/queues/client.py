@@ -20,7 +20,6 @@ from ..types import (
 )
 from ..requests.configure_queue_slots_input_params import ConfigureQueueSlotsInputParams
 from ..net.transport.serializer import Serializer
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -82,7 +81,7 @@ class QueuesClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Replaces the workspace's weekly queue slots. Send the full list each time. `dayOfWeek` runs from 0 (Sunday) to 6 (Saturday).
 
@@ -101,7 +100,7 @@ class QueuesClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -162,8 +161,9 @@ class QueuesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -171,10 +171,6 @@ class QueuesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -187,7 +183,7 @@ class QueuesClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetSlotsQueuesResponse]:
+    ) -> GetSlotsQueuesResponse:
         """
         Reads the workspace's weekly publishing slots and the time zone they were saved in. Returns `null` when none were ever configured.
 
@@ -210,7 +206,7 @@ class QueuesClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetSlotsQueuesResponse]
+        GetSlotsQueuesResponse
             Success
 
         Examples
@@ -255,8 +251,9 @@ class QueuesClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetSlotsQueuesResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -264,10 +261,6 @@ class QueuesClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetSlotsQueuesResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -292,7 +285,7 @@ class RawQueuesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = QueuesClient.configure_slots(
             self._client,
             input=input,
@@ -318,7 +311,7 @@ class RawQueuesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetSlotsQueuesResponse]]:
+    ) -> HttpResponse[GetSlotsQueuesResponse]:
         data = QueuesClient.get_slots(
             self._client,
             key,
@@ -516,7 +509,7 @@ class AsyncRawQueuesClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncQueuesClient.configure_slots(
             self._client,
             input=input,
@@ -542,7 +535,7 @@ class AsyncRawQueuesClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetSlotsQueuesResponse]]:
+    ) -> HttpResponse[GetSlotsQueuesResponse]:
         data = await AsyncQueuesClient.get_slots(
             self._client,
             key,

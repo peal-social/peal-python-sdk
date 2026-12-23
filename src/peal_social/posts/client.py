@@ -75,7 +75,6 @@ from ..requests.cancel_post_input_params import CancelPostInputParams
 from ..net.transport.stream import Stream, iter_stream_events
 from ..net.transport.serializer import Serializer
 from ..net.transport.response import deserialize_sse_event
-from ..net.transport.peal_response import PealResponse, PealMetadata
 from ..net.transport.http_response import HttpResponse
 from ..net.sdk_config import should_validate_response
 from ..net.sdk_config import SdkConfig
@@ -228,7 +227,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Cancels a post that hasn't been published. It can't be undone, and it fails once publishing has started.
 
@@ -247,7 +246,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -299,8 +298,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -308,10 +308,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -323,7 +319,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CreatePostResponse]:
+    ) -> CreatePostResponse:
         """
         Saves a new draft for one or more networks. It doesn't check the content, so call the validate endpoint before you schedule.
 
@@ -342,7 +338,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CreatePostResponse]
+        CreatePostResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -423,8 +419,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CreatePostResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -432,10 +429,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CreatePostResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -446,7 +439,7 @@ class PostsClient(BaseService):
         target_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[RetryTargetPostsResponse]:
+    ) -> RetryTargetPostsResponse:
         """
         Publishes again to a target that failed. Targets that are already live are left alone.
 
@@ -461,7 +454,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[RetryTargetPostsResponse]
+        RetryTargetPostsResponse
             Success
 
         Examples
@@ -504,8 +497,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            RetryTargetPostsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -513,10 +507,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(RetryTargetPostsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -527,7 +517,7 @@ class PostsClient(BaseService):
         parts: List[ValidatePostRequestPartsItemParams],
         targets: List[ValidatePostRequestTargetsItemParams],
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[ValidatePostsResponse]:
+    ) -> ValidatePostsResponse:
         """
         Checks text and media against each network's rules without saving anything. `issues` would stop the post from publishing; `warnings` wouldn't.
 
@@ -542,7 +532,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[ValidatePostsResponse]
+        ValidatePostsResponse
             Success
 
         Examples
@@ -594,8 +584,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            ValidatePostsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -603,10 +594,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(ValidatePostsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -618,7 +605,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Approves a post, or sends it back to draft with a comment.
 
@@ -637,7 +624,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -692,8 +679,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -701,10 +689,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -716,7 +700,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Sets when a post publishes, in UTC. Use the current time to publish as soon as possible. YouTube posts from an agent or an API key need a person's approval first.
 
@@ -735,7 +719,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -791,8 +775,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -800,10 +785,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -815,7 +796,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Asks an owner or approver to review a draft.
 
@@ -834,7 +815,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -886,8 +867,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -895,10 +877,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -910,7 +888,7 @@ class PostsClient(BaseService):
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[CommandReceipt]:
+    ) -> CommandReceipt:
         """
         Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
 
@@ -929,7 +907,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[CommandReceipt]
+        CommandReceipt
             Command accepted and committed to the event log.
 
         Examples
@@ -996,8 +974,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            CommandReceipt,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1005,10 +984,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(CommandReceipt, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1021,7 +996,7 @@ class PostsClient(BaseService):
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> PealResponse[GetPostsResponse]:
+    ) -> GetPostsResponse:
         """
         Returns every post in the workspace with its status and targets.
 
@@ -1044,7 +1019,7 @@ class PostsClient(BaseService):
 
         Returns
         -------
-        PealResponse[GetPostsResponse]
+        GetPostsResponse
             Success
 
         Examples
@@ -1087,8 +1062,9 @@ class PostsClient(BaseService):
         )
 
         response, status, _ = self.send_request(serialized_request)
-        return PealResponse(
-            data=(
+        return _typing_cast(
+            GetPostsResponse,
+            (
                 None
                 if response in (b"", "")
                 else (
@@ -1096,10 +1072,6 @@ class PostsClient(BaseService):
                     if should_validate_response(resolved_config)
                     else construct_lenient(GetPostsResponse, response)
                 )
-            ),
-            raw=self._last_response.raw,
-            metadata=PealMetadata(
-                headers=self._last_response.headers, status_code=status
             ),
         )
 
@@ -1197,7 +1169,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = PostsClient.cancel(
             self._client,
             input=input,
@@ -1222,7 +1194,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreatePostResponse]]:
+    ) -> HttpResponse[CreatePostResponse]:
         data = PostsClient.create(
             self._client,
             input=input,
@@ -1246,7 +1218,7 @@ class RawPostsClient:
         target_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[RetryTargetPostsResponse]]:
+    ) -> HttpResponse[RetryTargetPostsResponse]:
         data = PostsClient.retry_target(
             self._client, post_id, target_id, request_options=request_options
         )
@@ -1258,7 +1230,7 @@ class RawPostsClient:
         parts: List[ValidatePostRequestPartsItemParams],
         targets: List[ValidatePostRequestTargetsItemParams],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ValidatePostsResponse]]:
+    ) -> HttpResponse[ValidatePostsResponse]:
         data = PostsClient.validate(
             self._client, parts=parts, targets=targets, request_options=request_options
         )
@@ -1271,7 +1243,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = PostsClient.review(
             self._client,
             input=input,
@@ -1296,7 +1268,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = PostsClient.schedule(
             self._client,
             input=input,
@@ -1321,7 +1293,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = PostsClient.submit_for_review(
             self._client,
             input=input,
@@ -1346,7 +1318,7 @@ class RawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = PostsClient.update(
             self._client,
             input=input,
@@ -1372,7 +1344,7 @@ class RawPostsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetPostsResponse]]:
+    ) -> HttpResponse[GetPostsResponse]:
         data = PostsClient.get(
             self._client,
             key,
@@ -2125,7 +2097,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncPostsClient.cancel(
             self._client,
             input=input,
@@ -2150,7 +2122,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CreatePostResponse]]:
+    ) -> HttpResponse[CreatePostResponse]:
         data = await AsyncPostsClient.create(
             self._client,
             input=input,
@@ -2174,7 +2146,7 @@ class AsyncRawPostsClient:
         target_id: str,
         *,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[RetryTargetPostsResponse]]:
+    ) -> HttpResponse[RetryTargetPostsResponse]:
         data = await AsyncPostsClient.retry_target(
             self._client, post_id, target_id, request_options=request_options
         )
@@ -2186,7 +2158,7 @@ class AsyncRawPostsClient:
         parts: List[ValidatePostRequestPartsItemParams],
         targets: List[ValidatePostRequestTargetsItemParams],
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[ValidatePostsResponse]]:
+    ) -> HttpResponse[ValidatePostsResponse]:
         data = await AsyncPostsClient.validate(
             self._client, parts=parts, targets=targets, request_options=request_options
         )
@@ -2199,7 +2171,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncPostsClient.review(
             self._client,
             input=input,
@@ -2224,7 +2196,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncPostsClient.schedule(
             self._client,
             input=input,
@@ -2249,7 +2221,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncPostsClient.submit_for_review(
             self._client,
             input=input,
@@ -2274,7 +2246,7 @@ class AsyncRawPostsClient:
         command_id: Union[str, None] = SENTINEL,
         consistency: Optional[ConsistencyMode] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[CommandReceipt]]:
+    ) -> HttpResponse[CommandReceipt]:
         data = await AsyncPostsClient.update(
             self._client,
             input=input,
@@ -2300,7 +2272,7 @@ class AsyncRawPostsClient:
         version: Optional[int] = SENTINEL,
         sig: Optional[str] = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[PealResponse[GetPostsResponse]]:
+    ) -> HttpResponse[GetPostsResponse]:
         data = await AsyncPostsClient.get(
             self._client,
             key,
