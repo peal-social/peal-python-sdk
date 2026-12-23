@@ -30,7 +30,7 @@
     "timeout_in_seconds": 60,
     "use_typeddict_requests": true
   },
-  "originGitCommit": "6da9a23de05786df5addcb9affc81fe6faf8e20f",
+  "originGitCommit": "ec8a12118abf0bf845d82eb09ab150712ba8051a",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "requestedVersion": "2.0.0-alpha.1",
