@@ -1838,4 +1838,4 @@ aiohttp = ["aiohttp", "httpx-aiohttp"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "7156eb8525760037c6cf68205c8fe1372c1df42fd8034287c9ff7848410144ec"
+content-hash = "9fbf0a9b719b9b7e300dea1860bbe51148237064f75fce0de5f240f7ffddf30e"
