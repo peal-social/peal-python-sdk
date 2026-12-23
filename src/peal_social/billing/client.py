@@ -170,9 +170,11 @@ class BillingClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.billing.cancel_subscription(
             input={
@@ -262,9 +264,11 @@ class BillingClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.billing.configure_x_guardrail(
             input={
@@ -355,9 +359,11 @@ class BillingClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.billing.remove_payment_method(
             input={
@@ -433,9 +439,11 @@ class BillingClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.billing.get_usage()
         """
@@ -513,9 +521,11 @@ class BillingClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.billing.get_entitlements(
             key="key",
@@ -736,9 +746,11 @@ class AsyncBillingClient(BillingClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -802,9 +814,11 @@ class AsyncBillingClient(BillingClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -869,9 +883,11 @@ class AsyncBillingClient(BillingClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -921,9 +937,11 @@ class AsyncBillingClient(BillingClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -974,9 +992,11 @@ class AsyncBillingClient(BillingClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 

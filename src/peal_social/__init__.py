@@ -706,12 +706,24 @@ if TYPE_CHECKING:
         WebhookNotFoundEncodedTag as WebhookNotFoundEncodedTag,
         Iso4217Currency as Iso4217Currency,
     )
+    from .wrapper import PealWebhookVerificationError as PealWebhookVerificationError
 
 from . import types as _models
+
+import importlib
+
+_LAZY_EXPORTS = {
+    "PealWebhookVerificationError": ".wrapper",
+}
 
 
 def __getattr__(name):
     """Falls back to the lazy ``.types`` registry for any name not re-exported above."""
+    module = _LAZY_EXPORTS.get(name)
+    if module is not None:
+        value = getattr(importlib.import_module(module, __name__), name)
+        globals()[name] = value
+        return value
     try:
         return getattr(_models, name)
     except AttributeError:
@@ -719,4 +731,4 @@ def __getattr__(name):
 
 
 def __dir__():
-    return sorted(set(globals()) | set(dir(_models)))
+    return sorted(set(globals()) | set(dir(_models)) | set(_LAZY_EXPORTS))

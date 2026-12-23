@@ -27,7 +27,26 @@
     },
     "api": {
       "baseUrl": "https://api.peal.social",
-      "environments": [],
+      "environments": [
+        {
+          "name": "Production",
+          "urls": [
+            {
+              "name": "Production",
+              "url": "https://api.peal.social"
+            }
+          ]
+        },
+        {
+          "name": "Local",
+          "urls": [
+            {
+              "name": "Local",
+              "url": "http://127.0.0.1:4000"
+            }
+          ]
+        }
+      ],
       "environmentVariables": [],
       "defaultEnvironment": "Production",
       "auth": {
@@ -56,6 +75,7 @@
       "multiTenant": false,
       "additionalConstructorParameters": [],
       "timeoutMs": 60000,
+      "pathParameterStyle": "wrapped",
       "respectOptionalRequestBody": true
     },
     "package": {
@@ -100,7 +120,7 @@
           },
           {
             "title": "Standard Webhooks Verification (HMAC-SHA256)",
-            "content": "Peal signs every outbound webhook delivery using Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature` with `v1,<base64>` HMAC-SHA256 over `${webhookId}.${webhookTimestamp}.${rawBody}`).\n\nUse `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) from the `.fernignore`d SDK wrapper (`packages/sdk/fern/custom/`) to verify signatures with constant-time comparison and 5-minute replay protection.\n"
+            "content": "Peal signs every outbound webhook delivery using Standard Webhooks headers (`webhook-id`, `webhook-timestamp`, `webhook-signature` with `v1,<base64>` HMAC-SHA256 over `${webhookId}.${webhookTimestamp}.${rawBody}`).\n\nUse `client.webhooks.constructEvent(rawBody, headers, secret)` (TypeScript) or `client.webhooks.construct_event(raw_body, headers, secret)` (Python) to check the signature. Both reject requests more than five minutes old.\n"
           },
           {
             "title": "Human-in-the-Loop Ads Safety",
@@ -223,7 +243,13 @@
           "followRedirectsByDefault": true,
           "defaultBytesStreamChunkSize": 65536,
           "useTypedDictRequests": true,
-          "streamAbstraction": true
+          "streamAbstraction": true,
+          "additionalInitExports": [
+            {
+              "from": "wrapper",
+              "imports": ["PealWebhookVerificationError"]
+            }
+          ]
         }
       }
     }
