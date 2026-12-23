@@ -163,9 +163,11 @@ class WebhooksClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.webhooks.register(
             command_id="cmd_register_hook_01",
@@ -265,9 +267,11 @@ class WebhooksClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.webhooks.revoke(
             input={
@@ -352,9 +356,11 @@ class WebhooksClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.webhooks.replay_delivery(
             delivery_id="deliveryId",
@@ -430,9 +436,11 @@ class WebhooksClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.webhooks.send_test(
             endpoint_id="endpointId",
@@ -527,9 +535,11 @@ class WebhooksClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.webhooks.list(
             key="key",
@@ -750,9 +760,11 @@ class AsyncWebhooksClient(WebhooksClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -826,9 +838,11 @@ class AsyncWebhooksClient(WebhooksClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -887,9 +901,11 @@ class AsyncWebhooksClient(WebhooksClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -935,9 +951,11 @@ class AsyncWebhooksClient(WebhooksClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1000,9 +1018,11 @@ class AsyncWebhooksClient(WebhooksClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 

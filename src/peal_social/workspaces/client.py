@@ -305,9 +305,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.accept_invitation(
             input={
@@ -399,9 +401,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.change_member_role(
             input={
@@ -492,9 +496,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.create(
             input={
@@ -587,9 +593,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.erase(
             input={
@@ -676,9 +684,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.invite_member(
             input={
@@ -770,9 +780,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.issue_api_key(
             input={
@@ -868,9 +880,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.remove_member(
             input={
@@ -960,9 +974,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.rename(
             input={
@@ -1053,9 +1069,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.revoke_api_key(
             input={
@@ -1145,9 +1163,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.revoke_invitation(
             input={
@@ -1242,9 +1262,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.get_keys(
             key="key",
@@ -1332,9 +1354,11 @@ class WorkspacesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.workspaces.get_members(
             key="key",
@@ -1751,9 +1775,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1819,9 +1845,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1886,9 +1914,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1955,9 +1985,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2020,9 +2052,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2088,9 +2122,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2160,9 +2196,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2226,9 +2264,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2293,9 +2333,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2359,9 +2401,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2430,9 +2474,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -2502,9 +2548,11 @@ class AsyncWorkspacesClient(WorkspacesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 

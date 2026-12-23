@@ -31,9 +31,11 @@ pip install peal-social
 
 ```python
 from peal_social import Peal
+from peal_social.environment import PealEnvironment
 
 client = Peal(
     token="YOUR_TOKEN",
+    environment=PealEnvironment.PRODUCTION,
 )
 client.posts.create(
     command_id="cmd_create_post_q4_launch",

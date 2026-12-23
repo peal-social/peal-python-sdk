@@ -20,6 +20,8 @@ Open-source social media scheduling (8 networks) and Meta/Google Ads control pla
   - [Installation](#installation)
 - [Authentication](#authentication)
   - [Access Token Authentication](#access-token-authentication)
+- [Environments](#environments)
+  - [Setting an Environment](#setting-an-environment)
 - [Setting a Custom Timeout](#setting-a-custom-timeout)
 - [Sample Usage](#sample-usage)
 - [Services](#services)
@@ -103,6 +105,28 @@ If you need to set or update the access token after initializing the SDK, you ca
 sdk.set_access_token("YOUR_ACCESS_TOKEN")
 ```
 
+## Environments<a id="environments"></a>
+
+The SDK supports different environments for various stages of development and deployment.
+
+Here are the available environments:
+
+```py
+DEFAULT = "https://api.peal.social"
+PRODUCTION = "https://api.peal.social"
+LOCAL = "http://127.0.0.1:4000"
+```
+
+## Setting an Environment<a id="setting-an-environment"></a>
+
+To configure the SDK to use a specific environment, you can set the base URL as follows:
+
+```py
+from peal_social import PealEnvironment
+
+sdk.set_base_url(PealEnvironment.Production.value)
+```
+
 ## Setting a Custom Timeout<a id="setting-a-custom-timeout"></a>
 
 You can set a custom timeout for the SDK's HTTP requests as follows:
@@ -119,9 +143,11 @@ Below is a comprehensive example demonstrating how to authenticate and call a si
 
 ```py
 from peal_social import Peal
+from peal_social.environment import PealEnvironment
 
 client = Peal(
     token="YOUR_TOKEN",
+    environment=PealEnvironment.PRODUCTION,
 )
 client.posts.create(
     command_id="cmd_create_post_q4_launch",
@@ -168,9 +194,11 @@ The SDK includes an Async Client for making asynchronous API requests. This is u
 import asyncio
 
 from peal_social import AsyncPeal
+from peal_social.environment import PealEnvironment
 
 client = AsyncPeal(
     token="YOUR_TOKEN",
+    environment=PealEnvironment.PRODUCTION,
 )
 
 
