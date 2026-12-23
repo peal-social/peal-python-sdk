@@ -1,8 +1,11 @@
 from typing import TYPE_CHECKING
 
-from .wrapper import Peal as Peal, AsyncPeal as AsyncPeal
+from .client import Peal as Peal, AsyncPeal as AsyncPeal
 from .net.environment import PealEnvironment as PealEnvironment
 from .version import __version__ as __version__
+
+# Added by hand: these replace the generated clients imported above.
+from .wrapper import AsyncPeal as AsyncPeal, Peal as Peal  # type: ignore[assignment]  # noqa: F811
 from .errors import (
     BadRequestError as BadRequestError,
     ConflictError as ConflictError,
