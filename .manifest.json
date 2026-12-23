@@ -22,7 +22,7 @@
       "sdkName": "Peal",
       "apiName": "api",
       "organizationName": "peal",
-      "sdkVersion": "2.0.0a0",
+      "sdkVersion": "2.0.0a2",
       "apiVersion": "2.0.0"
     },
     "api": {
