@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from .client import Peal as Peal, AsyncPeal as AsyncPeal
+from .wrapper import Peal as Peal, AsyncPeal as AsyncPeal
 from .net.environment import PealEnvironment as PealEnvironment
 from .version import __version__ as __version__
 from .errors import (
