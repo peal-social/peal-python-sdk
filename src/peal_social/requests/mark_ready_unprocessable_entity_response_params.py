@@ -1,0 +1,15 @@
+from __future__ import annotations
+from typing import Any, Dict, List, Union
+from typing_extensions import NotRequired, TypedDict
+from .media_not_found_encoded_params import MediaNotFoundEncodedParams
+from .media_already_deleted_encoded_params import MediaAlreadyDeletedEncodedParams
+from .consistency_timeout_encoded_params import ConsistencyTimeoutEncodedParams
+from .command_id_reused_encoded_params import CommandIdReusedEncodedParams
+
+
+MarkReadyUnprocessableEntityResponseParams = Union[
+    MediaNotFoundEncodedParams,
+    MediaAlreadyDeletedEncodedParams,
+    ConsistencyTimeoutEncodedParams,
+    CommandIdReusedEncodedParams,
+]
