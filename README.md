@@ -1,25 +1,37 @@
 # Peal Python Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Peal%2FPython)
+[![pypi](https://img.shields.io/pypi/v/peal-social)](https://pypi.python.org/pypi/peal-social)
 
-The Peal Python library provides convenient access to the API from Python.
+Official Apache-2.0 SDK for **Peal** — the open-source social media scheduling (LinkedIn, X, Instagram, Facebook, TikTok, YouTube, Threads, Bluesky) and Meta/Google Ads control plane for teams and AI agents.
+
+Set `PEAL_API_KEY` in your environment (or pass `token` to the client constructor), and point `baseUrl` / `base_url` at your own instance when self-hosting.
+
 
 ## Table of Contents
 
-- [Reference](#reference)
+- [Documentation](#documentation)
 - [Installation](#installation)
+- [Reference](#reference)
+- [Read Your Own Writes](#read-your-own-writes)
+- [Verify Webhooks](#verify-webhooks)
+- [Ad Changes Need A Person](#ad-changes-need-a-person)
+- [Use A SelfHosted Server](#use-a-selfhosted-server)
 - [Usage](#usage)
-- [Errors](#errors)
+- [Environments](#environments)
+- [Async Client](#async-client)
+- [Exception Handling](#exception-handling)
+- [Streaming](#streaming)
 - [Advanced](#advanced)
+  - [Access Raw Response Data](#access-raw-response-data)
   - [Retries](#retries)
   - [Timeouts](#timeouts)
-  - [Redirects and Logging](#redirects-and-logging)
-  - [Per-request Options](#per-request-options)
+  - [Custom Client](#custom-client)
 - [Contributing](#contributing)
 
-## Reference
+## Documentation
 
-A full reference for this library is available [here](./reference.md).
+API reference documentation is available [here](https://peal.social/docs/sdk-and-api).
 
 ## Installation
 
@@ -27,16 +39,65 @@ A full reference for this library is available [here](./reference.md).
 pip install peal-social
 ```
 
+## Reference
+
+A full reference for this library is available [here](./reference.md).
+
+## Read your own writes
+
+Every write returns a receipt. Pass its `stream` and `version` to a read to be sure the result includes that write:
+
+```python
+receipt = client.posts.create(input=post)
+
+view = client.posts.get(
+    "ws_northstar",
+    stream=receipt.stream,
+    version=receipt.version,
+)
+```
+
+
+## Verify webhooks
+
+Check that a request came from Peal before you use it. Pass the raw body, before any JSON parsing:
+
+```python
+event = client.webhooks.construct_event(
+    request.get_data(as_text=True),
+    request.headers,
+    os.environ["PEAL_WEBHOOK_SECRET"],
+)
+```
+
+It raises `PealWebhookVerificationError` if the signature is wrong or the request is more than five minutes old.
+
+
+## Ad changes need a person
+
+An API key can propose an ad change with `client.ads.propose_change`. Approving, rejecting and rolling back need a signed-in person, so those calls fail with a `403` for an API key.
+
+
+## Use a self-hosted server
+
+Set `PEAL_BASE_URL`, or pass the address:
+
+```python
+client = Peal(base_url="https://peal.example.com")
+```
+
+
 ## Usage
+
+Instantiate and use the client with the following:
 
 ```python
 from peal_social import Peal
-from peal_social.environment import PealEnvironment
 
 client = Peal(
-    token="YOUR_TOKEN",
-    environment=PealEnvironment.PRODUCTION,
+    token="<token>",
 )
+
 client.posts.create(
     command_id="cmd_create_post_q4_launch",
     consistency="strong",
@@ -74,17 +135,35 @@ client.posts.create(
 )
 ```
 
-## Errors
+## Environments
 
-When the API returns a non-success status code (4xx or 5xx), the SDK raises a subclass of
-`ApiError` from `peal_social.errors`. The HTTP status code is
-available via `status_code` and the (typed, when the endpoint declares one) error body via `body`.
+This SDK allows you to configure different environments for API requests.
 
 ```python
-from peal_social.errors import ApiError
+from peal_social import Peal
+from peal_social.environment import PealEnvironment
 
-try:
-    client.posts.create(
+client = Peal(
+    environment=PealEnvironment.PRODUCTION,
+)
+```
+
+## Async Client
+
+The SDK also exports an `async` client so that you can make non-blocking calls to our API. Note that if you are constructing an Async httpx client class to pass into this client, use `httpx.AsyncClient()` instead of `httpx.Client()` (e.g. for the `httpx_client` parameter of this client).
+
+```python
+import asyncio
+
+from peal_social import AsyncPeal
+
+client = AsyncPeal(
+    token="<token>",
+)
+
+
+async def main() -> None:
+    await client.posts.create(
         command_id="cmd_create_post_q4_launch",
         consistency="strong",
         input={
@@ -119,218 +198,109 @@ try:
             "workspace_id": "ws_northstar"
         },
     )
+
+
+asyncio.run(main())
+```
+
+## Exception Handling
+
+When the API returns a non-success status code (4xx or 5xx response), a subclass of the following error
+will be thrown.
+
+```python
+from peal_social.core.api_error import ApiError
+
+try:
+    client.posts.create(...)
 except ApiError as e:
     print(e.status_code)
     print(e.body)
 ```
 
+## Streaming
+
+The SDK supports streaming responses, as well, the response will be a generator that you can loop over.
+
+```python
+from peal_social import Peal
+
+client = Peal(
+    token="<token>",
+)
+
+client.ads.watch(
+    key="key",
+)
+```
+
 ## Advanced
+
+### Access Raw Response Data
+
+The SDK provides access to raw response data, including headers, through the `.with_raw_response` property.
+The `.with_raw_response` property returns a "raw" client that can be used to access the `.headers` and `.data` attributes.
+
+```python
+from peal_social import Peal
+
+client = Peal(...)
+response = client.posts.with_raw_response.create(...)
+print(response.headers)  # access the response headers
+print(response.status_code)  # access the response status code
+print(response.data)  # access the underlying object
+```
 
 ### Retries
 
-Requests that fail with a retryable status code (408, 429, and 5xx) are automatically retried with
-exponential backoff, up to a configured number of attempts. Configure the limit on the client, or
-per call:
+The SDK is instrumented with automatic retries with exponential backoff. A request will be retried as long
+as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
+retry limit (default: 2).
+
+A request is deemed retryable when any of the following HTTP status codes is returned:
+- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
+- [409](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409) (Conflict)
+- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
+- [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
+
+Use the `max_retries` request option to configure this behavior.
 
 ```python
-client = Peal(retry={"attempts": 3})
-client.posts.create(
-    command_id="cmd_create_post_q4_launch",
-    consistency="strong",
-    input={
-        "idempotency_key": "release_2026_12_15",
-        "parts": [
-            {
-                "media_ids": [
-                    "med_img_03"
-                ],
-                "text": "Our winter blend is back."
-            }
-        ],
-        "post_id": "post_q4_launch",
-        "targets": [
-            {
-                "platform": "linkedin",
-                "social_account_id": "conn_li_northstar",
-                "target_id": "tgt_li_01"
-            },
-            {
-                "platform": "x",
-                "social_account_id": "conn_x_northstar",
-                "target_id": "tgt_x_01"
-            },
-            {
-                "platform": "bluesky",
-                "social_account_id": "conn_bsky_northstar",
-                "target_id": "tgt_bsky_01"
-            }
-        ],
-        "title": "Peal V2 Launch Announcement",
-        "workspace_id": "ws_northstar"
-    },
-    request_options={"max_retries": 1},
-)
+client.posts.create(..., request_options={
+    "max_retries": 1
+})
 ```
 
 ### Timeouts
 
-```py
+The SDK defaults to a 60 second timeout. You can configure this with a timeout option at the client or request level.
+
+```python
 from peal_social import Peal
 
-sdk = Peal(timeout=10)
+client = Peal(..., timeout=20.0)
+
+# Override timeout for a specific method
+client.posts.create(..., request_options={
+    "timeout": 1
+})
 ```
 
-### Redirects and Logging
+### Custom Client
 
-By default, the SDK follows HTTP redirects (3xx responses) automatically. Pass
-`follow_redirects=False` to get the redirect response back as-is instead, and pass a standard
-library `logging.Logger` as `logger` to log every outgoing request and its response:
-
-```python
-import logging
-
-logger = logging.getLogger("Peal")
-logger.setLevel(logging.INFO)
-logger.addHandler(logging.StreamHandler())
-
-client = Peal(follow_redirects=False, logger=logger)
-```
-
-Both can also be changed later, with `client.set_follow_redirects(False)` and
-`client.set_logging(logger)`. `Authorization` and `Cookie` header values are always redacted in
-logged output.
-
-### Per-request Options
-
-Every method accepts a `request_options` dict to override behavior for a single call — a
-timeout, a retry limit, or additional headers. To send requests to a different base URL, pass
-`base_url` when constructing the client.
+You can override the `httpx` client to customize it for your use-case. Some common use-cases include support for proxies
+and transports.
 
 ```python
-client.posts.create(
-    command_id="cmd_create_post_q4_launch",
-    consistency="strong",
-    input={
-        "idempotency_key": "release_2026_12_15",
-        "parts": [
-            {
-                "media_ids": [
-                    "med_img_03"
-                ],
-                "text": "Our winter blend is back."
-            }
-        ],
-        "post_id": "post_q4_launch",
-        "targets": [
-            {
-                "platform": "linkedin",
-                "social_account_id": "conn_li_northstar",
-                "target_id": "tgt_li_01"
-            },
-            {
-                "platform": "x",
-                "social_account_id": "conn_x_northstar",
-                "target_id": "tgt_x_01"
-            },
-            {
-                "platform": "bluesky",
-                "social_account_id": "conn_bsky_northstar",
-                "target_id": "tgt_bsky_01"
-            }
-        ],
-        "title": "Peal V2 Launch Announcement",
-        "workspace_id": "ws_northstar"
-    },
-    request_options={
-        "timeout_in_seconds": 5,
-        "max_retries": 1,
-        "additional_headers": {"X-Custom-Header": "value"},
-    },
-)
-```
+import httpx
+from peal_social import Peal
 
-`additional_body_parameters` sends keys the SDK does not model — a beta field, say — without
-waiting for a new release. They are merged into the request's JSON object body under the wire
-names given, and override a field the SDK already serialized under the same name:
-
-```python
-client.posts.create(
-    command_id="cmd_create_post_q4_launch",
-    consistency="strong",
-    input={
-        "idempotency_key": "release_2026_12_15",
-        "parts": [
-            {
-                "media_ids": [
-                    "med_img_03"
-                ],
-                "text": "Our winter blend is back."
-            }
-        ],
-        "post_id": "post_q4_launch",
-        "targets": [
-            {
-                "platform": "linkedin",
-                "social_account_id": "conn_li_northstar",
-                "target_id": "tgt_li_01"
-            },
-            {
-                "platform": "x",
-                "social_account_id": "conn_x_northstar",
-                "target_id": "tgt_x_01"
-            },
-            {
-                "platform": "bluesky",
-                "social_account_id": "conn_bsky_northstar",
-                "target_id": "tgt_bsky_01"
-            }
-        ],
-        "title": "Peal V2 Launch Announcement",
-        "workspace_id": "ws_northstar"
-    },
-    request_options={"additional_body_parameters": {"secret_feature_enabled": True}},
-)
-```
-
-`additional_query_parameters` does the same for the query string. A list value is sent as a
-repeated key, and an entry overrides a parameter the SDK already declares under that name:
-
-```python
-client.posts.create(
-    command_id="cmd_create_post_q4_launch",
-    consistency="strong",
-    input={
-        "idempotency_key": "release_2026_12_15",
-        "parts": [
-            {
-                "media_ids": [
-                    "med_img_03"
-                ],
-                "text": "Our winter blend is back."
-            }
-        ],
-        "post_id": "post_q4_launch",
-        "targets": [
-            {
-                "platform": "linkedin",
-                "social_account_id": "conn_li_northstar",
-                "target_id": "tgt_li_01"
-            },
-            {
-                "platform": "x",
-                "social_account_id": "conn_x_northstar",
-                "target_id": "tgt_x_01"
-            },
-            {
-                "platform": "bluesky",
-                "social_account_id": "conn_bsky_northstar",
-                "target_id": "tgt_bsky_01"
-            }
-        ],
-        "title": "Peal V2 Launch Announcement",
-        "workspace_id": "ws_northstar"
-    },
-    request_options={"additional_query_parameters": {"include": ["usage", "limits"]}},
+client = Peal(
+    ...,
+    httpx_client=httpx.Client(
+        proxy="http://my.test.proxy.example.com",
+        transport=httpx.HTTPTransport(local_address="0.0.0.0"),
+    ),
 )
 ```
 

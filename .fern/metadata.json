@@ -1,0 +1,36 @@
+{
+  "cliVersion": "5.258.0",
+  "generatorName": "fernapi/fern-python-sdk",
+  "generatorVersion": "5.45.0",
+  "generatorConfig": {
+    "package_name": "peal_social",
+    "client": {
+      "class_name": "BasePeal",
+      "filename": "base_client.py",
+      "exported_class_name": "Peal",
+      "exported_filename": "client.py"
+    },
+    "additional_init_exports": [
+      {
+        "from": "webhooks_custom",
+        "imports": [
+          "PealWebhookVerificationError"
+        ]
+      }
+    ],
+    "enable_wire_tests": true,
+    "follow_redirects_by_default": true,
+    "pydantic_config": {
+      "skip_validation": true
+    },
+    "stream_abstraction": true,
+    "timeout_in_seconds": 60,
+    "use_typeddict_requests": true
+  },
+  "originGitCommit": "06ef526bd9cc67efba2b30a8e3bb2526389612ad",
+  "originGitCommitIsDirty": false,
+  "invokedBy": "ci",
+  "requestedVersion": "2.0.0-alpha.0",
+  "ciProvider": "github",
+  "sdkVersion": "2.0.0a0"
+}
