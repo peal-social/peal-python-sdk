@@ -10449,6 +10449,173 @@
       }
     },
     {
+      "id": "a4017cd2-172a-4631-a480-15c78e79e0a2",
+      "name": "Resume a paused account - default",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"commits\": [\n    {\n      \"stream\": \"post:ws_northstar:post_q4_launch\",\n      \"version\": 1\n    }\n  ],\n  \"reply\": null,\n  \"stream\": \"post:ws_northstar:post_q4_launch\",\n  \"version\": 1\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a4017cd2-172a-4631-a480-15c78e79e0a2",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "55a645db-0936-444d-a5e4-e9e1b1e9110e",
+      "name": "Resume a paused account - default - connections.resume_social_account.0",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.resume_social_account.0"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"commits\": [\n    {\n      \"stream\": \"post:ws_northstar:post_q4_launch\",\n      \"version\": 1\n    }\n  ],\n  \"reply\": null,\n  \"stream\": \"post:ws_northstar:post_q4_launch\",\n  \"version\": 1\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "55a645db-0936-444d-a5e4-e9e1b1e9110e",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "10fac75c-634c-4e8b-9f4c-01296fddcd35",
+      "name": "Resume a paused account - default - connections.resume_social_account.1",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.resume_social_account.1"
+          }
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "10fac75c-634c-4e8b-9f4c-01296fddcd35",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a2e4f100-5cf1-4332-87bb-aba465cb72c5",
+      "name": "Resume a paused account - default - connections.resume_social_account.2",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.resume_social_account.2"
+          }
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a2e4f100-5cf1-4332-87bb-aba465cb72c5",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "40b5fcf2-aef6-486e-adf8-541e3c92965e",
+      "name": "Resume a paused account - default - connections.resume_social_account.3",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.resume_social_account.3"
+          }
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "40b5fcf2-aef6-486e-adf8-541e3c92965e",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "911f2148-1b24-4ebc-a07b-c400e54a6936",
       "name": "Revoke a client connect link - default",
       "request": {
@@ -10801,7 +10968,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"connectLinks\": {\n    \"key\": {\n      \"expiresAt\": \"expiresAt\",\n      \"label\": \"label\",\n      \"maxUses\": 1,\n      \"uses\": 1\n    }\n  },\n  \"connections\": {\n    \"key\": {\n      \"displayName\": \"displayName\",\n      \"handle\": \"handle\",\n      \"loginKind\": \"instagramLogin\",\n      \"platform\": \"linkedin\",\n      \"profileId\": \"profileId\",\n      \"status\": \"active\",\n      \"tokenExpiresAt\": \"tokenExpiresAt\",\n      \"xAnalyticsOptIn\": true\n    }\n  }\n}",
+        "body": "{\n  \"connectLinks\": {\n    \"key\": {\n      \"expiresAt\": \"expiresAt\",\n      \"label\": \"label\",\n      \"maxUses\": 1,\n      \"uses\": 1\n    }\n  },\n  \"connections\": {\n    \"key\": {\n      \"displayName\": \"displayName\",\n      \"handle\": \"handle\",\n      \"loginKind\": \"instagramLogin\",\n      \"paused\": true,\n      \"platform\": \"linkedin\",\n      \"profileId\": \"profileId\",\n      \"status\": \"active\",\n      \"tokenExpiresAt\": \"tokenExpiresAt\",\n      \"xAnalyticsOptIn\": true\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -10840,7 +11007,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"connectLinks\": {\n    \"key\": {\n      \"expiresAt\": \"expiresAt\",\n      \"label\": \"label\",\n      \"maxUses\": 1,\n      \"uses\": 1\n    }\n  },\n  \"connections\": {\n    \"key\": {\n      \"displayName\": \"displayName\",\n      \"handle\": \"handle\",\n      \"loginKind\": \"instagramLogin\",\n      \"platform\": \"linkedin\",\n      \"profileId\": \"profileId\",\n      \"status\": \"active\",\n      \"tokenExpiresAt\": \"tokenExpiresAt\",\n      \"xAnalyticsOptIn\": true\n    }\n  }\n}",
+        "body": "{\n  \"connectLinks\": {\n    \"key\": {\n      \"expiresAt\": \"expiresAt\",\n      \"label\": \"label\",\n      \"maxUses\": 1,\n      \"uses\": 1\n    }\n  },\n  \"connections\": {\n    \"key\": {\n      \"displayName\": \"displayName\",\n      \"handle\": \"handle\",\n      \"loginKind\": \"instagramLogin\",\n      \"paused\": true,\n      \"platform\": \"linkedin\",\n      \"profileId\": \"profileId\",\n      \"status\": \"active\",\n      \"tokenExpiresAt\": \"tokenExpiresAt\",\n      \"xAnalyticsOptIn\": true\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -16120,6 +16287,6 @@
     }
   ],
   "meta": {
-    "total": 456
+    "total": 461
   }
 }

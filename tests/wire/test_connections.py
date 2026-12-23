@@ -344,6 +344,55 @@ def test_connections_disconnect_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/DisconnectSocialAccount", None, 1)
 
 
+def test_connections_resume_social_account() -> None:
+    """Test resumeSocialAccount endpoint with WireMock"""
+    test_id = "connections.resume_social_account.0"
+    client = get_client(test_id)
+    client.connections.resume_social_account(
+        input={"social_account_id": "socialAccountId", "workspace_id": "workspaceId"},
+    )
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_unauthorized_error() -> None:
+    """Test resumeSocialAccount endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connections.resume_social_account.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_forbidden_error() -> None:
+    """Test resumeSocialAccount endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connections.resume_social_account.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_unprocessable_entity_error() -> None:
+    """Test resumeSocialAccount endpoint error response (UnprocessableEntityError) with WireMock"""
+    test_id = "connections.resume_social_account.3"
+    client = get_client(test_id)
+    with pytest.raises(UnprocessableEntityError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
 def test_connections_revoke_connect_link() -> None:
     """Test revokeConnectLink endpoint with WireMock"""
     test_id = "connections.revoke_connect_link.0"

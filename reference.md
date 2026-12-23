@@ -3767,7 +3767,7 @@ client.billing.cancel_subscription(
 <dl>
 <dd>
 
-Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+Chooses whether X posts use the plan's monthly number or your own X app.
 </dd>
 </dl>
 </dd>
@@ -4644,7 +4644,7 @@ client.connect_sessions.finalize(
 </details>
 
 ## Connections
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L41-L91">connect_bluesky_app_password</a>(...) -> ConnectBlueskyAppPasswordConnectionsResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L42-L92">connect_bluesky_app_password</a>(...) -> ConnectBlueskyAppPasswordConnectionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4742,7 +4742,7 @@ client.connections.connect_bluesky_app_password(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L93-L146">connect</a>(...) -> ConnectSocialAccountResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L94-L147">connect</a>(...) -> ConnectSocialAccountResponse</code></summary>
 <dl>
 <dd>
 
@@ -4841,7 +4841,7 @@ client.connections.connect(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L148-L203">create_connect_link</a>(...) -> CreateConnectLinkResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L149-L204">create_connect_link</a>(...) -> CreateConnectLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -4946,7 +4946,7 @@ client.connections.create_connect_link(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L205-L253">disconnect</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L206-L254">disconnect</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5038,7 +5038,99 @@ client.connections.disconnect(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L255-L300">revoke_connect_link</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L256-L304">resume_social_account</a>(...) -> CommandReceipt</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from peal_social import Peal
+from peal_social.environment import PealEnvironment
+
+client = Peal(
+    token="<token>",
+    environment=PealEnvironment.PRODUCTION,
+)
+
+client.connections.resume_social_account(
+    input={
+        "social_account_id": "socialAccountId",
+        "workspace_id": "workspaceId"
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**input:** `ResumeSocialAccountInput` — The fields for this action.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**command_id:** `typing.Optional[str]` — Makes retries safe. Send the same ID with the same input and Peal applies it once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**consistency:** `typing.Optional[ConsistencyMode]` — `strong` waits until lists include this change. `eventual` returns right away.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L306-L351">revoke_connect_link</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5130,7 +5222,7 @@ client.connections.revoke_connect_link(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L302-L351">set_x_analytics_opt_in</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L353-L402">set_x_analytics_opt_in</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5223,7 +5315,7 @@ client.connections.set_x_analytics_opt_in(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L353-L400">get</a>(...) -> typing.Optional[GetConnectionsResponse]</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L404-L451">get</a>(...) -> typing.Optional[GetConnectionsResponse]</code></summary>
 <dl>
 <dd>
 
@@ -5320,7 +5412,7 @@ client.connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L402-L440">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L453-L491">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 

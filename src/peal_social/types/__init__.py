@@ -249,6 +249,7 @@ if typing.TYPE_CHECKING:
     from .reserve_media_upload_input import ReserveMediaUploadInput
     from .reserve_media_upload_response import ReserveMediaUploadResponse
     from .reserve_media_upload_response_reply import ReserveMediaUploadResponseReply
+    from .resume_social_account_input import ResumeSocialAccountInput
     from .retry_post_target_response import RetryPostTargetResponse
     from .retry_post_target_response_status import RetryPostTargetResponseStatus
     from .review_batch_already_exists_encoded import ReviewBatchAlreadyExistsEncoded
@@ -551,6 +552,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReserveMediaUploadInput": ".reserve_media_upload_input",
     "ReserveMediaUploadResponse": ".reserve_media_upload_response",
     "ReserveMediaUploadResponseReply": ".reserve_media_upload_response_reply",
+    "ResumeSocialAccountInput": ".resume_social_account_input",
     "RetryPostTargetResponse": ".retry_post_target_response",
     "RetryPostTargetResponseStatus": ".retry_post_target_response_status",
     "ReviewBatchAlreadyExistsEncoded": ".review_batch_already_exists_encoded",
@@ -877,6 +879,7 @@ __all__ = [
     "ReserveMediaUploadInput",
     "ReserveMediaUploadResponse",
     "ReserveMediaUploadResponseReply",
+    "ResumeSocialAccountInput",
     "RetryPostTargetResponse",
     "RetryPostTargetResponseStatus",
     "ReviewBatchAlreadyExistsEncoded",

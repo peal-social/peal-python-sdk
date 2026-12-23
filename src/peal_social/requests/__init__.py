@@ -149,6 +149,7 @@ if typing.TYPE_CHECKING:
     from .reserve_media_upload_input import ReserveMediaUploadInputParams
     from .reserve_media_upload_response import ReserveMediaUploadResponseParams
     from .reserve_media_upload_response_reply import ReserveMediaUploadResponseReplyParams
+    from .resume_social_account_input import ResumeSocialAccountInputParams
     from .retry_post_target_response import RetryPostTargetResponseParams
     from .review_batch_already_exists_encoded import ReviewBatchAlreadyExistsEncodedParams
     from .review_batch_closed_encoded import ReviewBatchClosedEncodedParams
@@ -332,6 +333,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReserveMediaUploadInputParams": ".reserve_media_upload_input",
     "ReserveMediaUploadResponseParams": ".reserve_media_upload_response",
     "ReserveMediaUploadResponseReplyParams": ".reserve_media_upload_response_reply",
+    "ResumeSocialAccountInputParams": ".resume_social_account_input",
     "RetryPostTargetResponseParams": ".retry_post_target_response",
     "ReviewBatchAlreadyExistsEncodedParams": ".review_batch_already_exists_encoded",
     "ReviewBatchClosedEncodedParams": ".review_batch_closed_encoded",
@@ -539,6 +541,7 @@ __all__ = [
     "ReserveMediaUploadInputParams",
     "ReserveMediaUploadResponseParams",
     "ReserveMediaUploadResponseReplyParams",
+    "ResumeSocialAccountInputParams",
     "RetryPostTargetResponseParams",
     "ReviewBatchAlreadyExistsEncodedParams",
     "ReviewBatchClosedEncodedParams",

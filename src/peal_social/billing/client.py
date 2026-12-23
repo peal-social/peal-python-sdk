@@ -88,7 +88,7 @@ class BillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+        Chooses whether X posts use the plan's monthly number or your own X app.
 
         Parameters
         ----------
@@ -335,7 +335,7 @@ class AsyncBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+        Chooses whether X posts use the plan's monthly number or your own X app.
 
         Parameters
         ----------

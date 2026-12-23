@@ -8,6 +8,7 @@ from ..core.stream import AsyncStream, Stream, StreamEvent
 from ..requests.connect_social_account_input import ConnectSocialAccountInputParams
 from ..requests.create_connect_link_input import CreateConnectLinkInputParams
 from ..requests.disconnect_social_account_input import DisconnectSocialAccountInputParams
+from ..requests.resume_social_account_input import ResumeSocialAccountInputParams
 from ..requests.revoke_connect_link_input import RevokeConnectLinkInputParams
 from ..requests.set_x_analytics_opt_in_input import SetXAnalyticsOptInInputParams
 from ..types.command_receipt import CommandReceipt
@@ -248,6 +249,56 @@ class ConnectionsClient:
         )
         """
         _response = self._raw_client.disconnect(
+            input=input, command_id=command_id, consistency=consistency, request_options=request_options
+        )
+        return _response.data
+
+    def resume_social_account(
+        self,
+        *,
+        input: ResumeSocialAccountInputParams,
+        command_id: typing.Optional[str] = OMIT,
+        consistency: typing.Optional[ConsistencyMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CommandReceipt:
+        """
+        Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+
+        Parameters
+        ----------
+        input : ResumeSocialAccountInputParams
+            The fields for this action.
+
+        command_id : typing.Optional[str]
+            Makes retries safe. Send the same ID with the same input and Peal applies it once.
+
+        consistency : typing.Optional[ConsistencyMode]
+            `strong` waits until lists include this change. `eventual` returns right away.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CommandReceipt
+            Command accepted and committed to the event log.
+
+        Examples
+        --------
+        from peal_social import Peal
+
+        client = Peal(
+            x_post_hog_session_id="YOUR_X_POST_HOG_SESSION_ID",
+            token="YOUR_TOKEN",
+        )
+        client.connections.resume_social_account(
+            input={
+                "social_account_id": "socialAccountId",
+                "workspace_id": "workspaceId",
+            },
+        )
+        """
+        _response = self._raw_client.resume_social_account(
             input=input, command_id=command_id, consistency=consistency, request_options=request_options
         )
         return _response.data
@@ -697,6 +748,64 @@ class AsyncConnectionsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.disconnect(
+            input=input, command_id=command_id, consistency=consistency, request_options=request_options
+        )
+        return _response.data
+
+    async def resume_social_account(
+        self,
+        *,
+        input: ResumeSocialAccountInputParams,
+        command_id: typing.Optional[str] = OMIT,
+        consistency: typing.Optional[ConsistencyMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CommandReceipt:
+        """
+        Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+
+        Parameters
+        ----------
+        input : ResumeSocialAccountInputParams
+            The fields for this action.
+
+        command_id : typing.Optional[str]
+            Makes retries safe. Send the same ID with the same input and Peal applies it once.
+
+        consistency : typing.Optional[ConsistencyMode]
+            `strong` waits until lists include this change. `eventual` returns right away.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CommandReceipt
+            Command accepted and committed to the event log.
+
+        Examples
+        --------
+        import asyncio
+
+        from peal_social import AsyncPeal
+
+        client = AsyncPeal(
+            x_post_hog_session_id="YOUR_X_POST_HOG_SESSION_ID",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.connections.resume_social_account(
+                input={
+                    "social_account_id": "socialAccountId",
+                    "workspace_id": "workspaceId",
+                },
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.resume_social_account(
             input=input, command_id=command_id, consistency=consistency, request_options=request_options
         )
         return _response.data
