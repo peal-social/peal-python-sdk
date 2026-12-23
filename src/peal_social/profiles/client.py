@@ -126,9 +126,11 @@ class ProfilesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.profiles.list(
             cursor="cursor",
@@ -211,9 +213,11 @@ class ProfilesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.profiles.create(
             display_name="displayName",
@@ -292,9 +296,11 @@ class ProfilesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.profiles.get(
             profile_id="profileId",
@@ -371,9 +377,11 @@ class ProfilesClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.profiles.upsert_by_external_id(
             external_id="externalId",
@@ -574,9 +582,11 @@ class AsyncProfilesClient(ProfilesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -640,9 +650,11 @@ class AsyncProfilesClient(ProfilesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -691,9 +703,11 @@ class AsyncProfilesClient(ProfilesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -742,9 +756,11 @@ class AsyncProfilesClient(ProfilesClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 

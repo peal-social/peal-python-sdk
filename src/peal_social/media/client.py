@@ -202,9 +202,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.delete(
             input={
@@ -294,9 +296,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.mark_ready(
             input={
@@ -393,9 +397,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.from_url(
             file_name="fileName",
@@ -496,9 +502,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.initiate_upload(
             byte_size=5979914778377748,
@@ -583,9 +591,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.abort_upload(
             media_id="mediaId",
@@ -661,9 +671,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.complete_upload(
             media_id="mediaId",
@@ -748,9 +760,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.resign_upload_parts(
             media_id="mediaId",
@@ -836,9 +850,11 @@ class MediaClient(BaseService):
         Examples
         --------
         from peal_social import Peal
+        from peal_social.environment import PealEnvironment
 
         client = Peal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
         client.media.reserve_upload(
             command_id="cmd_reserve_media_01",
@@ -1141,9 +1157,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1207,9 +1225,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1280,9 +1300,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1353,9 +1375,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1410,9 +1434,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1458,9 +1484,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1513,9 +1541,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 
@@ -1568,9 +1598,11 @@ class AsyncMediaClient(MediaClient):
         import asyncio
 
         from peal_social import AsyncPeal
+        from peal_social.environment import PealEnvironment
 
         client = AsyncPeal(
             token="YOUR_TOKEN",
+            environment=PealEnvironment.PRODUCTION,
         )
 
 

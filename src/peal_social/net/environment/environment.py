@@ -10,6 +10,8 @@ class PealEnvironment(Enum):
     """The environments available for the SDK"""
 
     DEFAULT = "https://api.peal.social"
+    PRODUCTION = "https://api.peal.social"
+    LOCAL = "http://127.0.0.1:4000"
 
     def __new__(cls, url):
         parsed_url = urlparse(url)
