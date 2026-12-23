@@ -1,2 +1,343 @@
-# peal-python-sdk
-Official Apache-2.0 Python SDK (peal-social, sync + AsyncPeal) generated with Fern from Peal OpenAPI 3.1.
+# Peal Python Library
+
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Peal%2FPython)
+
+The Peal Python library provides convenient access to the API from Python.
+
+## Table of Contents
+
+- [Reference](#reference)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Errors](#errors)
+- [Advanced](#advanced)
+  - [Retries](#retries)
+  - [Timeouts](#timeouts)
+  - [Redirects and Logging](#redirects-and-logging)
+  - [Per-request Options](#per-request-options)
+- [Contributing](#contributing)
+
+## Reference
+
+A full reference for this library is available [here](./reference.md).
+
+## Installation
+
+```sh
+pip install peal-social
+```
+
+## Usage
+
+```python
+from peal_social import Peal
+
+client = Peal(
+    token="YOUR_TOKEN",
+)
+client.posts.create(
+    command_id="cmd_create_post_q4_launch",
+    consistency="strong",
+    input={
+        "idempotency_key": "release_2026_12_15",
+        "parts": [
+            {
+                "media_ids": [
+                    "med_img_03"
+                ],
+                "text": "Our winter blend is back."
+            }
+        ],
+        "post_id": "post_q4_launch",
+        "targets": [
+            {
+                "platform": "linkedin",
+                "social_account_id": "conn_li_northstar",
+                "target_id": "tgt_li_01"
+            },
+            {
+                "platform": "x",
+                "social_account_id": "conn_x_northstar",
+                "target_id": "tgt_x_01"
+            },
+            {
+                "platform": "bluesky",
+                "social_account_id": "conn_bsky_northstar",
+                "target_id": "tgt_bsky_01"
+            }
+        ],
+        "title": "Peal V2 Launch Announcement",
+        "workspace_id": "ws_northstar"
+    },
+)
+```
+
+## Errors
+
+When the API returns a non-success status code (4xx or 5xx), the SDK raises a subclass of
+`ApiError` from `peal_social.errors`. The HTTP status code is
+available via `status_code` and the (typed, when the endpoint declares one) error body via `body`.
+
+```python
+from peal_social.errors import ApiError
+
+try:
+    client.posts.create(
+        command_id="cmd_create_post_q4_launch",
+        consistency="strong",
+        input={
+            "idempotency_key": "release_2026_12_15",
+            "parts": [
+                {
+                    "media_ids": [
+                        "med_img_03"
+                    ],
+                    "text": "Our winter blend is back."
+                }
+            ],
+            "post_id": "post_q4_launch",
+            "targets": [
+                {
+                    "platform": "linkedin",
+                    "social_account_id": "conn_li_northstar",
+                    "target_id": "tgt_li_01"
+                },
+                {
+                    "platform": "x",
+                    "social_account_id": "conn_x_northstar",
+                    "target_id": "tgt_x_01"
+                },
+                {
+                    "platform": "bluesky",
+                    "social_account_id": "conn_bsky_northstar",
+                    "target_id": "tgt_bsky_01"
+                }
+            ],
+            "title": "Peal V2 Launch Announcement",
+            "workspace_id": "ws_northstar"
+        },
+    )
+except ApiError as e:
+    print(e.status_code)
+    print(e.body)
+```
+
+## Advanced
+
+### Retries
+
+Requests that fail with a retryable status code (408, 429, and 5xx) are automatically retried with
+exponential backoff, up to a configured number of attempts. Configure the limit on the client, or
+per call:
+
+```python
+client = Peal(retry={"attempts": 3})
+client.posts.create(
+    command_id="cmd_create_post_q4_launch",
+    consistency="strong",
+    input={
+        "idempotency_key": "release_2026_12_15",
+        "parts": [
+            {
+                "media_ids": [
+                    "med_img_03"
+                ],
+                "text": "Our winter blend is back."
+            }
+        ],
+        "post_id": "post_q4_launch",
+        "targets": [
+            {
+                "platform": "linkedin",
+                "social_account_id": "conn_li_northstar",
+                "target_id": "tgt_li_01"
+            },
+            {
+                "platform": "x",
+                "social_account_id": "conn_x_northstar",
+                "target_id": "tgt_x_01"
+            },
+            {
+                "platform": "bluesky",
+                "social_account_id": "conn_bsky_northstar",
+                "target_id": "tgt_bsky_01"
+            }
+        ],
+        "title": "Peal V2 Launch Announcement",
+        "workspace_id": "ws_northstar"
+    },
+    request_options={"max_retries": 1},
+)
+```
+
+### Timeouts
+
+```py
+from peal_social import Peal
+
+sdk = Peal(timeout=10)
+```
+
+### Redirects and Logging
+
+By default, the SDK follows HTTP redirects (3xx responses) automatically. Pass
+`follow_redirects=False` to get the redirect response back as-is instead, and pass a standard
+library `logging.Logger` as `logger` to log every outgoing request and its response:
+
+```python
+import logging
+
+logger = logging.getLogger("Peal")
+logger.setLevel(logging.INFO)
+logger.addHandler(logging.StreamHandler())
+
+client = Peal(follow_redirects=False, logger=logger)
+```
+
+Both can also be changed later, with `client.set_follow_redirects(False)` and
+`client.set_logging(logger)`. `Authorization` and `Cookie` header values are always redacted in
+logged output.
+
+### Per-request Options
+
+Every method accepts a `request_options` dict to override behavior for a single call — a
+timeout, a retry limit, or additional headers. To send requests to a different base URL, pass
+`base_url` when constructing the client.
+
+```python
+client.posts.create(
+    command_id="cmd_create_post_q4_launch",
+    consistency="strong",
+    input={
+        "idempotency_key": "release_2026_12_15",
+        "parts": [
+            {
+                "media_ids": [
+                    "med_img_03"
+                ],
+                "text": "Our winter blend is back."
+            }
+        ],
+        "post_id": "post_q4_launch",
+        "targets": [
+            {
+                "platform": "linkedin",
+                "social_account_id": "conn_li_northstar",
+                "target_id": "tgt_li_01"
+            },
+            {
+                "platform": "x",
+                "social_account_id": "conn_x_northstar",
+                "target_id": "tgt_x_01"
+            },
+            {
+                "platform": "bluesky",
+                "social_account_id": "conn_bsky_northstar",
+                "target_id": "tgt_bsky_01"
+            }
+        ],
+        "title": "Peal V2 Launch Announcement",
+        "workspace_id": "ws_northstar"
+    },
+    request_options={
+        "timeout_in_seconds": 5,
+        "max_retries": 1,
+        "additional_headers": {"X-Custom-Header": "value"},
+    },
+)
+```
+
+`additional_body_parameters` sends keys the SDK does not model — a beta field, say — without
+waiting for a new release. They are merged into the request's JSON object body under the wire
+names given, and override a field the SDK already serialized under the same name:
+
+```python
+client.posts.create(
+    command_id="cmd_create_post_q4_launch",
+    consistency="strong",
+    input={
+        "idempotency_key": "release_2026_12_15",
+        "parts": [
+            {
+                "media_ids": [
+                    "med_img_03"
+                ],
+                "text": "Our winter blend is back."
+            }
+        ],
+        "post_id": "post_q4_launch",
+        "targets": [
+            {
+                "platform": "linkedin",
+                "social_account_id": "conn_li_northstar",
+                "target_id": "tgt_li_01"
+            },
+            {
+                "platform": "x",
+                "social_account_id": "conn_x_northstar",
+                "target_id": "tgt_x_01"
+            },
+            {
+                "platform": "bluesky",
+                "social_account_id": "conn_bsky_northstar",
+                "target_id": "tgt_bsky_01"
+            }
+        ],
+        "title": "Peal V2 Launch Announcement",
+        "workspace_id": "ws_northstar"
+    },
+    request_options={"additional_body_parameters": {"secret_feature_enabled": True}},
+)
+```
+
+`additional_query_parameters` does the same for the query string. A list value is sent as a
+repeated key, and an entry overrides a parameter the SDK already declares under that name:
+
+```python
+client.posts.create(
+    command_id="cmd_create_post_q4_launch",
+    consistency="strong",
+    input={
+        "idempotency_key": "release_2026_12_15",
+        "parts": [
+            {
+                "media_ids": [
+                    "med_img_03"
+                ],
+                "text": "Our winter blend is back."
+            }
+        ],
+        "post_id": "post_q4_launch",
+        "targets": [
+            {
+                "platform": "linkedin",
+                "social_account_id": "conn_li_northstar",
+                "target_id": "tgt_li_01"
+            },
+            {
+                "platform": "x",
+                "social_account_id": "conn_x_northstar",
+                "target_id": "tgt_x_01"
+            },
+            {
+                "platform": "bluesky",
+                "social_account_id": "conn_bsky_northstar",
+                "target_id": "tgt_bsky_01"
+            }
+        ],
+        "title": "Peal V2 Launch Announcement",
+        "workspace_id": "ws_northstar"
+    },
+    request_options={"additional_query_parameters": {"include": ["usage", "limits"]}},
+)
+```
+
+## Contributing
+
+While we value open-source contributions to this SDK, this library is generated programmatically.
+Additions made directly to this library would have to be moved over to our generation code,
+otherwise they would be overwritten upon the next generated release. Feel free to open a PR as
+a proof of concept, but know that we will not be able to merge it as-is. We suggest opening
+an issue first to discuss with us!
+
+On the other hand, contributions to the README are always very welcome!
