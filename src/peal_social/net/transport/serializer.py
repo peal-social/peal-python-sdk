@@ -46,14 +46,14 @@ class Serializer:
         self.errors: dict[int, Any] = {}
         self.config: Optional["SdkConfig"] = config
 
-        self.headers["User-Agent"] = "peal-social/2.0.0a0"
+        self.headers["User-Agent"] = "peal-social/2.0.0a1"
         self.headers["X-Fern-Language"] = "Python"
         self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
         self.headers["X-Fern-Platform"] = (
             f"{platform.system().lower()}/{platform.release()}"
         )
         self.headers["X-Fern-SDK-Name"] = "peal-social"
-        self.headers["X-Fern-SDK-Version"] = "2.0.0a0"
+        self.headers["X-Fern-SDK-Version"] = "2.0.0a1"
 
         # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
         #

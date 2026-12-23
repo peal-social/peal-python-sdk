@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "peal-social"
-version = "2.0.0a0"
+version = "2.0.0a1"
 license = { text = "APACHE" }
 authors = [{name = "Peal Team", email = "hello@peal.social"}]
 description = """Open-source social media scheduling (8 networks) and Meta/Google Ads control plane for teams and AI agents."""
