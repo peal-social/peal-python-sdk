@@ -35,12 +35,12 @@ class BaseClientWrapper:
         import platform
 
         headers: typing.Dict[str, str] = {
-            "User-Agent": "peal-social/2.0.0-alpha.2",
+            "User-Agent": "peal-social/2026.12.24",
             "X-Fern-Language": "Python",
             "X-Fern-Runtime": f"python/{platform.python_version()}",
             "X-Fern-Platform": f"{platform.system().lower()}/{platform.release()}",
             "X-Fern-SDK-Name": "peal-social",
-            "X-Fern-SDK-Version": "2.0.0a2",
+            "X-Fern-SDK-Version": "2026.12.24",
             **(self.get_custom_headers() or {}),
         }
         if self._x_post_hog_session_id is not None:
