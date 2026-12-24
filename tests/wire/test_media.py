@@ -164,10 +164,7 @@ def test_media_from_url_throws_bad_request_error() -> None:
             source_url="x",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/from-url", None, 1)
 
 
@@ -226,10 +223,7 @@ def test_media_from_url_throws_conflict_error() -> None:
             source_url="x",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/from-url", None, 1)
 
 
@@ -243,10 +237,7 @@ def test_media_from_url_throws_service_unavailable_error() -> None:
             source_url="x",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/from-url", None, 1)
 
 
@@ -273,10 +264,7 @@ def test_media_initiate_upload_throws_bad_request_error() -> None:
             mime_type="image/gif",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads", None, 1)
 
 
@@ -339,10 +327,7 @@ def test_media_initiate_upload_throws_conflict_error() -> None:
             mime_type="image/gif",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads", None, 1)
 
 
@@ -357,10 +342,7 @@ def test_media_initiate_upload_throws_service_unavailable_error() -> None:
             mime_type="image/gif",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads", None, 1)
 
 
@@ -383,10 +365,7 @@ def test_media_abort_upload_throws_bad_request_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "DELETE", "/v1/media/uploads/mediaId", None, 1)
 
 
@@ -441,10 +420,7 @@ def test_media_abort_upload_throws_conflict_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "DELETE", "/v1/media/uploads/mediaId", None, 1)
 
 
@@ -457,10 +433,7 @@ def test_media_abort_upload_throws_service_unavailable_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "DELETE", "/v1/media/uploads/mediaId", None, 1)
 
 
@@ -483,10 +456,7 @@ def test_media_complete_upload_throws_bad_request_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/complete", None, 1)
 
 
@@ -541,10 +511,7 @@ def test_media_complete_upload_throws_conflict_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/complete", None, 1)
 
 
@@ -557,10 +524,7 @@ def test_media_complete_upload_throws_service_unavailable_error() -> None:
             media_id="mediaId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/complete", None, 1)
 
 
@@ -585,10 +549,7 @@ def test_media_resign_upload_parts_throws_bad_request_error() -> None:
             part_numbers=[1, 1],
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/parts/resign", None, 1)
 
 
@@ -647,10 +608,7 @@ def test_media_resign_upload_parts_throws_conflict_error() -> None:
             part_numbers=[1, 1],
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/parts/resign", None, 1)
 
 
@@ -664,10 +622,7 @@ def test_media_resign_upload_parts_throws_service_unavailable_error() -> None:
             part_numbers=[1, 1],
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/media/uploads/mediaId/parts/resign", None, 1)
 
 
@@ -682,7 +637,7 @@ def test_media_reserve_upload() -> None:
             "content_type": "video/mp4",
             "file_name": "warehouse-reel-v3-original.mp4",
             "media_id": "med_reel_q4",
-            "storage_key": "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+            "storage_key": "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
             "workspace_id": "ws_northstar",
         },
     )

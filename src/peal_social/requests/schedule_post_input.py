@@ -10,6 +10,11 @@ class SchedulePostInputParams(typing_extensions.TypedDict):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    revision: typing_extensions.NotRequired[int]
+    """
+    Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed.
+    """
+
     scheduled_at: typing_extensions.Annotated[str, FieldMetadata(alias="scheduledAt")]
     time_zone: typing_extensions.Annotated[str, FieldMetadata(alias="timeZone")]
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]

@@ -6,6 +6,7 @@ from .command_id_reused_encoded import CommandIdReusedEncoded
 from .consistency_timeout_encoded import ConsistencyTimeoutEncoded
 from .empty_post_parts_encoded import EmptyPostPartsEncoded
 from .empty_post_targets_encoded import EmptyPostTargetsEncoded
+from .media_file_missing_encoded import MediaFileMissingEncoded
 from .post_not_editable_encoded import PostNotEditableEncoded
 from .post_not_found_encoded import PostNotFoundEncoded
 
@@ -16,4 +17,5 @@ UnprocessableEntityErrorBody = typing.Union[
     EmptyPostTargetsEncoded,
     ConsistencyTimeoutEncoded,
     CommandIdReusedEncoded,
+    MediaFileMissingEncoded,
 ]

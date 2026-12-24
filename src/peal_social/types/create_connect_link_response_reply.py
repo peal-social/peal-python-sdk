@@ -22,6 +22,17 @@ class CreateConnectLinkResponseReply(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    connect_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="connectUrl"),
+        pydantic.Field(
+            alias="connectUrl", description="The private link to send to the client. Shown only in this reply."
+        ),
+    ] = None
+    """
+    The private link to send to the client. Shown only in this reply.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

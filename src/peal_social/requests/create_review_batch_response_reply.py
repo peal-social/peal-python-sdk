@@ -9,3 +9,8 @@ class CreateReviewBatchResponseReplyParams(typing_extensions.TypedDict):
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
+
+    review_url: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="reviewUrl")]]
+    """
+    The private link to send to the reviewer. Shown only in this reply.
+    """

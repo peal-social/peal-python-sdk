@@ -12,26 +12,13 @@ from .iso4217currency import Iso4217Currency
 
 class AdSpendCeiling(UncheckedBaseModel):
     """
-    Owner-set hard daily and monthly spend caps and delta guardrails on an ad account.
+    Owner-set hard daily and monthly spend caps on an ad account.
     """
 
     currency: Iso4217Currency
     daily_budget_cap_cents: typing_extensions.Annotated[
         int, FieldMetadata(alias="dailyBudgetCapCents"), pydantic.Field(alias="dailyBudgetCapCents")
     ]
-    learning_phase_warn_delta_pct: typing_extensions.Annotated[
-        typing.Optional[int],
-        FieldMetadata(alias="learningPhaseWarnDeltaPct"),
-        pydantic.Field(alias="learningPhaseWarnDeltaPct"),
-    ] = None
-    max24h_budget_delta_pct: typing_extensions.Annotated[
-        typing.Optional[int], FieldMetadata(alias="max24hBudgetDeltaPct"), pydantic.Field(alias="max24hBudgetDeltaPct")
-    ] = None
-    max_campaigns_created_per24h: typing_extensions.Annotated[
-        typing.Optional[int],
-        FieldMetadata(alias="maxCampaignsCreatedPer24h"),
-        pydantic.Field(alias="maxCampaignsCreatedPer24h"),
-    ] = None
     monthly_spend_ceiling_cents: typing_extensions.Annotated[
         int, FieldMetadata(alias="monthlySpendCeilingCents"), pydantic.Field(alias="monthlySpendCeilingCents")
     ]

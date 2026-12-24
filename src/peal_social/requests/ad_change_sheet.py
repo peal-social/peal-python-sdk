@@ -21,6 +21,9 @@ class AdChangeSheetParams(typing_extensions.TypedDict):
     budget_delta_pct: typing_extensions.Annotated[typing.Optional[float], FieldMetadata(alias="budgetDeltaPct")]
     created_at: typing_extensions.Annotated[str, FieldMetadata(alias="createdAt")]
     currency: Iso4217Currency
+    current_daily_budget_minor_units: typing_extensions.Annotated[
+        typing.Optional[int], FieldMetadata(alias="currentDailyBudgetMinorUnits")
+    ]
     current_value: typing_extensions.Annotated[str, FieldMetadata(alias="currentValue")]
     field: str
     id: str
@@ -28,7 +31,13 @@ class AdChangeSheetParams(typing_extensions.TypedDict):
     learning_phase_warning: typing_extensions.Annotated[bool, FieldMetadata(alias="learningPhaseWarning")]
     network: AdNetwork
     proposed_by: typing_extensions.Annotated[str, FieldMetadata(alias="proposedBy")]
+    proposed_by_credential_id: typing_extensions.Annotated[
+        typing.Optional[str], FieldMetadata(alias="proposedByCredentialId")
+    ]
     proposed_by_kind: typing_extensions.Annotated[AdChangeSheetProposedByKind, FieldMetadata(alias="proposedByKind")]
+    proposed_daily_budget_minor_units: typing_extensions.Annotated[
+        typing.Optional[int], FieldMetadata(alias="proposedDailyBudgetMinorUnits")
+    ]
     proposed_value: typing_extensions.Annotated[str, FieldMetadata(alias="proposedValue")]
     rationale: str
     status: AdChangeStatus

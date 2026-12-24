@@ -7,6 +7,7 @@ from ...core.serialization import FieldMetadata
 from ...types.ad_change_kind import AdChangeKind
 from ...types.ad_change_status import AdChangeStatus
 from ...types.ad_network import AdNetwork
+from ...types.ad_proposal_actor_kind import AdProposalActorKind
 
 
 class GetAdsResponseProposalsValueParams(typing_extensions.TypedDict):
@@ -22,6 +23,9 @@ class GetAdsResponseProposalsValueParams(typing_extensions.TypedDict):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    current_daily_budget_cents: typing_extensions.NotRequired[
+        typing_extensions.Annotated[int, FieldMetadata(alias="currentDailyBudgetCents")]
+    ]
     current_value: typing_extensions.Annotated[str, FieldMetadata(alias="currentValue")]
     estimated_daily_spend_delta_cents: typing_extensions.NotRequired[
         typing_extensions.Annotated[int, FieldMetadata(alias="estimatedDailySpendDeltaCents")]
@@ -35,6 +39,19 @@ class GetAdsResponseProposalsValueParams(typing_extensions.TypedDict):
     previous_value_snapshot: typing_extensions.NotRequired[
         typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="previousValueSnapshot")]
     ]
+    proposed_by_credential_id: typing_extensions.NotRequired[
+        typing_extensions.Annotated[str, FieldMetadata(alias="proposedByCredentialId")]
+    ]
+    proposed_by_kind: typing_extensions.NotRequired[
+        typing_extensions.Annotated[AdProposalActorKind, FieldMetadata(alias="proposedByKind")]
+    ]
+    proposed_by_user_id: typing_extensions.NotRequired[
+        typing_extensions.Annotated[str, FieldMetadata(alias="proposedByUserId")]
+    ]
+    """
+    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    """
+
     proposed_daily_budget_cents: typing_extensions.NotRequired[
         typing_extensions.Annotated[int, FieldMetadata(alias="proposedDailyBudgetCents")]
     ]

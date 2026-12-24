@@ -8,6 +8,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.serialization import FieldMetadata
 from ...core.unchecked_base_model import UncheckedBaseModel
 from ...types.ad_account_status import AdAccountStatus
+from ...types.ad_change_limits import AdChangeLimits
 from ...types.ad_network import AdNetwork
 from ...types.ad_spend_ceiling import AdSpendCeiling
 from ...types.iso4217currency import Iso4217Currency
@@ -15,6 +16,9 @@ from ...types.iso4217currency import Iso4217Currency
 
 class GetAdsResponseAccountsValue(UncheckedBaseModel):
     ceiling: AdSpendCeiling
+    change_limits: typing_extensions.Annotated[
+        typing.Optional[AdChangeLimits], FieldMetadata(alias="changeLimits"), pydantic.Field(alias="changeLimits")
+    ] = None
     committed_daily_budget_cents: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="committedDailyBudgetCents"),

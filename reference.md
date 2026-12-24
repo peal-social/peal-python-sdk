@@ -187,7 +187,7 @@ client.workspaces.change_member_role(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L143-L194">create</a>(...) -> CreateWorkspaceResponse</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L143-L193">create</a>(...) -> CreateWorkspaceResponse</code></summary>
 <dl>
 <dd>
 
@@ -199,7 +199,7 @@ client.workspaces.change_member_role(
 <dl>
 <dd>
 
-Creates a workspace owned by the signed-in person.
+Creates a workspace owned by the signed-in person. Peal generates its id and returns it in `reply.workspaceId`. If you send a `workspaceId`, it is ignored. Send a `commandId` so a retry returns the same workspace. Without one, each request creates another.
 </dd>
 </dl>
 </dd>
@@ -227,8 +227,7 @@ client.workspaces.create(
         "name": "name",
         "owner_id": "ownerId",
         "slug": "slug",
-        "time_zone": "timeZone",
-        "workspace_id": "workspaceId"
+        "time_zone": "timeZone"
     },
 )
 
@@ -282,7 +281,7 @@ client.workspaces.create(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L196-L241">erase</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L195-L240">erase</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -373,7 +372,7 @@ client.workspaces.erase(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L243-L293">invite_member</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L242-L292">invite_member</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -467,7 +466,7 @@ client.workspaces.invite_member(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L295-L347">issue_api_key</a>(...) -> IssueApiKeyResponse</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L294-L346">issue_api_key</a>(...) -> IssueApiKeyResponse</code></summary>
 <dl>
 <dd>
 
@@ -565,7 +564,7 @@ client.workspaces.issue_api_key(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L349-L394">remove_member</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L348-L393">remove_member</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -657,7 +656,7 @@ client.workspaces.remove_member(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L396-L445">rename</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L395-L444">rename</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -750,7 +749,7 @@ client.workspaces.rename(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L447-L492">revoke_api_key</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L446-L491">revoke_api_key</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -842,7 +841,7 @@ client.workspaces.revoke_api_key(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L494-L539">revoke_invitation</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L493-L538">revoke_invitation</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -934,7 +933,7 @@ client.workspaces.revoke_invitation(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L541-L590">get_keys</a>(...) -> typing.Optional[GetKeysWorkspacesResponse]</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L540-L589">get_keys</a>(...) -> typing.Optional[GetKeysWorkspacesResponse]</code></summary>
 <dl>
 <dd>
 
@@ -1031,7 +1030,7 @@ client.workspaces.get_keys(
 </dl>
 </details>
 
-<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L592-L641">get_members</a>(...) -> typing.Optional[GetMembersWorkspacesResponse]</code></summary>
+<details><summary><code>client.workspaces.<a href="src/peal_social/workspaces/client.py#L591-L640">get_members</a>(...) -> typing.Optional[GetMembersWorkspacesResponse]</code></summary>
 <dl>
 <dd>
 
@@ -1363,7 +1362,7 @@ client.ads.get_change_sheet(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L167-L219">approve_change</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L167-L220">approve_change</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -1403,6 +1402,7 @@ client.ads.approve_change(
     consistency="strong",
     input={
         "ad_account_id": "ad_meta_northstar",
+        "expected_daily_budget_cents": 12000,
         "proposal_id": "prop_meta_01",
         "remaining_days_in_month": 15,
         "workspace_id": "ws_northstar"
@@ -1459,7 +1459,7 @@ client.ads.approve_change(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L221-L272">configure_writes</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L222-L273">configure_writes</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -1554,7 +1554,7 @@ client.ads.configure_writes(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L274-L327">connect_account</a>(...) -> ConnectAdAccountResponse</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L275-L328">connect_account</a>(...) -> ConnectAdAccountResponse</code></summary>
 <dl>
 <dd>
 
@@ -1651,7 +1651,7 @@ client.ads.connect_account(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L329-L374">disconnect_account</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L330-L375">disconnect_account</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -1743,7 +1743,7 @@ client.ads.disconnect_account(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L376-L436">propose_change</a>(...) -> ProposeAdChangeResponse</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L377-L437">propose_change</a>(...) -> ProposeAdChangeResponse</code></summary>
 <dl>
 <dd>
 
@@ -1848,7 +1848,7 @@ client.ads.propose_change(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L438-L487">reject_change</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L439-L488">reject_change</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -1941,7 +1941,7 @@ client.ads.reject_change(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L489-L536">rollback_change</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L490-L541">rollback_change</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -1980,6 +1980,7 @@ client.ads.rollback_change(
     command_id="cmd_rollback_prop_meta_01",
     consistency="strong",
     input={
+        "ad_account_id": "ad_meta_northstar",
         "proposal_id": "prop_meta_01",
         "workspace_id": "ws_northstar"
     },
@@ -2035,7 +2036,7 @@ client.ads.rollback_change(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L538-L585">get</a>(...) -> typing.Optional[GetAdsResponse]</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L543-L590">get</a>(...) -> typing.Optional[GetAdsResponse]</code></summary>
 <dl>
 <dd>
 
@@ -2132,7 +2133,7 @@ client.ads.get(
 </dl>
 </details>
 
-<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L587-L623">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.ads.<a href="src/peal_social/ads/client.py#L592-L628">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -2206,7 +2207,7 @@ client.ads.watch(
 </details>
 
 ## Analytics
-<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L32-L83">list_account_metrics</a>(...) -> OrganicAccountsAnalyticsResponse</code></summary>
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L33-L84">list_account_metrics</a>(...) -> OrganicAccountsAnalyticsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2309,7 +2310,7 @@ client.analytics.list_account_metrics()
 </dl>
 </details>
 
-<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L85-L136">list_paid_ad_metrics</a>(...) -> PaidAdsAnalyticsResponse</code></summary>
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L86-L137">list_paid_ad_metrics</a>(...) -> PaidAdsAnalyticsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2412,7 +2413,7 @@ client.analytics.list_paid_ad_metrics()
 </dl>
 </details>
 
-<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L138-L189">get_delta</a>(...) -> GetDeltaAnalyticsResponse</code></summary>
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L139-L190">get_delta</a>(...) -> GetDeltaAnalyticsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2515,7 +2516,7 @@ client.analytics.get_delta()
 </dl>
 </details>
 
-<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L191-L242">list_post_metrics</a>(...) -> OrganicPostsAnalyticsReadyResponse</code></summary>
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L192-L243">list_post_metrics</a>(...) -> OrganicPostsAnalyticsReadyResponse</code></summary>
 <dl>
 <dd>
 
@@ -2618,7 +2619,7 @@ client.analytics.list_post_metrics()
 </dl>
 </details>
 
-<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L244-L291">get</a>(...) -> typing.Optional[GetAnalyticsResponse]</code></summary>
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L245-L292">get</a>(...) -> typing.Optional[GetAnalyticsResponse]</code></summary>
 <dl>
 <dd>
 
@@ -2630,7 +2631,7 @@ client.analytics.list_post_metrics()
 <dl>
 <dd>
 
-Returns post results and ad results for the workspace, kept separate.
+Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 </dd>
 </dl>
 </dd>
@@ -2715,8 +2716,105 @@ client.analytics.get(
 </dl>
 </details>
 
+<details><summary><code>client.analytics.<a href="src/peal_social/analytics/client.py#L294-L343">get_organic</a>(...) -> typing.Optional[GetOrganicAnalyticsResponse]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns post results for the workspace, without any ad results.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from peal_social import Peal
+from peal_social.environment import PealEnvironment
+
+client = Peal(
+    token="<token>",
+    environment=PealEnvironment.PRODUCTION,
+)
+
+client.analytics.get_organic(
+    key="key",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**key:** `str` — Your workspace's ID, such as `ws_northstar`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stream:** `typing.Optional[str]` — The `stream` from a write's receipt. Send it with `version` to be sure the result includes that write.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**version:** `typing.Optional[int]` — The `version` from a write's receipt.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sig:** `typing.Optional[str]` — The `sig` from a write's receipt, if it has one.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Posts
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L44-L89">cancel</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L45-L90">cancel</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -2808,7 +2906,7 @@ client.posts.cancel(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L91-L163">create</a>(...) -> CreatePostResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L92-L164">create</a>(...) -> CreatePostResponse</code></summary>
 <dl>
 <dd>
 
@@ -2929,7 +3027,7 @@ client.posts.create(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L165-L199">retry_target</a>(...) -> RetryTargetPostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L166-L200">retry_target</a>(...) -> RetryTargetPostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3011,7 +3109,7 @@ client.posts.retry_target(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L201-L239">validate</a>(...) -> ValidatePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L202-L240">validate</a>(...) -> ValidatePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3102,7 +3200,7 @@ client.posts.validate(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L241-L291">review</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L242-L293">review</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -3114,7 +3212,7 @@ client.posts.validate(
 <dl>
 <dd>
 
-Approves a post, or sends it back to draft with a comment.
+Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 </dd>
 </dl>
 </dd>
@@ -3143,6 +3241,7 @@ client.posts.review(
         "decision": "approved",
         "post_id": "postId",
         "reviewer_name": "reviewerName",
+        "revision": 1,
         "workspace_id": "workspaceId"
     },
 )
@@ -3197,7 +3296,7 @@ client.posts.review(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L293-L345">schedule</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L295-L347">schedule</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -3293,7 +3392,7 @@ client.posts.schedule(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L347-L392">submit_for_review</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L349-L394">submit_for_review</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -3385,7 +3484,7 @@ client.posts.submit_for_review(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L394-L450">update</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L396-L452">update</a>(...) -> UpdatePostResponse</code></summary>
 <dl>
 <dd>
 
@@ -3397,7 +3496,7 @@ client.posts.submit_for_review(
 <dl>
 <dd>
 
-Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 </dd>
 </dl>
 </dd>
@@ -3492,7 +3591,7 @@ client.posts.update(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L452-L499">get</a>(...) -> typing.Optional[GetPostsResponse]</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L454-L501">get</a>(...) -> typing.Optional[GetPostsResponse]</code></summary>
 <dl>
 <dd>
 
@@ -3504,7 +3603,7 @@ client.posts.update(
 <dl>
 <dd>
 
-Returns every post in the workspace with its status and targets.
+Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 </dd>
 </dl>
 </dd>
@@ -3589,7 +3688,7 @@ client.posts.get(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L501-L537">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.posts.<a href="src/peal_social/posts/client.py#L503-L539">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -3767,7 +3866,7 @@ client.billing.cancel_subscription(
 <dl>
 <dd>
 
-Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+Chooses whether X posts use the plan's monthly number or your own X app.
 </dd>
 </dl>
 </dd>
@@ -4644,7 +4743,7 @@ client.connect_sessions.finalize(
 </details>
 
 ## Connections
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L41-L91">connect_bluesky_app_password</a>(...) -> ConnectBlueskyAppPasswordConnectionsResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L42-L92">connect_bluesky_app_password</a>(...) -> ConnectBlueskyAppPasswordConnectionsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4742,7 +4841,7 @@ client.connections.connect_bluesky_app_password(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L93-L146">connect</a>(...) -> ConnectSocialAccountResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L94-L147">connect</a>(...) -> ConnectSocialAccountResponse</code></summary>
 <dl>
 <dd>
 
@@ -4841,7 +4940,7 @@ client.connections.connect(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L148-L203">create_connect_link</a>(...) -> CreateConnectLinkResponse</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L149-L203">create_connect_link</a>(...) -> CreateConnectLinkResponse</code></summary>
 <dl>
 <dd>
 
@@ -4853,7 +4952,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-Creates a link where a client can connect their accounts to your workspace without a Peal login.
+Creates a link where a client can connect their accounts to your workspace without a Peal login. Peal makes the link and returns it once, as `connectUrl`. `expiresAt` can be at most 30 days away.
 </dd>
 </dl>
 </dd>
@@ -4891,7 +4990,6 @@ client.connections.create_connect_link(
         "expires_at": "2026-12-30T23:59:59.000Z",
         "label": "Northstar Q4 Client Onboarding",
         "max_uses": 5,
-        "token_digest": "sha256_demo_digest_northstar_q4",
         "workspace_id": "ws_northstar"
     },
 )
@@ -5038,7 +5136,99 @@ client.connections.disconnect(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L255-L300">revoke_connect_link</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L255-L303">resume_social_account</a>(...) -> CommandReceipt</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from peal_social import Peal
+from peal_social.environment import PealEnvironment
+
+client = Peal(
+    token="<token>",
+    environment=PealEnvironment.PRODUCTION,
+)
+
+client.connections.resume_social_account(
+    input={
+        "social_account_id": "socialAccountId",
+        "workspace_id": "workspaceId"
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**input:** `ResumeSocialAccountInput` — The fields for this action.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**command_id:** `typing.Optional[str]` — Makes retries safe. Send the same ID with the same input and Peal applies it once.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**consistency:** `typing.Optional[ConsistencyMode]` — `strong` waits until lists include this change. `eventual` returns right away.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L305-L350">revoke_connect_link</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5130,7 +5320,7 @@ client.connections.revoke_connect_link(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L302-L351">set_x_analytics_opt_in</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L352-L401">set_x_analytics_opt_in</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5223,7 +5413,7 @@ client.connections.set_x_analytics_opt_in(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L353-L400">get</a>(...) -> typing.Optional[GetConnectionsResponse]</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L403-L450">get</a>(...) -> typing.Optional[GetConnectionsResponse]</code></summary>
 <dl>
 <dd>
 
@@ -5320,7 +5510,7 @@ client.connections.get(
 </dl>
 </details>
 
-<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L402-L440">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
+<details><summary><code>client.connections.<a href="src/peal_social/connections/client.py#L452-L490">watch</a>(...) -> typing.Iterator[bytes]</code></summary>
 <dl>
 <dd>
 
@@ -5394,7 +5584,7 @@ client.connections.watch(
 </details>
 
 ## Reviews
-<details><summary><code>client.reviews.<a href="src/peal_social/reviews/client.py#L35-L88">create_batch</a>(...) -> CreateReviewBatchResponse</code></summary>
+<details><summary><code>client.reviews.<a href="src/peal_social/reviews/client.py#L35-L87">create_batch</a>(...) -> CreateReviewBatchResponse</code></summary>
 <dl>
 <dd>
 
@@ -5406,7 +5596,7 @@ client.connections.watch(
 <dl>
 <dd>
 
-Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
+Groups up to 100 posts into a review link that a client can open without an account. Peal makes the link and returns it once, as `reviewUrl`. `expiresAt` can be at most 30 days away.
 </dd>
 </dl>
 </dd>
@@ -5438,7 +5628,6 @@ client.reviews.create_batch(
         ],
         "review_batch_id": "rev_wk51_northstar",
         "title": "Week of Dec 15–21",
-        "token_digest": "sha256_demo_review_wk51",
         "workspace_id": "ws_northstar"
     },
 )
@@ -5493,7 +5682,7 @@ client.reviews.create_batch(
 </dl>
 </details>
 
-<details><summary><code>client.reviews.<a href="src/peal_social/reviews/client.py#L90-L140">record_decision</a>(...) -> CommandReceipt</code></summary>
+<details><summary><code>client.reviews.<a href="src/peal_social/reviews/client.py#L89-L140">record_decision</a>(...) -> CommandReceipt</code></summary>
 <dl>
 <dd>
 
@@ -5505,7 +5694,7 @@ client.reviews.create_batch(
 <dl>
 <dd>
 
-Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
+Records whether a reviewer approved a post in a batch or asked for changes. Send the `revision` the reviewer saw. If the post changed since, the call returns `PostContentChanged`. The post itself doesn't change.
 </dd>
 </dl>
 </dd>
@@ -5535,6 +5724,7 @@ client.reviews.record_decision(
         "post_id": "postId",
         "review_batch_id": "reviewBatchId",
         "reviewer_name": "reviewerName",
+        "revision": 1,
         "token_digest": None
     },
 )
@@ -6469,7 +6659,7 @@ client.media.reserve_upload(
         "content_type": "video/mp4",
         "file_name": "warehouse-reel-v3-original.mp4",
         "media_id": "med_reel_q4",
-        "storage_key": "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+        "storage_key": "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
         "workspace_id": "ws_northstar"
     },
 )
@@ -6612,7 +6802,7 @@ client.profiles.list()
 </dl>
 </details>
 
-<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L74-L124">create</a>(...) -> CreateProfilesResponse</code></summary>
+<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L74-L125">create</a>(...) -> CreateProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6682,7 +6872,7 @@ client.profiles.create(
 <dl>
 <dd>
 
-**metadata:** `typing.Optional[typing.Dict[str, str]]` 
+**metadata:** `typing.Optional[typing.Dict[str, str]]` — Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
     
 </dd>
 </dl>
@@ -6710,7 +6900,7 @@ client.profiles.create(
 </dl>
 </details>
 
-<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L126-L155">get</a>(...) -> GetProfilesResponse</code></summary>
+<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L127-L156">get</a>(...) -> GetProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6783,7 +6973,7 @@ client.profiles.get(
 </dl>
 </details>
 
-<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L157-L207">upsert_by_external_id</a>(...) -> UpsertByExternalIdProfilesResponse</code></summary>
+<details><summary><code>client.profiles.<a href="src/peal_social/profiles/client.py#L158-L209">upsert_by_external_id</a>(...) -> UpsertByExternalIdProfilesResponse</code></summary>
 <dl>
 <dd>
 
@@ -6853,7 +7043,7 @@ client.profiles.upsert_by_external_id(
 <dl>
 <dd>
 
-**metadata:** `typing.Optional[typing.Dict[str, str]]` 
+**metadata:** `typing.Optional[typing.Dict[str, str]]` — Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
     
 </dd>
 </dl>

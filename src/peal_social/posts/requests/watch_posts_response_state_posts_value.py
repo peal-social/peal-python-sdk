@@ -16,6 +16,11 @@ class WatchPostsResponseStatePostsValueParams(typing_extensions.TypedDict):
     published_at: typing_extensions.NotRequired[
         typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="publishedAt")]
     ]
+    revision: typing_extensions.NotRequired[int]
+    """
+    Revision of the post's content: `0` when created, one more after each update. Peal always sends it. Send it back when you approve the post.
+    """
+
     scheduled_at: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="scheduledAt")]
     status: WatchPostsResponseStatePostsValueStatus
     target_count: typing_extensions.Annotated[int, FieldMetadata(alias="targetCount")]

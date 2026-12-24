@@ -15,6 +15,7 @@ class GetConnectionsResponseConnectionsValueParams(typing_extensions.TypedDict):
     login_kind: typing_extensions.NotRequired[
         typing_extensions.Annotated[typing.Optional[SocialLoginKind], FieldMetadata(alias="loginKind")]
     ]
+    paused: typing_extensions.NotRequired[bool]
     platform: SocialPlatform
     profile_id: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="profileId")]]
     """

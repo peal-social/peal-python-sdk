@@ -13,10 +13,16 @@ if typing.TYPE_CHECKING:
     from .ad_account_not_approved_for_writes_encoded import AdAccountNotApprovedForWritesEncodedParams
     from .ad_account_not_found_encoded import AdAccountNotFoundEncodedParams
     from .ad_account_safety import AdAccountSafetyParams
+    from .ad_budget_change_limit_exceeded_encoded import AdBudgetChangeLimitExceededEncodedParams
+    from .ad_budget_unverified_encoded import AdBudgetUnverifiedEncodedParams
+    from .ad_campaign_creation_limit_reached_encoded import AdCampaignCreationLimitReachedEncodedParams
+    from .ad_change_amount_mismatch_encoded import AdChangeAmountMismatchEncodedParams
+    from .ad_change_limits import AdChangeLimitsParams
     from .ad_change_sheet import AdChangeSheetParams
     from .ad_connect_session import AdConnectSessionParams
     from .ad_network_capability import AdNetworkCapabilityParams
     from .ad_performance_row import AdPerformanceRowParams
+    from .ad_running_budgets_unread_encoded import AdRunningBudgetsUnreadEncodedParams
     from .ad_spend_ceiling import AdSpendCeilingParams
     from .ad_spend_ceiling_exceeded_encoded import AdSpendCeilingExceededEncodedParams
     from .analytics_backfill_pending_response import AnalyticsBackfillPendingResponseParams
@@ -36,6 +42,8 @@ if typing.TYPE_CHECKING:
     from .api_unauthorized_error_encoded import ApiUnauthorizedErrorEncodedParams
     from .api_unauthorized_error_encoded_error import ApiUnauthorizedErrorEncodedErrorParams
     from .approve_ad_change_input import ApproveAdChangeInputParams
+    from .approve_change_sheet_request import ApproveChangeSheetRequestParams
+    from .approve_post_request import ApprovePostRequestParams
     from .approve_post_response import ApprovePostResponseParams
     from .billing_not_active_encoded import BillingNotActiveEncodedParams
     from .bluesky_connection import BlueskyConnectionParams
@@ -111,6 +119,8 @@ if typing.TYPE_CHECKING:
     from .mark_media_ready_input import MarkMediaReadyInputParams
     from .media_already_deleted_encoded import MediaAlreadyDeletedEncodedParams
     from .media_already_exists_encoded import MediaAlreadyExistsEncodedParams
+    from .media_check_unavailable_encoded import MediaCheckUnavailableEncodedParams
+    from .media_file_missing_encoded import MediaFileMissingEncodedParams
     from .media_not_found_encoded import MediaNotFoundEncodedParams
     from .media_upload_status import MediaUploadStatusParams
     from .member_already_exists_encoded import MemberAlreadyExistsEncodedParams
@@ -125,6 +135,7 @@ if typing.TYPE_CHECKING:
     from .paid_ads_analytics_response import PaidAdsAnalyticsResponseParams
     from .post_already_exists_encoded import PostAlreadyExistsEncodedParams
     from .post_cannot_schedule_encoded import PostCannotScheduleEncodedParams
+    from .post_content_changed_encoded import PostContentChangedEncodedParams
     from .post_not_editable_encoded import PostNotEditableEncodedParams
     from .post_not_found_encoded import PostNotFoundEncodedParams
     from .post_not_in_review_batch_encoded import PostNotInReviewBatchEncodedParams
@@ -149,6 +160,7 @@ if typing.TYPE_CHECKING:
     from .reserve_media_upload_input import ReserveMediaUploadInputParams
     from .reserve_media_upload_response import ReserveMediaUploadResponseParams
     from .reserve_media_upload_response_reply import ReserveMediaUploadResponseReplyParams
+    from .resume_social_account_input import ResumeSocialAccountInputParams
     from .retry_post_target_response import RetryPostTargetResponseParams
     from .review_batch_already_exists_encoded import ReviewBatchAlreadyExistsEncodedParams
     from .review_batch_closed_encoded import ReviewBatchClosedEncodedParams
@@ -164,6 +176,7 @@ if typing.TYPE_CHECKING:
     from .rollback_ad_change_input import RollbackAdChangeInputParams
     from .schedule_post_input import SchedulePostInputParams
     from .set_x_analytics_opt_in_input import SetXAnalyticsOptInInputParams
+    from .share_link_expiry_out_of_range_encoded import ShareLinkExpiryOutOfRangeEncodedParams
     from .social_platform_capability import SocialPlatformCapabilityParams
     from .stream_commit import StreamCommitParams
     from .submit_post_for_review_input import SubmitPostForReviewInputParams
@@ -177,6 +190,8 @@ if typing.TYPE_CHECKING:
     from .update_post_input_parts_item import UpdatePostInputPartsItemParams
     from .update_post_input_targets_item import UpdatePostInputTargetsItemParams
     from .update_post_input_targets_item_override_parts_item import UpdatePostInputTargetsItemOverridePartsItemParams
+    from .update_post_response import UpdatePostResponseParams
+    from .update_post_response_reply import UpdatePostResponseReplyParams
     from .usage_summary import UsageSummaryParams
     from .validate_post_response import ValidatePostResponseParams
     from .validate_post_response_issues_item import ValidatePostResponseIssuesItemParams
@@ -184,7 +199,9 @@ if typing.TYPE_CHECKING:
     from .webhook_already_exists_encoded import WebhookAlreadyExistsEncodedParams
     from .webhook_not_found_encoded import WebhookNotFoundEncodedParams
     from .workspace_already_exists_encoded import WorkspaceAlreadyExistsEncodedParams
+    from .workspace_list_full_encoded import WorkspaceListFullEncodedParams
     from .workspace_not_active_encoded import WorkspaceNotActiveEncodedParams
+    from .workspace_posts_full_encoded import WorkspacePostsFullEncodedParams
     from .x_options import XOptionsParams
     from .x_platform_only_encoded import XPlatformOnlyEncodedParams
     from .you_tube_options import YouTubeOptionsParams
@@ -196,10 +213,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdAccountNotApprovedForWritesEncodedParams": ".ad_account_not_approved_for_writes_encoded",
     "AdAccountNotFoundEncodedParams": ".ad_account_not_found_encoded",
     "AdAccountSafetyParams": ".ad_account_safety",
+    "AdBudgetChangeLimitExceededEncodedParams": ".ad_budget_change_limit_exceeded_encoded",
+    "AdBudgetUnverifiedEncodedParams": ".ad_budget_unverified_encoded",
+    "AdCampaignCreationLimitReachedEncodedParams": ".ad_campaign_creation_limit_reached_encoded",
+    "AdChangeAmountMismatchEncodedParams": ".ad_change_amount_mismatch_encoded",
+    "AdChangeLimitsParams": ".ad_change_limits",
     "AdChangeSheetParams": ".ad_change_sheet",
     "AdConnectSessionParams": ".ad_connect_session",
     "AdNetworkCapabilityParams": ".ad_network_capability",
     "AdPerformanceRowParams": ".ad_performance_row",
+    "AdRunningBudgetsUnreadEncodedParams": ".ad_running_budgets_unread_encoded",
     "AdSpendCeilingExceededEncodedParams": ".ad_spend_ceiling_exceeded_encoded",
     "AdSpendCeilingParams": ".ad_spend_ceiling",
     "AnalyticsBackfillPendingResponseParams": ".analytics_backfill_pending_response",
@@ -219,6 +242,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ApiUnauthorizedErrorEncodedErrorParams": ".api_unauthorized_error_encoded_error",
     "ApiUnauthorizedErrorEncodedParams": ".api_unauthorized_error_encoded",
     "ApproveAdChangeInputParams": ".approve_ad_change_input",
+    "ApproveChangeSheetRequestParams": ".approve_change_sheet_request",
+    "ApprovePostRequestParams": ".approve_post_request",
     "ApprovePostResponseParams": ".approve_post_response",
     "BillingNotActiveEncodedParams": ".billing_not_active_encoded",
     "BlueskyConnectionParams": ".bluesky_connection",
@@ -294,6 +319,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MarkMediaReadyInputParams": ".mark_media_ready_input",
     "MediaAlreadyDeletedEncodedParams": ".media_already_deleted_encoded",
     "MediaAlreadyExistsEncodedParams": ".media_already_exists_encoded",
+    "MediaCheckUnavailableEncodedParams": ".media_check_unavailable_encoded",
+    "MediaFileMissingEncodedParams": ".media_file_missing_encoded",
     "MediaNotFoundEncodedParams": ".media_not_found_encoded",
     "MediaUploadStatusParams": ".media_upload_status",
     "MemberAlreadyExistsEncodedParams": ".member_already_exists_encoded",
@@ -308,6 +335,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PaidAdsAnalyticsResponseParams": ".paid_ads_analytics_response",
     "PostAlreadyExistsEncodedParams": ".post_already_exists_encoded",
     "PostCannotScheduleEncodedParams": ".post_cannot_schedule_encoded",
+    "PostContentChangedEncodedParams": ".post_content_changed_encoded",
     "PostNotEditableEncodedParams": ".post_not_editable_encoded",
     "PostNotFoundEncodedParams": ".post_not_found_encoded",
     "PostNotInReviewBatchEncodedParams": ".post_not_in_review_batch_encoded",
@@ -332,6 +360,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReserveMediaUploadInputParams": ".reserve_media_upload_input",
     "ReserveMediaUploadResponseParams": ".reserve_media_upload_response",
     "ReserveMediaUploadResponseReplyParams": ".reserve_media_upload_response_reply",
+    "ResumeSocialAccountInputParams": ".resume_social_account_input",
     "RetryPostTargetResponseParams": ".retry_post_target_response",
     "ReviewBatchAlreadyExistsEncodedParams": ".review_batch_already_exists_encoded",
     "ReviewBatchClosedEncodedParams": ".review_batch_closed_encoded",
@@ -347,6 +376,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RollbackAdChangeInputParams": ".rollback_ad_change_input",
     "SchedulePostInputParams": ".schedule_post_input",
     "SetXAnalyticsOptInInputParams": ".set_x_analytics_opt_in_input",
+    "ShareLinkExpiryOutOfRangeEncodedParams": ".share_link_expiry_out_of_range_encoded",
     "SocialPlatformCapabilityParams": ".social_platform_capability",
     "StreamCommitParams": ".stream_commit",
     "SubmitPostForReviewInputParams": ".submit_post_for_review_input",
@@ -360,6 +390,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePostInputPartsItemParams": ".update_post_input_parts_item",
     "UpdatePostInputTargetsItemOverridePartsItemParams": ".update_post_input_targets_item_override_parts_item",
     "UpdatePostInputTargetsItemParams": ".update_post_input_targets_item",
+    "UpdatePostResponseParams": ".update_post_response",
+    "UpdatePostResponseReplyParams": ".update_post_response_reply",
     "UsageSummaryParams": ".usage_summary",
     "ValidatePostResponseIssuesItemParams": ".validate_post_response_issues_item",
     "ValidatePostResponseParams": ".validate_post_response",
@@ -367,7 +399,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookAlreadyExistsEncodedParams": ".webhook_already_exists_encoded",
     "WebhookNotFoundEncodedParams": ".webhook_not_found_encoded",
     "WorkspaceAlreadyExistsEncodedParams": ".workspace_already_exists_encoded",
+    "WorkspaceListFullEncodedParams": ".workspace_list_full_encoded",
     "WorkspaceNotActiveEncodedParams": ".workspace_not_active_encoded",
+    "WorkspacePostsFullEncodedParams": ".workspace_posts_full_encoded",
     "XOptionsParams": ".x_options",
     "XPlatformOnlyEncodedParams": ".x_platform_only_encoded",
     "YouTubeOptionsParams": ".you_tube_options",
@@ -403,10 +437,16 @@ __all__ = [
     "AdAccountNotApprovedForWritesEncodedParams",
     "AdAccountNotFoundEncodedParams",
     "AdAccountSafetyParams",
+    "AdBudgetChangeLimitExceededEncodedParams",
+    "AdBudgetUnverifiedEncodedParams",
+    "AdCampaignCreationLimitReachedEncodedParams",
+    "AdChangeAmountMismatchEncodedParams",
+    "AdChangeLimitsParams",
     "AdChangeSheetParams",
     "AdConnectSessionParams",
     "AdNetworkCapabilityParams",
     "AdPerformanceRowParams",
+    "AdRunningBudgetsUnreadEncodedParams",
     "AdSpendCeilingExceededEncodedParams",
     "AdSpendCeilingParams",
     "AnalyticsBackfillPendingResponseParams",
@@ -426,6 +466,8 @@ __all__ = [
     "ApiUnauthorizedErrorEncodedErrorParams",
     "ApiUnauthorizedErrorEncodedParams",
     "ApproveAdChangeInputParams",
+    "ApproveChangeSheetRequestParams",
+    "ApprovePostRequestParams",
     "ApprovePostResponseParams",
     "BillingNotActiveEncodedParams",
     "BlueskyConnectionParams",
@@ -501,6 +543,8 @@ __all__ = [
     "MarkMediaReadyInputParams",
     "MediaAlreadyDeletedEncodedParams",
     "MediaAlreadyExistsEncodedParams",
+    "MediaCheckUnavailableEncodedParams",
+    "MediaFileMissingEncodedParams",
     "MediaNotFoundEncodedParams",
     "MediaUploadStatusParams",
     "MemberAlreadyExistsEncodedParams",
@@ -515,6 +559,7 @@ __all__ = [
     "PaidAdsAnalyticsResponseParams",
     "PostAlreadyExistsEncodedParams",
     "PostCannotScheduleEncodedParams",
+    "PostContentChangedEncodedParams",
     "PostNotEditableEncodedParams",
     "PostNotFoundEncodedParams",
     "PostNotInReviewBatchEncodedParams",
@@ -539,6 +584,7 @@ __all__ = [
     "ReserveMediaUploadInputParams",
     "ReserveMediaUploadResponseParams",
     "ReserveMediaUploadResponseReplyParams",
+    "ResumeSocialAccountInputParams",
     "RetryPostTargetResponseParams",
     "ReviewBatchAlreadyExistsEncodedParams",
     "ReviewBatchClosedEncodedParams",
@@ -554,6 +600,7 @@ __all__ = [
     "RollbackAdChangeInputParams",
     "SchedulePostInputParams",
     "SetXAnalyticsOptInInputParams",
+    "ShareLinkExpiryOutOfRangeEncodedParams",
     "SocialPlatformCapabilityParams",
     "StreamCommitParams",
     "SubmitPostForReviewInputParams",
@@ -567,6 +614,8 @@ __all__ = [
     "UpdatePostInputPartsItemParams",
     "UpdatePostInputTargetsItemOverridePartsItemParams",
     "UpdatePostInputTargetsItemParams",
+    "UpdatePostResponseParams",
+    "UpdatePostResponseReplyParams",
     "UsageSummaryParams",
     "ValidatePostResponseIssuesItemParams",
     "ValidatePostResponseParams",
@@ -574,7 +623,9 @@ __all__ = [
     "WebhookAlreadyExistsEncodedParams",
     "WebhookNotFoundEncodedParams",
     "WorkspaceAlreadyExistsEncodedParams",
+    "WorkspaceListFullEncodedParams",
     "WorkspaceNotActiveEncodedParams",
+    "WorkspacePostsFullEncodedParams",
     "XOptionsParams",
     "XPlatformOnlyEncodedParams",
     "YouTubeOptionsParams",

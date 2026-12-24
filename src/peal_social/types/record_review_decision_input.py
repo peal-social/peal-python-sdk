@@ -39,6 +39,11 @@ class RecordReviewDecisionInput(UncheckedBaseModel):
     reviewer_name: typing_extensions.Annotated[
         str, FieldMetadata(alias="reviewerName"), pydantic.Field(alias="reviewerName")
     ]
+    revision: int = pydantic.Field()
+    """
+    Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed.
+    """
+
     token_digest: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="tokenDigest"), pydantic.Field(alias="tokenDigest")
     ] = None

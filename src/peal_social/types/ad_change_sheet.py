@@ -30,6 +30,11 @@ class AdChangeSheet(UncheckedBaseModel):
     ] = None
     created_at: typing_extensions.Annotated[str, FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt")]
     currency: Iso4217Currency
+    current_daily_budget_minor_units: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="currentDailyBudgetMinorUnits"),
+        pydantic.Field(alias="currentDailyBudgetMinorUnits"),
+    ] = None
     current_value: typing_extensions.Annotated[
         str, FieldMetadata(alias="currentValue"), pydantic.Field(alias="currentValue")
     ]
@@ -41,9 +46,19 @@ class AdChangeSheet(UncheckedBaseModel):
     ]
     network: AdNetwork
     proposed_by: typing_extensions.Annotated[str, FieldMetadata(alias="proposedBy"), pydantic.Field(alias="proposedBy")]
+    proposed_by_credential_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="proposedByCredentialId"),
+        pydantic.Field(alias="proposedByCredentialId"),
+    ] = None
     proposed_by_kind: typing_extensions.Annotated[
         AdChangeSheetProposedByKind, FieldMetadata(alias="proposedByKind"), pydantic.Field(alias="proposedByKind")
     ]
+    proposed_daily_budget_minor_units: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="proposedDailyBudgetMinorUnits"),
+        pydantic.Field(alias="proposedDailyBudgetMinorUnits"),
+    ] = None
     proposed_value: typing_extensions.Annotated[
         str, FieldMetadata(alias="proposedValue"), pydantic.Field(alias="proposedValue")
     ]

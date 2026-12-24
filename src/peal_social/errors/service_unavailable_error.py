@@ -3,9 +3,8 @@
 import typing
 
 from ..core.api_error import ApiError
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 
 
 class ServiceUnavailableError(ApiError):
-    def __init__(self, body: ApiServiceUnavailableErrorEncoded, headers: typing.Optional[typing.Dict[str, str]] = None):
+    def __init__(self, body: typing.Any, headers: typing.Optional[typing.Dict[str, str]] = None):
         super().__init__(status_code=503, headers=headers, body=body)

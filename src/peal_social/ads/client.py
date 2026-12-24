@@ -207,6 +207,7 @@ class AdsClient:
             consistency="strong",
             input={
                 "ad_account_id": "ad_meta_northstar",
+                "expected_daily_budget_cents": 12000,
                 "proposal_id": "prop_meta_01",
                 "remaining_days_in_month": 15,
                 "workspace_id": "ws_northstar",
@@ -527,7 +528,11 @@ class AdsClient:
         client.ads.rollback_change(
             command_id="cmd_rollback_prop_meta_01",
             consistency="strong",
-            input={"proposal_id": "prop_meta_01", "workspace_id": "ws_northstar"},
+            input={
+                "ad_account_id": "ad_meta_northstar",
+                "proposal_id": "prop_meta_01",
+                "workspace_id": "ws_northstar",
+            },
         )
         """
         _response = self._raw_client.rollback_change(
@@ -822,6 +827,7 @@ class AsyncAdsClient:
                 consistency="strong",
                 input={
                     "ad_account_id": "ad_meta_northstar",
+                    "expected_daily_budget_cents": 12000,
                     "proposal_id": "prop_meta_01",
                     "remaining_days_in_month": 15,
                     "workspace_id": "ws_northstar",
@@ -1190,7 +1196,11 @@ class AsyncAdsClient:
             await client.ads.rollback_change(
                 command_id="cmd_rollback_prop_meta_01",
                 consistency="strong",
-                input={"proposal_id": "prop_meta_01", "workspace_id": "ws_northstar"},
+                input={
+                    "ad_account_id": "ad_meta_northstar",
+                    "proposal_id": "prop_meta_01",
+                    "workspace_id": "ws_northstar",
+                },
             )
 
 

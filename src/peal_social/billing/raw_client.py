@@ -21,10 +21,7 @@ from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..requests.cancel_subscription_input import CancelSubscriptionInputParams
 from ..requests.configure_x_guardrail_input import ConfigureXGuardrailInputParams
 from ..requests.remove_payment_method_input import RemovePaymentMethodInputParams
-from ..types.api_bad_request_error_encoded import ApiBadRequestErrorEncoded
-from ..types.api_conflict_error_encoded import ApiConflictErrorEncoded
 from ..types.api_not_found_error_encoded import ApiNotFoundErrorEncoded
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 from ..types.command_receipt import CommandReceipt
 from ..types.consistency_mode import ConsistencyMode
 from .types.get_entitlements_billing_response import GetEntitlementsBillingResponse
@@ -146,7 +143,7 @@ class RawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CommandReceipt]:
         """
-        Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+        Chooses whether X posts use the plan's monthly number or your own X app.
 
         Parameters
         ----------
@@ -368,9 +365,9 @@ class RawBillingClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -412,9 +409,9 @@ class RawBillingClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -423,9 +420,9 @@ class RawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -649,7 +646,7 @@ class AsyncRawBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CommandReceipt]:
         """
-        Chooses what happens after the plan's X posts are used up, and sets the monthly cap for extra ones.
+        Chooses whether X posts use the plan's monthly number or your own X app.
 
         Parameters
         ----------
@@ -871,9 +868,9 @@ class AsyncRawBillingClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -915,9 +912,9 @@ class AsyncRawBillingClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -926,9 +923,9 @@ class AsyncRawBillingClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

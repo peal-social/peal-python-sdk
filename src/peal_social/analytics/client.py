@@ -12,6 +12,7 @@ from ..types.social_platform import SocialPlatform
 from .raw_client import AsyncRawAnalyticsClient, RawAnalyticsClient
 from .types.get_analytics_response import GetAnalyticsResponse
 from .types.get_delta_analytics_response import GetDeltaAnalyticsResponse
+from .types.get_organic_analytics_response import GetOrganicAnalyticsResponse
 
 
 class AnalyticsClient:
@@ -251,7 +252,7 @@ class AnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Optional[GetAnalyticsResponse]:
         """
-        Returns post results and ad results for the workspace, kept separate.
+        Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 
         Parameters
         ----------
@@ -288,6 +289,57 @@ class AnalyticsClient:
         )
         """
         _response = self._raw_client.get(key, stream=stream, version=version, sig=sig, request_options=request_options)
+        return _response.data
+
+    def get_organic(
+        self,
+        key: str,
+        *,
+        stream: typing.Optional[str] = None,
+        version: typing.Optional[int] = None,
+        sig: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[GetOrganicAnalyticsResponse]:
+        """
+        Returns post results for the workspace, without any ad results.
+
+        Parameters
+        ----------
+        key : str
+            Your workspace's ID, such as `ws_northstar`.
+
+        stream : typing.Optional[str]
+            The `stream` from a write's receipt. Send it with `version` to be sure the result includes that write.
+
+        version : typing.Optional[int]
+            The `version` from a write's receipt.
+
+        sig : typing.Optional[str]
+            The `sig` from a write's receipt, if it has one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[GetOrganicAnalyticsResponse]
+            Success
+
+        Examples
+        --------
+        from peal_social import Peal
+
+        client = Peal(
+            x_post_hog_session_id="YOUR_X_POST_HOG_SESSION_ID",
+            token="YOUR_TOKEN",
+        )
+        client.analytics.get_organic(
+            key="key",
+        )
+        """
+        _response = self._raw_client.get_organic(
+            key, stream=stream, version=version, sig=sig, request_options=request_options
+        )
         return _response.data
 
 
@@ -560,7 +612,7 @@ class AsyncAnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Optional[GetAnalyticsResponse]:
         """
-        Returns post results and ad results for the workspace, kept separate.
+        Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 
         Parameters
         ----------
@@ -605,6 +657,65 @@ class AsyncAnalyticsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.get(
+            key, stream=stream, version=version, sig=sig, request_options=request_options
+        )
+        return _response.data
+
+    async def get_organic(
+        self,
+        key: str,
+        *,
+        stream: typing.Optional[str] = None,
+        version: typing.Optional[int] = None,
+        sig: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.Optional[GetOrganicAnalyticsResponse]:
+        """
+        Returns post results for the workspace, without any ad results.
+
+        Parameters
+        ----------
+        key : str
+            Your workspace's ID, such as `ws_northstar`.
+
+        stream : typing.Optional[str]
+            The `stream` from a write's receipt. Send it with `version` to be sure the result includes that write.
+
+        version : typing.Optional[int]
+            The `version` from a write's receipt.
+
+        sig : typing.Optional[str]
+            The `sig` from a write's receipt, if it has one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.Optional[GetOrganicAnalyticsResponse]
+            Success
+
+        Examples
+        --------
+        import asyncio
+
+        from peal_social import AsyncPeal
+
+        client = AsyncPeal(
+            x_post_hog_session_id="YOUR_X_POST_HOG_SESSION_ID",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.analytics.get_organic(
+                key="key",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_organic(
             key, stream=stream, version=version, sig=sig, request_options=request_options
         )
         return _response.data

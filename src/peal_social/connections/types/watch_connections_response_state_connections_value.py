@@ -22,6 +22,7 @@ class WatchConnectionsResponseStateConnectionsValue(UncheckedBaseModel):
     login_kind: typing_extensions.Annotated[
         typing.Optional[SocialLoginKind], FieldMetadata(alias="loginKind"), pydantic.Field(alias="loginKind")
     ] = None
+    paused: typing.Optional[bool] = None
     platform: SocialPlatform
     profile_id: typing_extensions.Annotated[
         typing.Optional[str],

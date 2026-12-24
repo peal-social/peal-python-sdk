@@ -20,7 +20,16 @@ if typing.TYPE_CHECKING:
     from .ad_account_safety import AdAccountSafety
     from .ad_account_safety_status import AdAccountSafetyStatus
     from .ad_account_status import AdAccountStatus
+    from .ad_budget_change_limit_exceeded_encoded import AdBudgetChangeLimitExceededEncoded
+    from .ad_budget_change_limit_exceeded_encoded_tag import AdBudgetChangeLimitExceededEncodedTag
+    from .ad_budget_unverified_encoded import AdBudgetUnverifiedEncoded
+    from .ad_budget_unverified_encoded_tag import AdBudgetUnverifiedEncodedTag
+    from .ad_campaign_creation_limit_reached_encoded import AdCampaignCreationLimitReachedEncoded
+    from .ad_campaign_creation_limit_reached_encoded_tag import AdCampaignCreationLimitReachedEncodedTag
+    from .ad_change_amount_mismatch_encoded import AdChangeAmountMismatchEncoded
+    from .ad_change_amount_mismatch_encoded_tag import AdChangeAmountMismatchEncodedTag
     from .ad_change_kind import AdChangeKind
+    from .ad_change_limits import AdChangeLimits
     from .ad_change_sheet import AdChangeSheet
     from .ad_change_sheet_proposed_by_kind import AdChangeSheetProposedByKind
     from .ad_change_status import AdChangeStatus
@@ -29,6 +38,9 @@ if typing.TYPE_CHECKING:
     from .ad_network import AdNetwork
     from .ad_network_capability import AdNetworkCapability
     from .ad_performance_row import AdPerformanceRow
+    from .ad_proposal_actor_kind import AdProposalActorKind
+    from .ad_running_budgets_unread_encoded import AdRunningBudgetsUnreadEncoded
+    from .ad_running_budgets_unread_encoded_tag import AdRunningBudgetsUnreadEncodedTag
     from .ad_spend_ceiling import AdSpendCeiling
     from .ad_spend_ceiling_exceeded_encoded import AdSpendCeilingExceededEncoded
     from .ad_spend_ceiling_exceeded_encoded_tag import AdSpendCeilingExceededEncodedTag
@@ -64,6 +76,8 @@ if typing.TYPE_CHECKING:
     from .api_unauthorized_error_encoded_error import ApiUnauthorizedErrorEncodedError
     from .api_unauthorized_error_encoded_tag import ApiUnauthorizedErrorEncodedTag
     from .approve_ad_change_input import ApproveAdChangeInput
+    from .approve_change_sheet_request import ApproveChangeSheetRequest
+    from .approve_post_request import ApprovePostRequest
     from .approve_post_response import ApprovePostResponse
     from .approve_post_response_status import ApprovePostResponseStatus
     from .attribution_window import AttributionWindow
@@ -179,6 +193,10 @@ if typing.TYPE_CHECKING:
     from .media_already_deleted_encoded_tag import MediaAlreadyDeletedEncodedTag
     from .media_already_exists_encoded import MediaAlreadyExistsEncoded
     from .media_already_exists_encoded_tag import MediaAlreadyExistsEncodedTag
+    from .media_check_unavailable_encoded import MediaCheckUnavailableEncoded
+    from .media_check_unavailable_encoded_tag import MediaCheckUnavailableEncodedTag
+    from .media_file_missing_encoded import MediaFileMissingEncoded
+    from .media_file_missing_encoded_tag import MediaFileMissingEncodedTag
     from .media_not_found_encoded import MediaNotFoundEncoded
     from .media_not_found_encoded_tag import MediaNotFoundEncodedTag
     from .media_type import MediaType
@@ -215,6 +233,8 @@ if typing.TYPE_CHECKING:
     from .post_already_exists_encoded_tag import PostAlreadyExistsEncodedTag
     from .post_cannot_schedule_encoded import PostCannotScheduleEncoded
     from .post_cannot_schedule_encoded_tag import PostCannotScheduleEncodedTag
+    from .post_content_changed_encoded import PostContentChangedEncoded
+    from .post_content_changed_encoded_tag import PostContentChangedEncodedTag
     from .post_not_editable_encoded import PostNotEditableEncoded
     from .post_not_editable_encoded_tag import PostNotEditableEncodedTag
     from .post_not_found_encoded import PostNotFoundEncoded
@@ -249,6 +269,7 @@ if typing.TYPE_CHECKING:
     from .reserve_media_upload_input import ReserveMediaUploadInput
     from .reserve_media_upload_response import ReserveMediaUploadResponse
     from .reserve_media_upload_response_reply import ReserveMediaUploadResponseReply
+    from .resume_social_account_input import ResumeSocialAccountInput
     from .retry_post_target_response import RetryPostTargetResponse
     from .retry_post_target_response_status import RetryPostTargetResponseStatus
     from .review_batch_already_exists_encoded import ReviewBatchAlreadyExistsEncoded
@@ -271,6 +292,8 @@ if typing.TYPE_CHECKING:
     from .rollback_ad_change_input import RollbackAdChangeInput
     from .schedule_post_input import SchedulePostInput
     from .set_x_analytics_opt_in_input import SetXAnalyticsOptInInput
+    from .share_link_expiry_out_of_range_encoded import ShareLinkExpiryOutOfRangeEncoded
+    from .share_link_expiry_out_of_range_encoded_tag import ShareLinkExpiryOutOfRangeEncodedTag
     from .social_login_kind import SocialLoginKind
     from .social_platform import SocialPlatform
     from .social_platform_capability import SocialPlatformCapability
@@ -292,6 +315,8 @@ if typing.TYPE_CHECKING:
     from .update_post_input_parts_item import UpdatePostInputPartsItem
     from .update_post_input_targets_item import UpdatePostInputTargetsItem
     from .update_post_input_targets_item_override_parts_item import UpdatePostInputTargetsItemOverridePartsItem
+    from .update_post_response import UpdatePostResponse
+    from .update_post_response_reply import UpdatePostResponseReply
     from .usage_summary import UsageSummary
     from .validate_post_response import ValidatePostResponse
     from .validate_post_response_issues_item import ValidatePostResponseIssuesItem
@@ -302,8 +327,12 @@ if typing.TYPE_CHECKING:
     from .webhook_not_found_encoded_tag import WebhookNotFoundEncodedTag
     from .workspace_already_exists_encoded import WorkspaceAlreadyExistsEncoded
     from .workspace_already_exists_encoded_tag import WorkspaceAlreadyExistsEncodedTag
+    from .workspace_list_full_encoded import WorkspaceListFullEncoded
+    from .workspace_list_full_encoded_tag import WorkspaceListFullEncodedTag
     from .workspace_not_active_encoded import WorkspaceNotActiveEncoded
     from .workspace_not_active_encoded_tag import WorkspaceNotActiveEncodedTag
+    from .workspace_posts_full_encoded import WorkspacePostsFullEncoded
+    from .workspace_posts_full_encoded_tag import WorkspacePostsFullEncodedTag
     from .workspace_role import WorkspaceRole
     from .x_billing_mode import XBillingMode
     from .x_options import XOptions
@@ -330,7 +359,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdAccountSafety": ".ad_account_safety",
     "AdAccountSafetyStatus": ".ad_account_safety_status",
     "AdAccountStatus": ".ad_account_status",
+    "AdBudgetChangeLimitExceededEncoded": ".ad_budget_change_limit_exceeded_encoded",
+    "AdBudgetChangeLimitExceededEncodedTag": ".ad_budget_change_limit_exceeded_encoded_tag",
+    "AdBudgetUnverifiedEncoded": ".ad_budget_unverified_encoded",
+    "AdBudgetUnverifiedEncodedTag": ".ad_budget_unverified_encoded_tag",
+    "AdCampaignCreationLimitReachedEncoded": ".ad_campaign_creation_limit_reached_encoded",
+    "AdCampaignCreationLimitReachedEncodedTag": ".ad_campaign_creation_limit_reached_encoded_tag",
+    "AdChangeAmountMismatchEncoded": ".ad_change_amount_mismatch_encoded",
+    "AdChangeAmountMismatchEncodedTag": ".ad_change_amount_mismatch_encoded_tag",
     "AdChangeKind": ".ad_change_kind",
+    "AdChangeLimits": ".ad_change_limits",
     "AdChangeSheet": ".ad_change_sheet",
     "AdChangeSheetProposedByKind": ".ad_change_sheet_proposed_by_kind",
     "AdChangeStatus": ".ad_change_status",
@@ -339,6 +377,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdNetwork": ".ad_network",
     "AdNetworkCapability": ".ad_network_capability",
     "AdPerformanceRow": ".ad_performance_row",
+    "AdProposalActorKind": ".ad_proposal_actor_kind",
+    "AdRunningBudgetsUnreadEncoded": ".ad_running_budgets_unread_encoded",
+    "AdRunningBudgetsUnreadEncodedTag": ".ad_running_budgets_unread_encoded_tag",
     "AdSpendCeiling": ".ad_spend_ceiling",
     "AdSpendCeilingExceededEncoded": ".ad_spend_ceiling_exceeded_encoded",
     "AdSpendCeilingExceededEncodedTag": ".ad_spend_ceiling_exceeded_encoded_tag",
@@ -372,6 +413,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ApiUnauthorizedErrorEncodedError": ".api_unauthorized_error_encoded_error",
     "ApiUnauthorizedErrorEncodedTag": ".api_unauthorized_error_encoded_tag",
     "ApproveAdChangeInput": ".approve_ad_change_input",
+    "ApproveChangeSheetRequest": ".approve_change_sheet_request",
+    "ApprovePostRequest": ".approve_post_request",
     "ApprovePostResponse": ".approve_post_response",
     "ApprovePostResponseStatus": ".approve_post_response_status",
     "AttributionWindow": ".attribution_window",
@@ -487,6 +530,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaAlreadyDeletedEncodedTag": ".media_already_deleted_encoded_tag",
     "MediaAlreadyExistsEncoded": ".media_already_exists_encoded",
     "MediaAlreadyExistsEncodedTag": ".media_already_exists_encoded_tag",
+    "MediaCheckUnavailableEncoded": ".media_check_unavailable_encoded",
+    "MediaCheckUnavailableEncodedTag": ".media_check_unavailable_encoded_tag",
+    "MediaFileMissingEncoded": ".media_file_missing_encoded",
+    "MediaFileMissingEncodedTag": ".media_file_missing_encoded_tag",
     "MediaNotFoundEncoded": ".media_not_found_encoded",
     "MediaNotFoundEncodedTag": ".media_not_found_encoded_tag",
     "MediaType": ".media_type",
@@ -517,6 +564,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostAlreadyExistsEncodedTag": ".post_already_exists_encoded_tag",
     "PostCannotScheduleEncoded": ".post_cannot_schedule_encoded",
     "PostCannotScheduleEncodedTag": ".post_cannot_schedule_encoded_tag",
+    "PostContentChangedEncoded": ".post_content_changed_encoded",
+    "PostContentChangedEncodedTag": ".post_content_changed_encoded_tag",
     "PostNotEditableEncoded": ".post_not_editable_encoded",
     "PostNotEditableEncodedTag": ".post_not_editable_encoded_tag",
     "PostNotFoundEncoded": ".post_not_found_encoded",
@@ -551,6 +600,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReserveMediaUploadInput": ".reserve_media_upload_input",
     "ReserveMediaUploadResponse": ".reserve_media_upload_response",
     "ReserveMediaUploadResponseReply": ".reserve_media_upload_response_reply",
+    "ResumeSocialAccountInput": ".resume_social_account_input",
     "RetryPostTargetResponse": ".retry_post_target_response",
     "RetryPostTargetResponseStatus": ".retry_post_target_response_status",
     "ReviewBatchAlreadyExistsEncoded": ".review_batch_already_exists_encoded",
@@ -573,6 +623,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RollbackAdChangeInput": ".rollback_ad_change_input",
     "SchedulePostInput": ".schedule_post_input",
     "SetXAnalyticsOptInInput": ".set_x_analytics_opt_in_input",
+    "ShareLinkExpiryOutOfRangeEncoded": ".share_link_expiry_out_of_range_encoded",
+    "ShareLinkExpiryOutOfRangeEncodedTag": ".share_link_expiry_out_of_range_encoded_tag",
     "SocialLoginKind": ".social_login_kind",
     "SocialPlatform": ".social_platform",
     "SocialPlatformCapability": ".social_platform_capability",
@@ -594,6 +646,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePostInputPartsItem": ".update_post_input_parts_item",
     "UpdatePostInputTargetsItem": ".update_post_input_targets_item",
     "UpdatePostInputTargetsItemOverridePartsItem": ".update_post_input_targets_item_override_parts_item",
+    "UpdatePostResponse": ".update_post_response",
+    "UpdatePostResponseReply": ".update_post_response_reply",
     "UsageSummary": ".usage_summary",
     "ValidatePostResponse": ".validate_post_response",
     "ValidatePostResponseIssuesItem": ".validate_post_response_issues_item",
@@ -604,8 +658,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookNotFoundEncodedTag": ".webhook_not_found_encoded_tag",
     "WorkspaceAlreadyExistsEncoded": ".workspace_already_exists_encoded",
     "WorkspaceAlreadyExistsEncodedTag": ".workspace_already_exists_encoded_tag",
+    "WorkspaceListFullEncoded": ".workspace_list_full_encoded",
+    "WorkspaceListFullEncodedTag": ".workspace_list_full_encoded_tag",
     "WorkspaceNotActiveEncoded": ".workspace_not_active_encoded",
     "WorkspaceNotActiveEncodedTag": ".workspace_not_active_encoded_tag",
+    "WorkspacePostsFullEncoded": ".workspace_posts_full_encoded",
+    "WorkspacePostsFullEncodedTag": ".workspace_posts_full_encoded_tag",
     "WorkspaceRole": ".workspace_role",
     "XBillingMode": ".x_billing_mode",
     "XOptions": ".x_options",
@@ -656,7 +714,16 @@ __all__ = [
     "AdAccountSafety",
     "AdAccountSafetyStatus",
     "AdAccountStatus",
+    "AdBudgetChangeLimitExceededEncoded",
+    "AdBudgetChangeLimitExceededEncodedTag",
+    "AdBudgetUnverifiedEncoded",
+    "AdBudgetUnverifiedEncodedTag",
+    "AdCampaignCreationLimitReachedEncoded",
+    "AdCampaignCreationLimitReachedEncodedTag",
+    "AdChangeAmountMismatchEncoded",
+    "AdChangeAmountMismatchEncodedTag",
     "AdChangeKind",
+    "AdChangeLimits",
     "AdChangeSheet",
     "AdChangeSheetProposedByKind",
     "AdChangeStatus",
@@ -665,6 +732,9 @@ __all__ = [
     "AdNetwork",
     "AdNetworkCapability",
     "AdPerformanceRow",
+    "AdProposalActorKind",
+    "AdRunningBudgetsUnreadEncoded",
+    "AdRunningBudgetsUnreadEncodedTag",
     "AdSpendCeiling",
     "AdSpendCeilingExceededEncoded",
     "AdSpendCeilingExceededEncodedTag",
@@ -698,6 +768,8 @@ __all__ = [
     "ApiUnauthorizedErrorEncodedError",
     "ApiUnauthorizedErrorEncodedTag",
     "ApproveAdChangeInput",
+    "ApproveChangeSheetRequest",
+    "ApprovePostRequest",
     "ApprovePostResponse",
     "ApprovePostResponseStatus",
     "AttributionWindow",
@@ -813,6 +885,10 @@ __all__ = [
     "MediaAlreadyDeletedEncodedTag",
     "MediaAlreadyExistsEncoded",
     "MediaAlreadyExistsEncodedTag",
+    "MediaCheckUnavailableEncoded",
+    "MediaCheckUnavailableEncodedTag",
+    "MediaFileMissingEncoded",
+    "MediaFileMissingEncodedTag",
     "MediaNotFoundEncoded",
     "MediaNotFoundEncodedTag",
     "MediaType",
@@ -843,6 +919,8 @@ __all__ = [
     "PostAlreadyExistsEncodedTag",
     "PostCannotScheduleEncoded",
     "PostCannotScheduleEncodedTag",
+    "PostContentChangedEncoded",
+    "PostContentChangedEncodedTag",
     "PostNotEditableEncoded",
     "PostNotEditableEncodedTag",
     "PostNotFoundEncoded",
@@ -877,6 +955,7 @@ __all__ = [
     "ReserveMediaUploadInput",
     "ReserveMediaUploadResponse",
     "ReserveMediaUploadResponseReply",
+    "ResumeSocialAccountInput",
     "RetryPostTargetResponse",
     "RetryPostTargetResponseStatus",
     "ReviewBatchAlreadyExistsEncoded",
@@ -899,6 +978,8 @@ __all__ = [
     "RollbackAdChangeInput",
     "SchedulePostInput",
     "SetXAnalyticsOptInInput",
+    "ShareLinkExpiryOutOfRangeEncoded",
+    "ShareLinkExpiryOutOfRangeEncodedTag",
     "SocialLoginKind",
     "SocialPlatform",
     "SocialPlatformCapability",
@@ -920,6 +1001,8 @@ __all__ = [
     "UpdatePostInputPartsItem",
     "UpdatePostInputTargetsItem",
     "UpdatePostInputTargetsItemOverridePartsItem",
+    "UpdatePostResponse",
+    "UpdatePostResponseReply",
     "UsageSummary",
     "ValidatePostResponse",
     "ValidatePostResponseIssuesItem",
@@ -930,8 +1013,12 @@ __all__ = [
     "WebhookNotFoundEncodedTag",
     "WorkspaceAlreadyExistsEncoded",
     "WorkspaceAlreadyExistsEncodedTag",
+    "WorkspaceListFullEncoded",
+    "WorkspaceListFullEncodedTag",
     "WorkspaceNotActiveEncoded",
     "WorkspaceNotActiveEncodedTag",
+    "WorkspacePostsFullEncoded",
+    "WorkspacePostsFullEncodedTag",
     "WorkspaceRole",
     "XBillingMode",
     "XOptions",

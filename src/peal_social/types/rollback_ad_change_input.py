@@ -10,6 +10,18 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 
 class RollbackAdChangeInput(UncheckedBaseModel):
+    ad_account_id: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="adAccountId"),
+        pydantic.Field(
+            alias="adAccountId",
+            description="Opaque identifier using only ASCII letters, digits, underscores, and hyphens",
+        ),
+    ]
+    """
+    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    """
+
     proposal_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="proposalId"),

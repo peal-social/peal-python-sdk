@@ -14,6 +14,15 @@ class ConfigureAdAccountWritesInputParams(typing_extensions.TypedDict):
     currency: typing_extensions.NotRequired[Iso4217Currency]
     daily_budget_cap_cents: typing_extensions.Annotated[int, FieldMetadata(alias="dailyBudgetCapCents")]
     enable_writes: typing_extensions.Annotated[bool, FieldMetadata(alias="enableWrites")]
+    learning_phase_warn_delta_pct: typing_extensions.NotRequired[
+        typing_extensions.Annotated[int, FieldMetadata(alias="learningPhaseWarnDeltaPct")]
+    ]
+    max24h_budget_delta_pct: typing_extensions.NotRequired[
+        typing_extensions.Annotated[int, FieldMetadata(alias="max24hBudgetDeltaPct")]
+    ]
+    max_campaigns_created_per24h: typing_extensions.NotRequired[
+        typing_extensions.Annotated[int, FieldMetadata(alias="maxCampaignsCreatedPer24h")]
+    ]
     monthly_spend_ceiling_cents: typing_extensions.Annotated[int, FieldMetadata(alias="monthlySpendCeilingCents")]
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]
     """

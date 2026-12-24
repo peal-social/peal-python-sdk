@@ -16,6 +16,11 @@ class ReviewPostInputParams(typing_extensions.TypedDict):
     """
 
     reviewer_name: typing_extensions.Annotated[str, FieldMetadata(alias="reviewerName")]
+    revision: int
+    """
+    Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed.
+    """
+
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens

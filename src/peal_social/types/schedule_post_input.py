@@ -21,6 +21,11 @@ class SchedulePostInput(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    revision: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Revision of the post's content: `0` when created, one more after each update. Read it from `WorkspacePosts` and send back the one you reviewed.
+    """
+
     scheduled_at: typing_extensions.Annotated[
         str, FieldMetadata(alias="scheduledAt"), pydantic.Field(alias="scheduledAt")
     ]
