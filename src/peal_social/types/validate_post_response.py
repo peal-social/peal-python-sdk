@@ -14,9 +14,16 @@ class ValidatePostResponse(UncheckedBaseModel):
     Pre-flight validation report without mutating state or dispatching upstream calls.
     """
 
-    issues: typing.List[ValidatePostResponseIssuesItem]
+    issues: typing.List[ValidatePostResponseIssuesItem] = pydantic.Field()
+    """
+    What would stop the post, at most the first 500.
+    """
+
     valid: bool
-    warnings: typing.List[ValidatePostResponseWarningsItem]
+    warnings: typing.List[ValidatePostResponseWarningsItem] = pydantic.Field()
+    """
+    What to check before publishing, at most the first 500.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

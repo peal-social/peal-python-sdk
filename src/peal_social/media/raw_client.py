@@ -21,10 +21,7 @@ from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..requests.delete_media_asset_input import DeleteMediaAssetInputParams
 from ..requests.mark_media_ready_input import MarkMediaReadyInputParams
 from ..requests.reserve_media_upload_input import ReserveMediaUploadInputParams
-from ..types.api_bad_request_error_encoded import ApiBadRequestErrorEncoded
-from ..types.api_conflict_error_encoded import ApiConflictErrorEncoded
 from ..types.api_not_found_error_encoded import ApiNotFoundErrorEncoded
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 from ..types.command_receipt import CommandReceipt
 from ..types.consistency_mode import ConsistencyMode
 from ..types.media_type import MediaType
@@ -300,9 +297,9 @@ class RawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -344,9 +341,9 @@ class RawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -355,9 +352,9 @@ class RawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -438,9 +435,9 @@ class RawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -482,9 +479,9 @@ class RawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -493,9 +490,9 @@ class RawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -546,9 +543,9 @@ class RawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -590,9 +587,9 @@ class RawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -601,9 +598,9 @@ class RawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -675,9 +672,9 @@ class RawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -719,9 +716,9 @@ class RawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -730,9 +727,9 @@ class RawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -796,9 +793,9 @@ class RawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -840,9 +837,9 @@ class RawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -851,9 +848,9 @@ class RawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1225,9 +1222,9 @@ class AsyncRawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1269,9 +1266,9 @@ class AsyncRawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1280,9 +1277,9 @@ class AsyncRawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1363,9 +1360,9 @@ class AsyncRawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1407,9 +1404,9 @@ class AsyncRawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1418,9 +1415,9 @@ class AsyncRawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1471,9 +1468,9 @@ class AsyncRawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1515,9 +1512,9 @@ class AsyncRawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1526,9 +1523,9 @@ class AsyncRawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1600,9 +1597,9 @@ class AsyncRawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1644,9 +1641,9 @@ class AsyncRawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1655,9 +1652,9 @@ class AsyncRawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1721,9 +1718,9 @@ class AsyncRawMediaClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1765,9 +1762,9 @@ class AsyncRawMediaClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1776,9 +1773,9 @@ class AsyncRawMediaClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

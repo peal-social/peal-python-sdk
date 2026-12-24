@@ -34,10 +34,7 @@ def test_connections_connect_bluesky_app_password_throws_bad_request_error() -> 
             identifier="x",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/connections/bluesky/app-password", None, 1)
 
 
@@ -96,10 +93,7 @@ def test_connections_connect_bluesky_app_password_throws_conflict_error() -> Non
             identifier="x",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/connections/bluesky/app-password", None, 1)
 
 
@@ -113,10 +107,7 @@ def test_connections_connect_bluesky_app_password_throws_service_unavailable_err
             identifier="x",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/connections/bluesky/app-password", None, 1)
 
 
@@ -222,16 +213,36 @@ def test_connections_create_connect_link() -> None:
             "expires_at": "2026-12-30T23:59:59.000Z",
             "label": "Northstar Q4 Client Onboarding",
             "max_uses": 5,
-            "token_digest": "sha256_demo_digest_northstar_q4",
             "workspace_id": "ws_northstar",
         },
     )
     verify_request_count(test_id, "POST", "/v1/CreateConnectLink", None, 1)
 
 
+def test_connections_create_connect_link_throws_bad_request_error() -> None:
+    """Test createConnectLink endpoint error response (BadRequestError) with WireMock"""
+    test_id = "connections.create_connect_link.1"
+    client = get_client(test_id)
+    with pytest.raises(BadRequestError) as exc_info:
+        client.connections.create_connect_link(
+            input={
+                "allowed_ad_networks": ["meta", "meta"],
+                "allowed_platforms": ["linkedin", "linkedin"],
+                "connect_link_id": "x",
+                "expires_at": "expiresAt",
+                "label": "x",
+                "max_uses": 50,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 400
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CreateConnectLink", None, 1)
+
+
 def test_connections_create_connect_link_throws_unauthorized_error() -> None:
     """Test createConnectLink endpoint error response (UnauthorizedError) with WireMock"""
-    test_id = "connections.create_connect_link.1"
+    test_id = "connections.create_connect_link.2"
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.connections.create_connect_link(
@@ -242,7 +253,6 @@ def test_connections_create_connect_link_throws_unauthorized_error() -> None:
                 "expires_at": "expiresAt",
                 "label": "x",
                 "max_uses": 50,
-                "token_digest": "x",
                 "workspace_id": "x",
             },
         )
@@ -253,7 +263,7 @@ def test_connections_create_connect_link_throws_unauthorized_error() -> None:
 
 def test_connections_create_connect_link_throws_forbidden_error() -> None:
     """Test createConnectLink endpoint error response (ForbiddenError) with WireMock"""
-    test_id = "connections.create_connect_link.2"
+    test_id = "connections.create_connect_link.3"
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.connections.create_connect_link(
@@ -264,7 +274,6 @@ def test_connections_create_connect_link_throws_forbidden_error() -> None:
                 "expires_at": "expiresAt",
                 "label": "x",
                 "max_uses": 50,
-                "token_digest": "x",
                 "workspace_id": "x",
             },
         )
@@ -273,9 +282,30 @@ def test_connections_create_connect_link_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/CreateConnectLink", None, 1)
 
 
+def test_connections_create_connect_link_throws_conflict_error() -> None:
+    """Test createConnectLink endpoint error response (ConflictError) with WireMock"""
+    test_id = "connections.create_connect_link.4"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.connections.create_connect_link(
+            input={
+                "allowed_ad_networks": ["meta", "meta"],
+                "allowed_platforms": ["linkedin", "linkedin"],
+                "connect_link_id": "x",
+                "expires_at": "expiresAt",
+                "label": "x",
+                "max_uses": 50,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CreateConnectLink", None, 1)
+
+
 def test_connections_create_connect_link_throws_unprocessable_entity_error() -> None:
     """Test createConnectLink endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "connections.create_connect_link.3"
+    test_id = "connections.create_connect_link.5"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.connections.create_connect_link(
@@ -286,7 +316,6 @@ def test_connections_create_connect_link_throws_unprocessable_entity_error() -> 
                 "expires_at": "expiresAt",
                 "label": "x",
                 "max_uses": 50,
-                "token_digest": "x",
                 "workspace_id": "x",
             },
         )
@@ -342,6 +371,55 @@ def test_connections_disconnect_throws_unprocessable_entity_error() -> None:
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/DisconnectSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account() -> None:
+    """Test resumeSocialAccount endpoint with WireMock"""
+    test_id = "connections.resume_social_account.0"
+    client = get_client(test_id)
+    client.connections.resume_social_account(
+        input={"social_account_id": "socialAccountId", "workspace_id": "workspaceId"},
+    )
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_unauthorized_error() -> None:
+    """Test resumeSocialAccount endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "connections.resume_social_account.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_forbidden_error() -> None:
+    """Test resumeSocialAccount endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "connections.resume_social_account.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
+
+
+def test_connections_resume_social_account_throws_unprocessable_entity_error() -> None:
+    """Test resumeSocialAccount endpoint error response (UnprocessableEntityError) with WireMock"""
+    test_id = "connections.resume_social_account.3"
+    client = get_client(test_id)
+    with pytest.raises(UnprocessableEntityError) as exc_info:
+        client.connections.resume_social_account(
+            input={"social_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ResumeSocialAccount", None, 1)
 
 
 def test_connections_revoke_connect_link() -> None:

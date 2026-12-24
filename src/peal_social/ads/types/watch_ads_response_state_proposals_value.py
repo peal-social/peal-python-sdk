@@ -10,6 +10,7 @@ from ...core.unchecked_base_model import UncheckedBaseModel
 from ...types.ad_change_kind import AdChangeKind
 from ...types.ad_change_status import AdChangeStatus
 from ...types.ad_network import AdNetwork
+from ...types.ad_proposal_actor_kind import AdProposalActorKind
 
 
 class WatchAdsResponseStateProposalsValue(UncheckedBaseModel):
@@ -37,6 +38,11 @@ class WatchAdsResponseStateProposalsValue(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    current_daily_budget_cents: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="currentDailyBudgetCents"),
+        pydantic.Field(alias="currentDailyBudgetCents"),
+    ] = None
     current_value: typing_extensions.Annotated[
         str, FieldMetadata(alias="currentValue"), pydantic.Field(alias="currentValue")
     ]
@@ -56,6 +62,28 @@ class WatchAdsResponseStateProposalsValue(UncheckedBaseModel):
         FieldMetadata(alias="previousValueSnapshot"),
         pydantic.Field(alias="previousValueSnapshot"),
     ] = None
+    proposed_by_credential_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="proposedByCredentialId"),
+        pydantic.Field(alias="proposedByCredentialId"),
+    ] = None
+    proposed_by_kind: typing_extensions.Annotated[
+        typing.Optional[AdProposalActorKind],
+        FieldMetadata(alias="proposedByKind"),
+        pydantic.Field(alias="proposedByKind"),
+    ] = None
+    proposed_by_user_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="proposedByUserId"),
+        pydantic.Field(
+            alias="proposedByUserId",
+            description="Opaque identifier using only ASCII letters, digits, underscores, and hyphens",
+        ),
+    ] = None
+    """
+    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    """
+
     proposed_daily_budget_cents: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="proposedDailyBudgetCents"),

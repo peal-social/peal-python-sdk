@@ -6,7 +6,7 @@ license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "peal-social"
-version = "2.0.0a1"
+version = "2.0.0a2"
 description = "Official Peal SDK for scheduling social media posts and managing Meta and Google Ads."
 readme = "README.md"
 authors = [

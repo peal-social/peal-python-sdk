@@ -10,6 +10,7 @@ class ApproveAdChangeInputParams(typing_extensions.TypedDict):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    expected_daily_budget_cents: typing_extensions.Annotated[int, FieldMetadata(alias="expectedDailyBudgetCents")]
     proposal_id: typing_extensions.Annotated[str, FieldMetadata(alias="proposalId")]
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens

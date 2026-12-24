@@ -27,9 +27,6 @@ class CreateReviewBatchInput(UncheckedBaseModel):
     """
 
     title: str
-    token_digest: typing_extensions.Annotated[
-        str, FieldMetadata(alias="tokenDigest"), pydantic.Field(alias="tokenDigest")
-    ]
     workspace_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="workspaceId"),

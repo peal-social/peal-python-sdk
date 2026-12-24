@@ -21,6 +21,11 @@ class GetPostsResponsePostsValue(UncheckedBaseModel):
     published_at: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="publishedAt"), pydantic.Field(alias="publishedAt")
     ] = None
+    revision: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Revision of the post's content: `0` when created, one more after each update. Peal always sends it. Send it back when you approve the post.
+    """
+
     scheduled_at: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="scheduledAt"), pydantic.Field(alias="scheduledAt")
     ] = None

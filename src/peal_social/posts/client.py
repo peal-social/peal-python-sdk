@@ -14,6 +14,7 @@ from ..requests.update_post_input import UpdatePostInputParams
 from ..types.command_receipt import CommandReceipt
 from ..types.consistency_mode import ConsistencyMode
 from ..types.create_post_response import CreatePostResponse
+from ..types.update_post_response import UpdatePostResponse
 from .raw_client import AsyncRawPostsClient, RawPostsClient
 from .requests.validate_post_request_parts_item import ValidatePostRequestPartsItemParams
 from .requests.validate_post_request_targets_item import ValidatePostRequestTargetsItemParams
@@ -247,7 +248,7 @@ class PostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Approves a post, or sends it back to draft with a comment.
+        Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 
         Parameters
         ----------
@@ -281,6 +282,7 @@ class PostsClient:
                 "decision": "approved",
                 "post_id": "postId",
                 "reviewer_name": "reviewerName",
+                "revision": 1,
                 "workspace_id": "workspaceId",
             },
         )
@@ -398,9 +400,9 @@ class PostsClient:
         command_id: typing.Optional[str] = OMIT,
         consistency: typing.Optional[ConsistencyMode] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> CommandReceipt:
+    ) -> UpdatePostResponse:
         """
-        Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+        Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 
         Parameters
         ----------
@@ -418,7 +420,7 @@ class PostsClient:
 
         Returns
         -------
-        CommandReceipt
+        UpdatePostResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -459,7 +461,7 @@ class PostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Optional[GetPostsResponse]:
         """
-        Returns every post in the workspace with its status and targets.
+        Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 
         Parameters
         ----------
@@ -793,7 +795,7 @@ class AsyncPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Approves a post, or sends it back to draft with a comment.
+        Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 
         Parameters
         ----------
@@ -832,6 +834,7 @@ class AsyncPostsClient:
                     "decision": "approved",
                     "post_id": "postId",
                     "reviewer_name": "reviewerName",
+                    "revision": 1,
                     "workspace_id": "workspaceId",
                 },
             )
@@ -968,9 +971,9 @@ class AsyncPostsClient:
         command_id: typing.Optional[str] = OMIT,
         consistency: typing.Optional[ConsistencyMode] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> CommandReceipt:
+    ) -> UpdatePostResponse:
         """
-        Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+        Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 
         Parameters
         ----------
@@ -988,7 +991,7 @@ class AsyncPostsClient:
 
         Returns
         -------
-        CommandReceipt
+        UpdatePostResponse
             Command accepted and committed to the event log.
 
         Examples
@@ -1037,7 +1040,7 @@ class AsyncPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Optional[GetPostsResponse]:
         """
-        Returns every post in the workspace with its status and targets.
+        Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 
         Parameters
         ----------

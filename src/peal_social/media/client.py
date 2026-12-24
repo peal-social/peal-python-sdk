@@ -414,7 +414,7 @@ class MediaClient:
                 "content_type": "video/mp4",
                 "file_name": "warehouse-reel-v3-original.mp4",
                 "media_id": "med_reel_q4",
-                "storage_key": "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+                "storage_key": "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
                 "workspace_id": "ws_northstar",
             },
         )
@@ -877,7 +877,7 @@ class AsyncMediaClient:
                     "content_type": "video/mp4",
                     "file_name": "warehouse-reel-v3-original.mp4",
                     "media_id": "med_reel_q4",
-                    "storage_key": "ws_northstar/med_reel_q4/warehouse-reel-v3-original.mp4",
+                    "storage_key": "workspaces/ws_northstar/media/med_reel_q4/warehouse-reel-v3-original.mp4",
                     "workspace_id": "ws_northstar",
                 },
             )

@@ -7,18 +7,9 @@ from ..types.iso4217currency import Iso4217Currency
 
 class AdSpendCeilingParams(typing_extensions.TypedDict):
     """
-    Owner-set hard daily and monthly spend caps and delta guardrails on an ad account.
+    Owner-set hard daily and monthly spend caps on an ad account.
     """
 
     currency: Iso4217Currency
     daily_budget_cap_cents: typing_extensions.Annotated[int, FieldMetadata(alias="dailyBudgetCapCents")]
-    learning_phase_warn_delta_pct: typing_extensions.NotRequired[
-        typing_extensions.Annotated[int, FieldMetadata(alias="learningPhaseWarnDeltaPct")]
-    ]
-    max24h_budget_delta_pct: typing_extensions.NotRequired[
-        typing_extensions.Annotated[int, FieldMetadata(alias="max24hBudgetDeltaPct")]
-    ]
-    max_campaigns_created_per24h: typing_extensions.NotRequired[
-        typing_extensions.Annotated[int, FieldMetadata(alias="maxCampaignsCreatedPer24h")]
-    ]
     monthly_spend_ceiling_cents: typing_extensions.Annotated[int, FieldMetadata(alias="monthlySpendCeilingCents")]

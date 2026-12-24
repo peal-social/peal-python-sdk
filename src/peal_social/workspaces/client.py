@@ -149,7 +149,7 @@ class WorkspacesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateWorkspaceResponse:
         """
-        Creates a workspace owned by the signed-in person.
+        Creates a workspace owned by the signed-in person. Peal generates its id and returns it in `reply.workspaceId`. If you send a `workspaceId`, it is ignored. Send a `commandId` so a retry returns the same workspace. Without one, each request creates another.
 
         Parameters
         ----------
@@ -184,7 +184,6 @@ class WorkspacesClient:
                 "owner_id": "ownerId",
                 "slug": "slug",
                 "time_zone": "timeZone",
-                "workspace_id": "workspaceId",
             },
         )
         """
@@ -784,7 +783,7 @@ class AsyncWorkspacesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateWorkspaceResponse:
         """
-        Creates a workspace owned by the signed-in person.
+        Creates a workspace owned by the signed-in person. Peal generates its id and returns it in `reply.workspaceId`. If you send a `workspaceId`, it is ignored. Send a `commandId` so a retry returns the same workspace. Without one, each request creates another.
 
         Parameters
         ----------
@@ -824,7 +823,6 @@ class AsyncWorkspacesClient:
                     "owner_id": "ownerId",
                     "slug": "slug",
                     "time_zone": "timeZone",
-                    "workspace_id": "workspaceId",
                 },
             )
 

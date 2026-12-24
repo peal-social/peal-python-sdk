@@ -18,16 +18,14 @@ from ..errors.service_unavailable_error import ServiceUnavailableError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.ad_network import AdNetwork
-from ..types.api_bad_request_error_encoded import ApiBadRequestErrorEncoded
-from ..types.api_conflict_error_encoded import ApiConflictErrorEncoded
 from ..types.api_not_found_error_encoded import ApiNotFoundErrorEncoded
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 from ..types.organic_accounts_analytics_response import OrganicAccountsAnalyticsResponse
 from ..types.organic_posts_analytics_ready_response import OrganicPostsAnalyticsReadyResponse
 from ..types.paid_ads_analytics_response import PaidAdsAnalyticsResponse
 from ..types.social_platform import SocialPlatform
 from .types.get_analytics_response import GetAnalyticsResponse
 from .types.get_delta_analytics_response import GetDeltaAnalyticsResponse
+from .types.get_organic_analytics_response import GetOrganicAnalyticsResponse
 from pydantic import ValidationError
 
 
@@ -94,9 +92,9 @@ class RawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -138,9 +136,9 @@ class RawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -149,9 +147,9 @@ class RawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -224,9 +222,9 @@ class RawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -268,9 +266,9 @@ class RawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -279,9 +277,9 @@ class RawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -354,9 +352,9 @@ class RawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -398,9 +396,9 @@ class RawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -409,9 +407,9 @@ class RawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -484,9 +482,9 @@ class RawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -528,9 +526,9 @@ class RawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -539,9 +537,9 @@ class RawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -565,7 +563,7 @@ class RawAnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Optional[GetAnalyticsResponse]]:
         """
-        Returns post results and ad results for the workspace, kept separate.
+        Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 
         Parameters
         ----------
@@ -607,6 +605,104 @@ class RawAnalyticsClient:
                     typing.Optional[GetAnalyticsResponse],
                     construct_type(
                         type_=typing.Optional[GetAnalyticsResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_organic(
+        self,
+        key: str,
+        *,
+        stream: typing.Optional[str] = None,
+        version: typing.Optional[int] = None,
+        sig: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.Optional[GetOrganicAnalyticsResponse]]:
+        """
+        Returns post results for the workspace, without any ad results.
+
+        Parameters
+        ----------
+        key : str
+            Your workspace's ID, such as `ws_northstar`.
+
+        stream : typing.Optional[str]
+            The `stream` from a write's receipt. Send it with `version` to be sure the result includes that write.
+
+        version : typing.Optional[int]
+            The `version` from a write's receipt.
+
+        sig : typing.Optional[str]
+            The `sig` from a write's receipt, if it has one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.Optional[GetOrganicAnalyticsResponse]]
+            Success
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/WorkspaceOrganicAnalytics/{encode_path_param(key)}",
+            method="GET",
+            params={
+                "stream": stream,
+                "version": version,
+                "sig": sig,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return HttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[GetOrganicAnalyticsResponse],
+                    construct_type(
+                        type_=typing.Optional[GetOrganicAnalyticsResponse],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -717,9 +813,9 @@ class AsyncRawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -761,9 +857,9 @@ class AsyncRawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -772,9 +868,9 @@ class AsyncRawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -847,9 +943,9 @@ class AsyncRawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -891,9 +987,9 @@ class AsyncRawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -902,9 +998,9 @@ class AsyncRawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -977,9 +1073,9 @@ class AsyncRawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1021,9 +1117,9 @@ class AsyncRawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1032,9 +1128,9 @@ class AsyncRawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1107,9 +1203,9 @@ class AsyncRawAnalyticsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1151,9 +1247,9 @@ class AsyncRawAnalyticsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1162,9 +1258,9 @@ class AsyncRawAnalyticsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1188,7 +1284,7 @@ class AsyncRawAnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Optional[GetAnalyticsResponse]]:
         """
-        Returns post results and ad results for the workspace, kept separate.
+        Returns post results and ad results for the workspace, kept separate. Needs the `ads:read` scope.
 
         Parameters
         ----------
@@ -1230,6 +1326,104 @@ class AsyncRawAnalyticsClient:
                     typing.Optional[GetAnalyticsResponse],
                     construct_type(
                         type_=typing.Optional[GetAnalyticsResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_organic(
+        self,
+        key: str,
+        *,
+        stream: typing.Optional[str] = None,
+        version: typing.Optional[int] = None,
+        sig: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.Optional[GetOrganicAnalyticsResponse]]:
+        """
+        Returns post results for the workspace, without any ad results.
+
+        Parameters
+        ----------
+        key : str
+            Your workspace's ID, such as `ws_northstar`.
+
+        stream : typing.Optional[str]
+            The `stream` from a write's receipt. Send it with `version` to be sure the result includes that write.
+
+        version : typing.Optional[int]
+            The `version` from a write's receipt.
+
+        sig : typing.Optional[str]
+            The `sig` from a write's receipt, if it has one.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.Optional[GetOrganicAnalyticsResponse]]
+            Success
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/WorkspaceOrganicAnalytics/{encode_path_param(key)}",
+            method="GET",
+            params={
+                "stream": stream,
+                "version": version,
+                "sig": sig,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                if _response is None or not _response.text.strip():
+                    return AsyncHttpResponse(response=_response, data=None)
+                _data = typing.cast(
+                    typing.Optional[GetOrganicAnalyticsResponse],
+                    construct_type(
+                        type_=typing.Optional[GetOrganicAnalyticsResponse],  # type: ignore
                         object_=_response.json(),
                     ),
                 )

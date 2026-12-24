@@ -11,11 +11,16 @@ if typing.TYPE_CHECKING:
         GetAnalyticsResponseOrganicPostsValue,
         GetAnalyticsResponseOrganicPostsValueSource,
         GetDeltaAnalyticsResponse,
+        GetOrganicAnalyticsResponse,
+        GetOrganicAnalyticsResponseOrganicPostsValue,
+        GetOrganicAnalyticsResponseOrganicPostsValueSource,
     )
     from .requests import (
         GetAnalyticsResponseOrganicPostsValueParams,
         GetAnalyticsResponseParams,
         GetDeltaAnalyticsResponseParams,
+        GetOrganicAnalyticsResponseOrganicPostsValueParams,
+        GetOrganicAnalyticsResponseParams,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "GetAnalyticsResponse": ".types",
@@ -25,6 +30,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetAnalyticsResponseParams": ".requests",
     "GetDeltaAnalyticsResponse": ".types",
     "GetDeltaAnalyticsResponseParams": ".requests",
+    "GetOrganicAnalyticsResponse": ".types",
+    "GetOrganicAnalyticsResponseOrganicPostsValue": ".types",
+    "GetOrganicAnalyticsResponseOrganicPostsValueParams": ".requests",
+    "GetOrganicAnalyticsResponseOrganicPostsValueSource": ".types",
+    "GetOrganicAnalyticsResponseParams": ".requests",
 }
 
 
@@ -57,4 +67,9 @@ __all__ = [
     "GetAnalyticsResponseParams",
     "GetDeltaAnalyticsResponse",
     "GetDeltaAnalyticsResponseParams",
+    "GetOrganicAnalyticsResponse",
+    "GetOrganicAnalyticsResponseOrganicPostsValue",
+    "GetOrganicAnalyticsResponseOrganicPostsValueParams",
+    "GetOrganicAnalyticsResponseOrganicPostsValueSource",
+    "GetOrganicAnalyticsResponseParams",
 ]

@@ -25,15 +25,15 @@ class CreateWorkspaceInput(UncheckedBaseModel):
     slug: str
     time_zone: typing_extensions.Annotated[str, FieldMetadata(alias="timeZone"), pydantic.Field(alias="timeZone")]
     workspace_id: typing_extensions.Annotated[
-        str,
+        typing.Optional[str],
         FieldMetadata(alias="workspaceId"),
         pydantic.Field(
             alias="workspaceId",
-            description="Opaque identifier using only ASCII letters, digits, underscores, and hyphens",
+            description="Ignored. Peal generates the workspace's id and returns it in `reply.workspaceId`.",
         ),
-    ]
+    ] = None
     """
-    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    Ignored. Peal generates the workspace's id and returns it in `reply.workspaceId`.
     """
 
     if IS_PYDANTIC_V2:

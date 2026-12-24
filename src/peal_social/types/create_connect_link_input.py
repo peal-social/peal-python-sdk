@@ -33,9 +33,6 @@ class CreateConnectLinkInput(UncheckedBaseModel):
     expires_at: typing_extensions.Annotated[str, FieldMetadata(alias="expiresAt"), pydantic.Field(alias="expiresAt")]
     label: str
     max_uses: typing_extensions.Annotated[int, FieldMetadata(alias="maxUses"), pydantic.Field(alias="maxUses")]
-    token_digest: typing_extensions.Annotated[
-        str, FieldMetadata(alias="tokenDigest"), pydantic.Field(alias="tokenDigest")
-    ]
     workspace_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="workspaceId"),

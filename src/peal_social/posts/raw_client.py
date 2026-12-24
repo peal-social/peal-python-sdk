@@ -29,13 +29,11 @@ from ..requests.review_post_input import ReviewPostInputParams
 from ..requests.schedule_post_input import SchedulePostInputParams
 from ..requests.submit_post_for_review_input import SubmitPostForReviewInputParams
 from ..requests.update_post_input import UpdatePostInputParams
-from ..types.api_bad_request_error_encoded import ApiBadRequestErrorEncoded
-from ..types.api_conflict_error_encoded import ApiConflictErrorEncoded
 from ..types.api_not_found_error_encoded import ApiNotFoundErrorEncoded
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 from ..types.command_receipt import CommandReceipt
 from ..types.consistency_mode import ConsistencyMode
 from ..types.create_post_response import CreatePostResponse
+from ..types.update_post_response import UpdatePostResponse
 from .requests.validate_post_request_parts_item import ValidatePostRequestPartsItemParams
 from .requests.validate_post_request_targets_item import ValidatePostRequestTargetsItemParams
 from .types.get_posts_response import GetPostsResponse
@@ -228,8 +226,30 @@ class RawPostsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -287,9 +307,9 @@ class RawPostsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -331,9 +351,9 @@ class RawPostsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -342,9 +362,9 @@ class RawPostsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -413,9 +433,9 @@ class RawPostsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -457,9 +477,9 @@ class RawPostsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -468,9 +488,9 @@ class RawPostsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -493,7 +513,7 @@ class RawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CommandReceipt]:
         """
-        Approves a post, or sends it back to draft with a comment.
+        Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 
         Parameters
         ----------
@@ -553,6 +573,17 @@ class RawPostsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -651,6 +682,17 @@ class RawPostsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -785,9 +827,9 @@ class RawPostsClient:
         command_id: typing.Optional[str] = OMIT,
         consistency: typing.Optional[ConsistencyMode] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[CommandReceipt]:
+    ) -> HttpResponse[UpdatePostResponse]:
         """
-        Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+        Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 
         Parameters
         ----------
@@ -805,7 +847,7 @@ class RawPostsClient:
 
         Returns
         -------
-        HttpResponse[CommandReceipt]
+        HttpResponse[UpdatePostResponse]
             Command accepted and committed to the event log.
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -827,9 +869,9 @@ class RawPostsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CommandReceipt,
+                    UpdatePostResponse,
                     construct_type(
-                        type_=CommandReceipt,  # type: ignore
+                        type_=UpdatePostResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -856,8 +898,30 @@ class RawPostsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -886,7 +950,7 @@ class RawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Optional[GetPostsResponse]]:
         """
-        Returns every post in the workspace with its status and targets.
+        Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 
         Parameters
         ----------
@@ -1257,8 +1321,30 @@ class AsyncRawPostsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1316,9 +1402,9 @@ class AsyncRawPostsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1360,9 +1446,9 @@ class AsyncRawPostsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1371,9 +1457,9 @@ class AsyncRawPostsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1442,9 +1528,9 @@ class AsyncRawPostsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1486,9 +1572,9 @@ class AsyncRawPostsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1497,9 +1583,9 @@ class AsyncRawPostsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1522,7 +1608,7 @@ class AsyncRawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CommandReceipt]:
         """
-        Approves a post, or sends it back to draft with a comment.
+        Approves a post, or sends it back to draft with a comment. Send the `revision` you reviewed. If the post changed since, the call returns `PostContentChanged`.
 
         Parameters
         ----------
@@ -1582,6 +1668,17 @@ class AsyncRawPostsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1680,6 +1777,17 @@ class AsyncRawPostsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1814,9 +1922,9 @@ class AsyncRawPostsClient:
         command_id: typing.Optional[str] = OMIT,
         consistency: typing.Optional[ConsistencyMode] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[CommandReceipt]:
+    ) -> AsyncHttpResponse[UpdatePostResponse]:
         """
-        Replaces a post's text, media, and targets. A scheduled or approved post goes back to draft.
+        Replaces a post's text, media, and targets, and returns its new `revision`. A scheduled or approved post goes back to draft.
 
         Parameters
         ----------
@@ -1834,7 +1942,7 @@ class AsyncRawPostsClient:
 
         Returns
         -------
-        AsyncHttpResponse[CommandReceipt]
+        AsyncHttpResponse[UpdatePostResponse]
             Command accepted and committed to the event log.
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -1856,9 +1964,9 @@ class AsyncRawPostsClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    CommandReceipt,
+                    UpdatePostResponse,
                     construct_type(
-                        type_=CommandReceipt,  # type: ignore
+                        type_=UpdatePostResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1885,8 +1993,30 @@ class AsyncRawPostsClient:
                         ),
                     ),
                 )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 422:
                 raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1915,7 +2045,7 @@ class AsyncRawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Optional[GetPostsResponse]]:
         """
-        Returns every post in the workspace with its status and targets.
+        Returns the workspace's posts with their status and targets. In a workspace with a lot of text, the oldest published and cancelled posts come without `parts`, and then no longer at all.
 
         Parameters
         ----------

@@ -175,10 +175,7 @@ def test_billing_get_usage_throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.billing.get_usage()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/usage", None, 1)
 
 
@@ -225,10 +222,7 @@ def test_billing_get_usage_throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.billing.get_usage()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/usage", None, 1)
 
 
@@ -239,10 +233,7 @@ def test_billing_get_usage_throws_service_unavailable_error() -> None:
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.billing.get_usage()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/usage", None, 1)
 
 

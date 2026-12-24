@@ -26,12 +26,10 @@ from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..requests.connect_social_account_input import ConnectSocialAccountInputParams
 from ..requests.create_connect_link_input import CreateConnectLinkInputParams
 from ..requests.disconnect_social_account_input import DisconnectSocialAccountInputParams
+from ..requests.resume_social_account_input import ResumeSocialAccountInputParams
 from ..requests.revoke_connect_link_input import RevokeConnectLinkInputParams
 from ..requests.set_x_analytics_opt_in_input import SetXAnalyticsOptInInputParams
-from ..types.api_bad_request_error_encoded import ApiBadRequestErrorEncoded
-from ..types.api_conflict_error_encoded import ApiConflictErrorEncoded
 from ..types.api_not_found_error_encoded import ApiNotFoundErrorEncoded
-from ..types.api_service_unavailable_error_encoded import ApiServiceUnavailableErrorEncoded
 from ..types.command_receipt import CommandReceipt
 from ..types.connect_social_account_response import ConnectSocialAccountResponse
 from ..types.consistency_mode import ConsistencyMode
@@ -108,9 +106,9 @@ class RawConnectionsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -152,9 +150,9 @@ class RawConnectionsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -163,9 +161,9 @@ class RawConnectionsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -286,7 +284,7 @@ class RawConnectionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateConnectLinkResponse]:
         """
-        Creates a link where a client can connect their accounts to your workspace without a Peal login.
+        Creates a link where a client can connect their accounts to your workspace without a Peal login. Peal makes the link and returns it once, as `connectUrl`. `expiresAt` can be at most 30 days away.
 
         Parameters
         ----------
@@ -333,6 +331,17 @@ class RawConnectionsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -346,6 +355,17 @@ class RawConnectionsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -413,6 +433,104 @@ class RawConnectionsClient:
                 "consistency": consistency,
                 "input": convert_and_respect_annotation_metadata(
                     object_=input, annotation=DisconnectSocialAccountInputParams, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CommandReceipt,
+                    construct_type(
+                        type_=CommandReceipt,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def resume_social_account(
+        self,
+        *,
+        input: ResumeSocialAccountInputParams,
+        command_id: typing.Optional[str] = OMIT,
+        consistency: typing.Optional[ConsistencyMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CommandReceipt]:
+        """
+        Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+
+        Parameters
+        ----------
+        input : ResumeSocialAccountInputParams
+            The fields for this action.
+
+        command_id : typing.Optional[str]
+            Makes retries safe. Send the same ID with the same input and Peal applies it once.
+
+        consistency : typing.Optional[ConsistencyMode]
+            `strong` waits until lists include this change. `eventual` returns right away.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CommandReceipt]
+            Command accepted and committed to the event log.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v1/ResumeSocialAccount",
+            method="POST",
+            json={
+                "commandId": command_id,
+                "consistency": consistency,
+                "input": convert_and_respect_annotation_metadata(
+                    object_=input, annotation=ResumeSocialAccountInputParams, direction="write"
                 ),
             },
             headers={
@@ -933,9 +1051,9 @@ class AsyncRawConnectionsClient:
                 raise BadRequestError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiBadRequestErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiBadRequestErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -977,9 +1095,9 @@ class AsyncRawConnectionsClient:
                 raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiConflictErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiConflictErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -988,9 +1106,9 @@ class AsyncRawConnectionsClient:
                 raise ServiceUnavailableError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ApiServiceUnavailableErrorEncoded,
+                        typing.Any,
                         construct_type(
-                            type_=ApiServiceUnavailableErrorEncoded,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1111,7 +1229,7 @@ class AsyncRawConnectionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateConnectLinkResponse]:
         """
-        Creates a link where a client can connect their accounts to your workspace without a Peal login.
+        Creates a link where a client can connect their accounts to your workspace without a Peal login. Peal makes the link and returns it once, as `connectUrl`. `expiresAt` can be at most 30 days away.
 
         Parameters
         ----------
@@ -1158,6 +1276,17 @@ class AsyncRawConnectionsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -1171,6 +1300,17 @@ class AsyncRawConnectionsClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1238,6 +1378,104 @@ class AsyncRawConnectionsClient:
                 "consistency": consistency,
                 "input": convert_and_respect_annotation_metadata(
                     object_=input, annotation=DisconnectSocialAccountInputParams, direction="write"
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CommandReceipt,
+                    construct_type(
+                        type_=CommandReceipt,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def resume_social_account(
+        self,
+        *,
+        input: ResumeSocialAccountInputParams,
+        command_id: typing.Optional[str] = OMIT,
+        consistency: typing.Optional[ConsistencyMode] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CommandReceipt]:
+        """
+        Puts a paused account back to work. Accounts are paused when a workspace has more than its plan covers. If the plan has no room, you get a 403. On Scale, each account past 100 costs $1 a month.
+
+        Parameters
+        ----------
+        input : ResumeSocialAccountInputParams
+            The fields for this action.
+
+        command_id : typing.Optional[str]
+            Makes retries safe. Send the same ID with the same input and Peal applies it once.
+
+        consistency : typing.Optional[ConsistencyMode]
+            `strong` waits until lists include this change. `eventual` returns right away.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CommandReceipt]
+            Command accepted and committed to the event log.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v1/ResumeSocialAccount",
+            method="POST",
+            json={
+                "commandId": command_id,
+                "consistency": consistency,
+                "input": convert_and_respect_annotation_metadata(
+                    object_=input, annotation=ResumeSocialAccountInputParams, direction="write"
                 ),
             },
             headers={

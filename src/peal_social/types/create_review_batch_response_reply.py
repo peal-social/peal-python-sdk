@@ -22,6 +22,17 @@ class CreateReviewBatchResponseReply(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    review_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="reviewUrl"),
+        pydantic.Field(
+            alias="reviewUrl", description="The private link to send to the reviewer. Shown only in this reply."
+        ),
+    ] = None
+    """
+    The private link to send to the reviewer. Shown only in this reply.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

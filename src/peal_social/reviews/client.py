@@ -41,7 +41,7 @@ class ReviewsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateReviewBatchResponse:
         """
-        Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
+        Groups up to 100 posts into a review link that a client can open without an account. Peal makes the link and returns it once, as `reviewUrl`. `expiresAt` can be at most 30 days away.
 
         Parameters
         ----------
@@ -77,7 +77,6 @@ class ReviewsClient:
                 "post_ids": ["post_q4_launch"],
                 "review_batch_id": "rev_wk51_northstar",
                 "title": "Week of Dec 15–21",
-                "token_digest": "sha256_demo_review_wk51",
                 "workspace_id": "ws_northstar",
             },
         )
@@ -96,7 +95,7 @@ class ReviewsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
+        Records whether a reviewer approved a post in a batch or asked for changes. Send the `revision` the reviewer saw. If the post changed since, the call returns `PostContentChanged`. The post itself doesn't change.
 
         Parameters
         ----------
@@ -131,6 +130,7 @@ class ReviewsClient:
                 "post_id": "postId",
                 "review_batch_id": "reviewBatchId",
                 "reviewer_name": "reviewerName",
+                "revision": 1,
             },
         )
         """
@@ -260,7 +260,7 @@ class AsyncReviewsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateReviewBatchResponse:
         """
-        Groups posts into a review link that a client can open without an account. You choose the link's secret token and send its SHA-256 hash as `tokenDigest`. The link is `https://app.peal.social/review/` followed by the token.
+        Groups up to 100 posts into a review link that a client can open without an account. Peal makes the link and returns it once, as `reviewUrl`. `expiresAt` can be at most 30 days away.
 
         Parameters
         ----------
@@ -301,7 +301,6 @@ class AsyncReviewsClient:
                     "post_ids": ["post_q4_launch"],
                     "review_batch_id": "rev_wk51_northstar",
                     "title": "Week of Dec 15–21",
-                    "token_digest": "sha256_demo_review_wk51",
                     "workspace_id": "ws_northstar",
                 },
             )
@@ -323,7 +322,7 @@ class AsyncReviewsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommandReceipt:
         """
-        Records whether a reviewer approved a post in a batch or asked for changes. The post itself doesn't change.
+        Records whether a reviewer approved a post in a batch or asked for changes. Send the `revision` the reviewer saw. If the post changed since, the call returns `PostContentChanged`. The post itself doesn't change.
 
         Parameters
         ----------
@@ -363,6 +362,7 @@ class AsyncReviewsClient:
                     "post_id": "postId",
                     "review_batch_id": "reviewBatchId",
                     "reviewer_name": "reviewerName",
+                    "revision": 1,
                 },
             )
 

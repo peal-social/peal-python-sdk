@@ -13,5 +13,12 @@ class ValidatePostResponseParams(typing_extensions.TypedDict):
     """
 
     issues: typing.Sequence[ValidatePostResponseIssuesItemParams]
+    """
+    What would stop the post, at most the first 500.
+    """
+
     valid: bool
     warnings: typing.Sequence[ValidatePostResponseWarningsItemParams]
+    """
+    What to check before publishing, at most the first 500.
+    """

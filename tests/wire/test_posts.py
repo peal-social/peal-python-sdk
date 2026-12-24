@@ -135,9 +135,34 @@ def test_posts_create_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/CreatePost", None, 1)
 
 
+def test_posts_create_throws_conflict_error() -> None:
+    """Test create endpoint error response (ConflictError) with WireMock"""
+    test_id = "posts.create.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.posts.create(
+            input={
+                "idempotency_key": "x",
+                "parts": [
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                ],
+                "post_id": "x",
+                "targets": [
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                ],
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CreatePost", None, 1)
+
+
 def test_posts_create_throws_unprocessable_entity_error() -> None:
     """Test create endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "posts.create.3"
+    test_id = "posts.create.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.posts.create(
@@ -156,6 +181,31 @@ def test_posts_create_throws_unprocessable_entity_error() -> None:
             },
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CreatePost", None, 1)
+
+
+def test_posts_create_throws_service_unavailable_error() -> None:
+    """Test create endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.create.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.create(
+            input={
+                "idempotency_key": "x",
+                "parts": [
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                ],
+                "post_id": "x",
+                "targets": [
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                ],
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/CreatePost", None, 1)
 
@@ -181,10 +231,7 @@ def test_posts_retry_target_throws_bad_request_error() -> None:
             target_id="targetId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/postId/targets/targetId/retry", None, 1)
 
 
@@ -243,10 +290,7 @@ def test_posts_retry_target_throws_conflict_error() -> None:
             target_id="targetId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/postId/targets/targetId/retry", None, 1)
 
 
@@ -260,10 +304,7 @@ def test_posts_retry_target_throws_service_unavailable_error() -> None:
             target_id="targetId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/postId/targets/targetId/retry", None, 1)
 
 
@@ -288,10 +329,7 @@ def test_posts_validate_throws_bad_request_error() -> None:
             targets=[{"platform": "linkedin", "target_id": "x"}, {"platform": "linkedin", "target_id": "x"}],
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/validate", None, 1)
 
 
@@ -350,10 +388,7 @@ def test_posts_validate_throws_conflict_error() -> None:
             targets=[{"platform": "linkedin", "target_id": "x"}, {"platform": "linkedin", "target_id": "x"}],
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/validate", None, 1)
 
 
@@ -367,10 +402,7 @@ def test_posts_validate_throws_service_unavailable_error() -> None:
             targets=[{"platform": "linkedin", "target_id": "x"}, {"platform": "linkedin", "target_id": "x"}],
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/posts/validate", None, 1)
 
 
@@ -384,6 +416,7 @@ def test_posts_review() -> None:
             "decision": "approved",
             "post_id": "postId",
             "reviewer_name": "reviewerName",
+            "revision": 1,
             "workspace_id": "workspaceId",
         },
     )
@@ -396,7 +429,14 @@ def test_posts_review_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.posts.review(
-            input={"comment": None, "decision": "approved", "post_id": "x", "reviewer_name": "x", "workspace_id": "x"},
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "workspace_id": "x",
+            },
         )
     assert exc_info.value.status_code == 401
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -409,20 +449,54 @@ def test_posts_review_throws_forbidden_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.posts.review(
-            input={"comment": None, "decision": "approved", "post_id": "x", "reviewer_name": "x", "workspace_id": "x"},
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "workspace_id": "x",
+            },
         )
     assert exc_info.value.status_code == 403
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ReviewPost", None, 1)
 
 
+def test_posts_review_throws_conflict_error() -> None:
+    """Test review endpoint error response (ConflictError) with WireMock"""
+    test_id = "posts.review.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.posts.review(
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ReviewPost", None, 1)
+
+
 def test_posts_review_throws_unprocessable_entity_error() -> None:
     """Test review endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "posts.review.3"
+    test_id = "posts.review.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.posts.review(
-            input={"comment": None, "decision": "approved", "post_id": "x", "reviewer_name": "x", "workspace_id": "x"},
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "workspace_id": "x",
+            },
         )
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -472,9 +546,22 @@ def test_posts_schedule_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/SchedulePost", None, 1)
 
 
+def test_posts_schedule_throws_conflict_error() -> None:
+    """Test schedule endpoint error response (ConflictError) with WireMock"""
+    test_id = "posts.schedule.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.posts.schedule(
+            input={"post_id": "x", "scheduled_at": "scheduledAt", "time_zone": "timeZone", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/SchedulePost", None, 1)
+
+
 def test_posts_schedule_throws_unprocessable_entity_error() -> None:
     """Test schedule endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "posts.schedule.3"
+    test_id = "posts.schedule.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.posts.schedule(
@@ -597,9 +684,33 @@ def test_posts_update_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/UpdatePost", None, 1)
 
 
+def test_posts_update_throws_conflict_error() -> None:
+    """Test update endpoint error response (ConflictError) with WireMock"""
+    test_id = "posts.update.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.posts.update(
+            input={
+                "parts": [
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                ],
+                "post_id": "x",
+                "targets": [
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                ],
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/UpdatePost", None, 1)
+
+
 def test_posts_update_throws_unprocessable_entity_error() -> None:
     """Test update endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "posts.update.3"
+    test_id = "posts.update.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.posts.update(
@@ -617,6 +728,30 @@ def test_posts_update_throws_unprocessable_entity_error() -> None:
             },
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/UpdatePost", None, 1)
+
+
+def test_posts_update_throws_service_unavailable_error() -> None:
+    """Test update endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.update.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.update(
+            input={
+                "parts": [
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                    {"media_ids": ["mediaIds", "mediaIds"], "text": "text"},
+                ],
+                "post_id": "x",
+                "targets": [
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                    {"platform": "linkedin", "social_account_id": "x", "target_id": "x"},
+                ],
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/UpdatePost", None, 1)
 

@@ -11,7 +11,11 @@ from .workspace_role import WorkspaceRole
 
 
 class InviteMemberInput(UncheckedBaseModel):
-    email: str
+    email: str = pydantic.Field()
+    """
+    One email address, such as `dana@client.example`
+    """
+
     invitation_id: typing_extensions.Annotated[
         str, FieldMetadata(alias="invitationId"), pydantic.Field(alias="invitationId")
     ]

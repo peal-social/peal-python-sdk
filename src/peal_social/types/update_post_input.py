@@ -12,7 +12,11 @@ from .update_post_input_targets_item import UpdatePostInputTargetsItem
 
 
 class UpdatePostInput(UncheckedBaseModel):
-    parts: typing.List[UpdatePostInputPartsItem]
+    parts: typing.List[UpdatePostInputPartsItem] = pydantic.Field()
+    """
+    At most 25 parts. Each has at most 35 files, with at most 5000 characters of alt text for each file.
+    """
+
     post_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="postId"),
@@ -24,7 +28,11 @@ class UpdatePostInput(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
-    targets: typing.List[UpdatePostInputTargetsItem]
+    targets: typing.List[UpdatePostInputTargetsItem] = pydantic.Field()
+    """
+    At most 100 accounts. The `overrideParts` of an account have the same limits as `parts`, and its `firstComment` has at most 65536 characters.
+    """
+
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
     Internal title shown in Peal and on client review links. Never published to a platform. Omit on update to keep the current title; send an empty string to clear it.

@@ -5,6 +5,11 @@ from ..core.serialization import FieldMetadata
 
 
 class RollbackAdChangeInputParams(typing_extensions.TypedDict):
+    ad_account_id: typing_extensions.Annotated[str, FieldMetadata(alias="adAccountId")]
+    """
+    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    """
+
     proposal_id: typing_extensions.Annotated[str, FieldMetadata(alias="proposalId")]
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens

@@ -74,9 +74,28 @@ def test_webhooks_register_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/RegisterWebhookEndpoint", None, 1)
 
 
+def test_webhooks_register_throws_conflict_error() -> None:
+    """Test register endpoint error response (ConflictError) with WireMock"""
+    test_id = "webhooks.register.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.webhooks.register(
+            input={
+                "endpoint_id": "x",
+                "events": ["post.scheduled", "post.scheduled"],
+                "secret": "x",
+                "url": "url",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RegisterWebhookEndpoint", None, 1)
+
+
 def test_webhooks_register_throws_unprocessable_entity_error() -> None:
     """Test register endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "webhooks.register.3"
+    test_id = "webhooks.register.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.webhooks.register(
@@ -163,10 +182,7 @@ def test_webhooks_replay_delivery_throws_bad_request_error() -> None:
             delivery_id="deliveryId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/deliveries/deliveryId/replay", None, 1)
 
 
@@ -225,10 +241,7 @@ def test_webhooks_replay_delivery_throws_conflict_error() -> None:
             delivery_id="deliveryId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/deliveries/deliveryId/replay", None, 1)
 
 
@@ -242,10 +255,7 @@ def test_webhooks_replay_delivery_throws_service_unavailable_error() -> None:
             delivery_id="deliveryId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/deliveries/deliveryId/replay", None, 1)
 
 
@@ -268,10 +278,7 @@ def test_webhooks_send_test_throws_bad_request_error() -> None:
             endpoint_id="endpointId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/test", None, 1)
 
 
@@ -326,10 +333,7 @@ def test_webhooks_send_test_throws_conflict_error() -> None:
             endpoint_id="endpointId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/test", None, 1)
 
 
@@ -342,10 +346,7 @@ def test_webhooks_send_test_throws_service_unavailable_error() -> None:
             endpoint_id="endpointId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/webhooks/endpoints/endpointId/test", None, 1)
 
 
