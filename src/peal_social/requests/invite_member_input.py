@@ -7,6 +7,10 @@ from ..types.workspace_role import WorkspaceRole
 
 class InviteMemberInputParams(typing_extensions.TypedDict):
     email: str
+    """
+    One email address, such as `dana@client.example`
+    """
+
     invitation_id: typing_extensions.Annotated[str, FieldMetadata(alias="invitationId")]
     role: WorkspaceRole
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]

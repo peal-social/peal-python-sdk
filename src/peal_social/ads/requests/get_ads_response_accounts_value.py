@@ -2,6 +2,7 @@
 
 import typing_extensions
 from ...core.serialization import FieldMetadata
+from ...requests.ad_change_limits import AdChangeLimitsParams
 from ...requests.ad_spend_ceiling import AdSpendCeilingParams
 from ...types.ad_account_status import AdAccountStatus
 from ...types.ad_network import AdNetwork
@@ -10,6 +11,9 @@ from ...types.iso4217currency import Iso4217Currency
 
 class GetAdsResponseAccountsValueParams(typing_extensions.TypedDict):
     ceiling: AdSpendCeilingParams
+    change_limits: typing_extensions.NotRequired[
+        typing_extensions.Annotated[AdChangeLimitsParams, FieldMetadata(alias="changeLimits")]
+    ]
     committed_daily_budget_cents: typing_extensions.NotRequired[
         typing_extensions.Annotated[int, FieldMetadata(alias="committedDailyBudgetCents")]
     ]

@@ -13,7 +13,7 @@ class CreateWorkspaceInputParams(typing_extensions.TypedDict):
 
     slug: str
     time_zone: typing_extensions.Annotated[str, FieldMetadata(alias="timeZone")]
-    workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]
+    workspace_id: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]]
     """
-    Opaque identifier using only ASCII letters, digits, underscores, and hyphens
+    Ignored. Peal generates the workspace's id and returns it in `reply.workspaceId`.
     """

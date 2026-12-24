@@ -15,7 +15,6 @@ class CreateReviewBatchInputParams(typing_extensions.TypedDict):
     """
 
     title: str
-    token_digest: typing_extensions.Annotated[str, FieldMetadata(alias="tokenDigest")]
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens

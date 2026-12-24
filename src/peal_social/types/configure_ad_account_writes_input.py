@@ -30,6 +30,19 @@ class ConfigureAdAccountWritesInput(UncheckedBaseModel):
     enable_writes: typing_extensions.Annotated[
         bool, FieldMetadata(alias="enableWrites"), pydantic.Field(alias="enableWrites")
     ]
+    learning_phase_warn_delta_pct: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="learningPhaseWarnDeltaPct"),
+        pydantic.Field(alias="learningPhaseWarnDeltaPct"),
+    ] = None
+    max24h_budget_delta_pct: typing_extensions.Annotated[
+        typing.Optional[int], FieldMetadata(alias="max24hBudgetDeltaPct"), pydantic.Field(alias="max24hBudgetDeltaPct")
+    ] = None
+    max_campaigns_created_per24h: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="maxCampaignsCreatedPer24h"),
+        pydantic.Field(alias="maxCampaignsCreatedPer24h"),
+    ] = None
     monthly_spend_ceiling_cents: typing_extensions.Annotated[
         int, FieldMetadata(alias="monthlySpendCeilingCents"), pydantic.Field(alias="monthlySpendCeilingCents")
     ]

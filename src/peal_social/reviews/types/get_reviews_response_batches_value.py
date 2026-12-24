@@ -11,6 +11,18 @@ from .get_reviews_response_batches_value_status import GetReviewsResponseBatches
 
 
 class GetReviewsResponseBatchesValue(UncheckedBaseModel):
+    answered_revisions: typing_extensions.Annotated[
+        typing.Optional[typing.Dict[str, int]],
+        FieldMetadata(alias="answeredRevisions"),
+        pydantic.Field(
+            alias="answeredRevisions",
+            description="The revision each post had when it was answered, by post id. If the post's revision is now higher, the post changed since and the answer is out of date.",
+        ),
+    ] = None
+    """
+    The revision each post had when it was answered, by post id. If the post's revision is now higher, the post changed since and the answer is out of date.
+    """
+
     decided_count: typing_extensions.Annotated[
         int, FieldMetadata(alias="decidedCount"), pydantic.Field(alias="decidedCount")
     ]

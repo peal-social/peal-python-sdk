@@ -27,10 +27,7 @@ def test_profiles_list__throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.profiles.list()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles", None, 1)
 
 
@@ -77,10 +74,7 @@ def test_profiles_list__throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.profiles.list()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles", None, 1)
 
 
@@ -91,10 +85,7 @@ def test_profiles_list__throws_service_unavailable_error() -> None:
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.profiles.list()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles", None, 1)
 
 
@@ -119,10 +110,7 @@ def test_profiles_create_throws_bad_request_error() -> None:
             external_id="x",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/profiles", None, 1)
 
 
@@ -181,10 +169,7 @@ def test_profiles_create_throws_conflict_error() -> None:
             external_id="x",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/profiles", None, 1)
 
 
@@ -198,10 +183,7 @@ def test_profiles_create_throws_service_unavailable_error() -> None:
             external_id="x",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/profiles", None, 1)
 
 
@@ -224,10 +206,7 @@ def test_profiles_get_throws_bad_request_error() -> None:
             profile_id="profileId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles/profileId", None, 1)
 
 
@@ -282,10 +261,7 @@ def test_profiles_get_throws_conflict_error() -> None:
             profile_id="profileId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles/profileId", None, 1)
 
 
@@ -298,10 +274,7 @@ def test_profiles_get_throws_service_unavailable_error() -> None:
             profile_id="profileId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/profiles/profileId", None, 1)
 
 
@@ -326,10 +299,7 @@ def test_profiles_upsert_by_external_id_throws_bad_request_error() -> None:
             display_name="x",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "PUT", "/v1/profiles/by-external/externalId", None, 1)
 
 
@@ -388,10 +358,7 @@ def test_profiles_upsert_by_external_id_throws_conflict_error() -> None:
             display_name="x",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "PUT", "/v1/profiles/by-external/externalId", None, 1)
 
 
@@ -405,8 +372,5 @@ def test_profiles_upsert_by_external_id_throws_service_unavailable_error() -> No
             display_name="x",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "PUT", "/v1/profiles/by-external/externalId", None, 1)

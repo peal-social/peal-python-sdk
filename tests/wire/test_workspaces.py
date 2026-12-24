@@ -1,7 +1,7 @@
 import pytest
 from .conftest import get_client, verify_request_count
 
-from peal_social import ForbiddenError, UnauthorizedError, UnprocessableEntityError
+from peal_social import ConflictError, ForbiddenError, UnauthorizedError, UnprocessableEntityError
 from peal_social.core.jsonable_encoder import jsonable_encoder
 
 
@@ -108,13 +108,7 @@ def test_workspaces_create() -> None:
     test_id = "workspaces.create.0"
     client = get_client(test_id)
     client.workspaces.create(
-        input={
-            "name": "name",
-            "owner_id": "ownerId",
-            "slug": "slug",
-            "time_zone": "timeZone",
-            "workspace_id": "workspaceId",
-        },
+        input={"name": "name", "owner_id": "ownerId", "slug": "slug", "time_zone": "timeZone"},
     )
     verify_request_count(test_id, "POST", "/v1/CreateWorkspace", None, 1)
 
@@ -125,7 +119,7 @@ def test_workspaces_create_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.workspaces.create(
-            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone", "workspace_id": "x"},
+            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone"},
         )
     assert exc_info.value.status_code == 401
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -138,7 +132,7 @@ def test_workspaces_create_throws_forbidden_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.workspaces.create(
-            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone", "workspace_id": "x"},
+            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone"},
         )
     assert exc_info.value.status_code == 403
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -151,7 +145,7 @@ def test_workspaces_create_throws_unprocessable_entity_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.workspaces.create(
-            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone", "workspace_id": "x"},
+            input={"name": "x", "owner_id": "x", "slug": "slug", "time_zone": "timeZone"},
         )
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -223,7 +217,7 @@ def test_workspaces_invite_member_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.workspaces.invite_member(
-            input={"email": "x", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
+            input={"email": "email", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 401
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -236,20 +230,33 @@ def test_workspaces_invite_member_throws_forbidden_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.workspaces.invite_member(
-            input={"email": "x", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
+            input={"email": "email", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 403
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/InviteMember", None, 1)
 
 
+def test_workspaces_invite_member_throws_conflict_error() -> None:
+    """Test inviteMember endpoint error response (ConflictError) with WireMock"""
+    test_id = "workspaces.invite_member.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.workspaces.invite_member(
+            input={"email": "email", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/InviteMember", None, 1)
+
+
 def test_workspaces_invite_member_throws_unprocessable_entity_error() -> None:
     """Test inviteMember endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "workspaces.invite_member.3"
+    test_id = "workspaces.invite_member.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.workspaces.invite_member(
-            input={"email": "x", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
+            input={"email": "email", "invitation_id": "x", "role": "owner", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -313,9 +320,29 @@ def test_workspaces_issue_api_key_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/IssueApiKey", None, 1)
 
 
+def test_workspaces_issue_api_key_throws_conflict_error() -> None:
+    """Test issueApiKey endpoint error response (ConflictError) with WireMock"""
+    test_id = "workspaces.issue_api_key.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.workspaces.issue_api_key(
+            input={
+                "api_key_id": "x",
+                "digest": "x",
+                "label": "x",
+                "prefix": "x",
+                "scopes": ["workspace:read", "workspace:read"],
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/IssueApiKey", None, 1)
+
+
 def test_workspaces_issue_api_key_throws_unprocessable_entity_error() -> None:
     """Test issueApiKey endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "workspaces.issue_api_key.3"
+    test_id = "workspaces.issue_api_key.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.workspaces.issue_api_key(

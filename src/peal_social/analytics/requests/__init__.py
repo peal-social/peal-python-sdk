@@ -9,10 +9,14 @@ if typing.TYPE_CHECKING:
     from .get_analytics_response import GetAnalyticsResponseParams
     from .get_analytics_response_organic_posts_value import GetAnalyticsResponseOrganicPostsValueParams
     from .get_delta_analytics_response import GetDeltaAnalyticsResponseParams
+    from .get_organic_analytics_response import GetOrganicAnalyticsResponseParams
+    from .get_organic_analytics_response_organic_posts_value import GetOrganicAnalyticsResponseOrganicPostsValueParams
 _dynamic_imports: typing.Dict[str, str] = {
     "GetAnalyticsResponseOrganicPostsValueParams": ".get_analytics_response_organic_posts_value",
     "GetAnalyticsResponseParams": ".get_analytics_response",
     "GetDeltaAnalyticsResponseParams": ".get_delta_analytics_response",
+    "GetOrganicAnalyticsResponseOrganicPostsValueParams": ".get_organic_analytics_response_organic_posts_value",
+    "GetOrganicAnalyticsResponseParams": ".get_organic_analytics_response",
 }
 
 
@@ -41,4 +45,6 @@ __all__ = [
     "GetAnalyticsResponseOrganicPostsValueParams",
     "GetAnalyticsResponseParams",
     "GetDeltaAnalyticsResponseParams",
+    "GetOrganicAnalyticsResponseOrganicPostsValueParams",
+    "GetOrganicAnalyticsResponseParams",
 ]

@@ -23,7 +23,6 @@ class CreateConnectLinkInputParams(typing_extensions.TypedDict):
     expires_at: typing_extensions.Annotated[str, FieldMetadata(alias="expiresAt")]
     label: str
     max_uses: typing_extensions.Annotated[int, FieldMetadata(alias="maxUses")]
-    token_digest: typing_extensions.Annotated[str, FieldMetadata(alias="tokenDigest")]
     workspace_id: typing_extensions.Annotated[str, FieldMetadata(alias="workspaceId")]
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens

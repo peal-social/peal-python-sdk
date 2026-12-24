@@ -90,6 +90,7 @@ class ProfilesClient:
         external_id : str
 
         metadata : typing.Optional[typing.Dict[str, str]]
+            Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
 
         time_zone : typing.Optional[str]
 
@@ -173,6 +174,7 @@ class ProfilesClient:
         display_name : str
 
         metadata : typing.Optional[typing.Dict[str, str]]
+            Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
 
         time_zone : typing.Optional[str]
 
@@ -291,6 +293,7 @@ class AsyncProfilesClient:
         external_id : str
 
         metadata : typing.Optional[typing.Dict[str, str]]
+            Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
 
         time_zone : typing.Optional[str]
 
@@ -392,6 +395,7 @@ class AsyncProfilesClient:
         display_name : str
 
         metadata : typing.Optional[typing.Dict[str, str]]
+            Your own labels. At most 50 keys of 64 characters, with values of 512 characters.
 
         time_zone : typing.Optional[str]
 

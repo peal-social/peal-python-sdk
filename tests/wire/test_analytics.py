@@ -28,10 +28,7 @@ def test_analytics_list_account_metrics_throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.analytics.list_account_metrics()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/accounts", None, 1)
 
 
@@ -78,10 +75,7 @@ def test_analytics_list_account_metrics_throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.analytics.list_account_metrics()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/accounts", None, 1)
 
 
@@ -92,10 +86,7 @@ def test_analytics_list_account_metrics_throws_service_unavailable_error() -> No
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.analytics.list_account_metrics()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/accounts", None, 1)
 
 
@@ -114,10 +105,7 @@ def test_analytics_list_paid_ad_metrics_throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.analytics.list_paid_ad_metrics()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/ads", None, 1)
 
 
@@ -164,10 +152,7 @@ def test_analytics_list_paid_ad_metrics_throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.analytics.list_paid_ad_metrics()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/ads", None, 1)
 
 
@@ -178,10 +163,7 @@ def test_analytics_list_paid_ad_metrics_throws_service_unavailable_error() -> No
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.analytics.list_paid_ad_metrics()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/ads", None, 1)
 
 
@@ -200,10 +182,7 @@ def test_analytics_get_delta_throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.analytics.get_delta()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/delta", None, 1)
 
 
@@ -250,10 +229,7 @@ def test_analytics_get_delta_throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.analytics.get_delta()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/delta", None, 1)
 
 
@@ -264,10 +240,7 @@ def test_analytics_get_delta_throws_service_unavailable_error() -> None:
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.analytics.get_delta()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/delta", None, 1)
 
 
@@ -286,10 +259,7 @@ def test_analytics_list_post_metrics_throws_bad_request_error() -> None:
     with pytest.raises(BadRequestError) as exc_info:
         client.analytics.list_post_metrics()
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/posts", None, 1)
 
 
@@ -336,10 +306,7 @@ def test_analytics_list_post_metrics_throws_conflict_error() -> None:
     with pytest.raises(ConflictError) as exc_info:
         client.analytics.list_post_metrics()
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/posts", None, 1)
 
 
@@ -350,10 +317,7 @@ def test_analytics_list_post_metrics_throws_service_unavailable_error() -> None:
     with pytest.raises(ServiceUnavailableError) as exc_info:
         client.analytics.list_post_metrics()
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/analytics/posts", None, 1)
 
 
@@ -404,3 +368,52 @@ def test_analytics_get_throws_unprocessable_entity_error() -> None:
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceAnalytics/key", None, 1)
+
+
+def test_analytics_get_organic() -> None:
+    """Test getOrganic endpoint with WireMock"""
+    test_id = "analytics.get_organic.0"
+    client = get_client(test_id)
+    client.analytics.get_organic(
+        key="key",
+    )
+    verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)
+
+
+def test_analytics_get_organic_throws_unauthorized_error() -> None:
+    """Test getOrganic endpoint error response (UnauthorizedError) with WireMock"""
+    test_id = "analytics.get_organic.1"
+    client = get_client(test_id)
+    with pytest.raises(UnauthorizedError) as exc_info:
+        client.analytics.get_organic(
+            key="key",
+        )
+    assert exc_info.value.status_code == 401
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)
+
+
+def test_analytics_get_organic_throws_forbidden_error() -> None:
+    """Test getOrganic endpoint error response (ForbiddenError) with WireMock"""
+    test_id = "analytics.get_organic.2"
+    client = get_client(test_id)
+    with pytest.raises(ForbiddenError) as exc_info:
+        client.analytics.get_organic(
+            key="key",
+        )
+    assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)
+
+
+def test_analytics_get_organic_throws_unprocessable_entity_error() -> None:
+    """Test getOrganic endpoint error response (UnprocessableEntityError) with WireMock"""
+    test_id = "analytics.get_organic.3"
+    client = get_client(test_id)
+    with pytest.raises(UnprocessableEntityError) as exc_info:
+        client.analytics.get_organic(
+            key="key",
+        )
+    assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)

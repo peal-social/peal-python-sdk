@@ -9,3 +9,8 @@ class CreateConnectLinkResponseReplyParams(typing_extensions.TypedDict):
     """
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
+
+    connect_url: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="connectUrl")]]
+    """
+    The private link to send to the client. Shown only in this reply.
+    """

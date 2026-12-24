@@ -48,10 +48,7 @@ def test_ads_propose_change_sheet_throws_bad_request_error() -> None:
             target_ref="x",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ads/change-sheets", None, 1)
 
 
@@ -138,10 +135,7 @@ def test_ads_propose_change_sheet_throws_conflict_error() -> None:
             target_ref="x",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ads/change-sheets", None, 1)
 
 
@@ -162,10 +156,7 @@ def test_ads_propose_change_sheet_throws_service_unavailable_error() -> None:
             target_ref="x",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ads/change-sheets", None, 1)
 
 
@@ -188,10 +179,7 @@ def test_ads_get_change_sheet_throws_bad_request_error() -> None:
             change_sheet_id="changeSheetId",
         )
     assert exc_info.value.status_code == 400
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiBadRequestError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/ads/change-sheets/changeSheetId", None, 1)
 
 
@@ -246,10 +234,7 @@ def test_ads_get_change_sheet_throws_conflict_error() -> None:
             change_sheet_id="changeSheetId",
         )
     assert exc_info.value.status_code == 409
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiConflictError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/ads/change-sheets/changeSheetId", None, 1)
 
 
@@ -262,10 +247,7 @@ def test_ads_get_change_sheet_throws_service_unavailable_error() -> None:
             change_sheet_id="changeSheetId",
         )
     assert exc_info.value.status_code == 503
-    assert jsonable_encoder(exc_info.value.body) == {
-        "_tag": "ApiServiceUnavailableError",
-        "error": {"code": "INVALID_REQUEST", "message": "x", "retryable": True},
-    }
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/ads/change-sheets/changeSheetId", None, 1)
 
 
@@ -278,6 +260,7 @@ def test_ads_approve_change() -> None:
         consistency="strong",
         input={
             "ad_account_id": "ad_meta_northstar",
+            "expected_daily_budget_cents": 12000,
             "proposal_id": "prop_meta_01",
             "remaining_days_in_month": 15,
             "workspace_id": "ws_northstar",
@@ -292,7 +275,7 @@ def test_ads_approve_change_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.ads.approve_change(
-            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "expected_daily_budget_cents": 1, "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 401
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -305,7 +288,7 @@ def test_ads_approve_change_throws_forbidden_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.ads.approve_change(
-            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "expected_daily_budget_cents": 1, "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 403
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -318,7 +301,7 @@ def test_ads_approve_change_throws_unprocessable_entity_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.ads.approve_change(
-            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "expected_daily_budget_cents": 1, "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -458,9 +441,30 @@ def test_ads_connect_account_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ConnectAdAccount", None, 1)
 
 
+def test_ads_connect_account_throws_conflict_error() -> None:
+    """Test connectAccount endpoint error response (ConflictError) with WireMock"""
+    test_id = "ads.connect_account.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.ads.connect_account(
+            input={
+                "ad_account_id": "x",
+                "default_attribution_window": "1d_view_7d_click",
+                "display_name": "x",
+                "external_account_id": "x",
+                "network": "meta",
+                "vault_ref": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ConnectAdAccount", None, 1)
+
+
 def test_ads_connect_account_throws_unprocessable_entity_error() -> None:
     """Test connectAccount endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "ads.connect_account.3"
+    test_id = "ads.connect_account.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.ads.connect_account(
@@ -610,9 +614,37 @@ def test_ads_propose_change_throws_forbidden_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ProposeAdChange", None, 1)
 
 
+def test_ads_propose_change_throws_conflict_error() -> None:
+    """Test proposeChange endpoint error response (ConflictError) with WireMock"""
+    test_id = "ads.propose_change.3"
+    client = get_client(test_id)
+    with pytest.raises(ConflictError) as exc_info:
+        client.ads.propose_change(
+            input={
+                "ad_account_id": "x",
+                "campaign_id": None,
+                "current_value": "currentValue",
+                "estimated_daily_spend_delta_cents": 1,
+                "field": "x",
+                "kind": "pauseCampaign",
+                "linked_post_id": None,
+                "network": "meta",
+                "proposal_id": "x",
+                "proposed_daily_budget_cents": 1,
+                "proposed_value": "proposedValue",
+                "rationale": "x",
+                "target_ref": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 409
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ProposeAdChange", None, 1)
+
+
 def test_ads_propose_change_throws_unprocessable_entity_error() -> None:
     """Test proposeChange endpoint error response (UnprocessableEntityError) with WireMock"""
-    test_id = "ads.propose_change.3"
+    test_id = "ads.propose_change.4"
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.ads.propose_change(
@@ -694,7 +726,7 @@ def test_ads_rollback_change() -> None:
     client.ads.rollback_change(
         command_id="cmd_rollback_prop_meta_01",
         consistency="strong",
-        input={"proposal_id": "prop_meta_01", "workspace_id": "ws_northstar"},
+        input={"ad_account_id": "ad_meta_northstar", "proposal_id": "prop_meta_01", "workspace_id": "ws_northstar"},
     )
     verify_request_count(test_id, "POST", "/v1/RollbackAdChange", None, 1)
 
@@ -705,7 +737,7 @@ def test_ads_rollback_change_throws_unauthorized_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnauthorizedError) as exc_info:
         client.ads.rollback_change(
-            input={"proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 401
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -718,7 +750,7 @@ def test_ads_rollback_change_throws_forbidden_error() -> None:
     client = get_client(test_id)
     with pytest.raises(ForbiddenError) as exc_info:
         client.ads.rollback_change(
-            input={"proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 403
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
@@ -731,7 +763,7 @@ def test_ads_rollback_change_throws_unprocessable_entity_error() -> None:
     client = get_client(test_id)
     with pytest.raises(UnprocessableEntityError) as exc_info:
         client.ads.rollback_change(
-            input={"proposal_id": "x", "workspace_id": "x"},
+            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}

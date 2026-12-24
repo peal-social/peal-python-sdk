@@ -10,11 +10,19 @@ if typing.TYPE_CHECKING:
     from .get_analytics_response_organic_posts_value import GetAnalyticsResponseOrganicPostsValue
     from .get_analytics_response_organic_posts_value_source import GetAnalyticsResponseOrganicPostsValueSource
     from .get_delta_analytics_response import GetDeltaAnalyticsResponse
+    from .get_organic_analytics_response import GetOrganicAnalyticsResponse
+    from .get_organic_analytics_response_organic_posts_value import GetOrganicAnalyticsResponseOrganicPostsValue
+    from .get_organic_analytics_response_organic_posts_value_source import (
+        GetOrganicAnalyticsResponseOrganicPostsValueSource,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "GetAnalyticsResponse": ".get_analytics_response",
     "GetAnalyticsResponseOrganicPostsValue": ".get_analytics_response_organic_posts_value",
     "GetAnalyticsResponseOrganicPostsValueSource": ".get_analytics_response_organic_posts_value_source",
     "GetDeltaAnalyticsResponse": ".get_delta_analytics_response",
+    "GetOrganicAnalyticsResponse": ".get_organic_analytics_response",
+    "GetOrganicAnalyticsResponseOrganicPostsValue": ".get_organic_analytics_response_organic_posts_value",
+    "GetOrganicAnalyticsResponseOrganicPostsValueSource": ".get_organic_analytics_response_organic_posts_value_source",
 }
 
 
@@ -44,4 +52,7 @@ __all__ = [
     "GetAnalyticsResponseOrganicPostsValue",
     "GetAnalyticsResponseOrganicPostsValueSource",
     "GetDeltaAnalyticsResponse",
+    "GetOrganicAnalyticsResponse",
+    "GetOrganicAnalyticsResponseOrganicPostsValue",
+    "GetOrganicAnalyticsResponseOrganicPostsValueSource",
 ]
