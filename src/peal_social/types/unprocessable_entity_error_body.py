@@ -9,12 +9,14 @@ from .empty_post_targets_encoded import EmptyPostTargetsEncoded
 from .media_file_missing_encoded import MediaFileMissingEncoded
 from .post_not_editable_encoded import PostNotEditableEncoded
 from .post_not_found_encoded import PostNotFoundEncoded
+from .post_option_not_sent_encoded import PostOptionNotSentEncoded
 
 UnprocessableEntityErrorBody = typing.Union[
     PostNotFoundEncoded,
     PostNotEditableEncoded,
     EmptyPostPartsEncoded,
     EmptyPostTargetsEncoded,
+    PostOptionNotSentEncoded,
     ConsistencyTimeoutEncoded,
     CommandIdReusedEncoded,
     MediaFileMissingEncoded,

@@ -32,4 +32,9 @@ class GetPostsResponsePostsValueTargetsItemParams(typing_extensions.TypedDict):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    permalink: typing_extensions.NotRequired[str]
+    """
+    Address of the live post on the network.
+    """
+
     status: typing_extensions.NotRequired[GetPostsResponsePostsValueTargetsItemStatus]

@@ -8724,7 +8724,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"billingEnabled\": true,\n  \"byoXAppConfigured\": true,\n  \"cancelAtPeriodEnd\": true,\n  \"closed\": true,\n  \"hasPaymentMethod\": true,\n  \"tier\": \"free\",\n  \"usageMonth\": \"usageMonth\",\n  \"xBillingMode\": \"includedAllowance\",\n  \"xMonthSpendCents\": 1,\n  \"xMonthlyCapCents\": 1,\n  \"xStandardPostsUsed\": 1\n}",
+        "body": "{\n  \"billingEnabled\": true,\n  \"byoXAppConfigured\": true,\n  \"cancelAtPeriodEnd\": true,\n  \"closed\": true,\n  \"hasPaymentMethod\": true,\n  \"paymentOverdue\": true,\n  \"tier\": \"free\",\n  \"usageMonth\": \"usageMonth\",\n  \"xBillingMode\": \"includedAllowance\",\n  \"xMonthSpendCents\": 1,\n  \"xMonthlyCapCents\": 1,\n  \"xStandardPostsUsed\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8763,7 +8763,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"billingEnabled\": true,\n  \"byoXAppConfigured\": true,\n  \"cancelAtPeriodEnd\": true,\n  \"closed\": true,\n  \"hasPaymentMethod\": true,\n  \"tier\": \"free\",\n  \"usageMonth\": \"usageMonth\",\n  \"xBillingMode\": \"includedAllowance\",\n  \"xMonthSpendCents\": 1,\n  \"xMonthlyCapCents\": 1,\n  \"xStandardPostsUsed\": 1\n}",
+        "body": "{\n  \"billingEnabled\": true,\n  \"byoXAppConfigured\": true,\n  \"cancelAtPeriodEnd\": true,\n  \"closed\": true,\n  \"hasPaymentMethod\": true,\n  \"paymentOverdue\": true,\n  \"tier\": \"free\",\n  \"usageMonth\": \"usageMonth\",\n  \"xBillingMode\": \"includedAllowance\",\n  \"xMonthSpendCents\": 1,\n  \"xMonthlyCapCents\": 1,\n  \"xStandardPostsUsed\": 1\n}",
         "headers": {
           "Content-Type": "application/json"
         }
