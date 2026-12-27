@@ -112,6 +112,25 @@ def test_webhooks_register_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/RegisterWebhookEndpoint", None, 1)
 
 
+def test_webhooks_register_throws_service_unavailable_error() -> None:
+    """Test register endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "webhooks.register.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.webhooks.register(
+            input={
+                "endpoint_id": "x",
+                "events": ["post.scheduled", "post.scheduled"],
+                "secret": "x",
+                "url": "url",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RegisterWebhookEndpoint", None, 1)
+
+
 def test_webhooks_revoke() -> None:
     """Test revoke endpoint with WireMock"""
     test_id = "webhooks.revoke.0"
@@ -157,6 +176,19 @@ def test_webhooks_revoke_throws_unprocessable_entity_error() -> None:
             input={"endpoint_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RevokeWebhookEndpoint", None, 1)
+
+
+def test_webhooks_revoke_throws_service_unavailable_error() -> None:
+    """Test revoke endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "webhooks.revoke.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.webhooks.revoke(
+            input={"endpoint_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/RevokeWebhookEndpoint", None, 1)
 
@@ -395,5 +427,18 @@ def test_webhooks_list__throws_unprocessable_entity_error() -> None:
             key="key",
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceWebhooks/key", None, 1)
+
+
+def test_webhooks_list__throws_service_unavailable_error() -> None:
+    """Test list endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "webhooks.list_.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.webhooks.list(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceWebhooks/key", None, 1)

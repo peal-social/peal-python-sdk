@@ -293,9 +293,12 @@ if typing.TYPE_CHECKING:
     from .revoke_webhook_endpoint_input import RevokeWebhookEndpointInput
     from .rollback_ad_change_input import RollbackAdChangeInput
     from .schedule_post_input import SchedulePostInput
+    from .service_unavailable_error_body import ServiceUnavailableErrorBody
     from .set_x_analytics_opt_in_input import SetXAnalyticsOptInInput
     from .share_link_expiry_out_of_range_encoded import ShareLinkExpiryOutOfRangeEncoded
     from .share_link_expiry_out_of_range_encoded_tag import ShareLinkExpiryOutOfRangeEncodedTag
+    from .sign_in_check_unavailable_encoded import SignInCheckUnavailableEncoded
+    from .sign_in_check_unavailable_encoded_tag import SignInCheckUnavailableEncodedTag
     from .social_login_kind import SocialLoginKind
     from .social_platform import SocialPlatform
     from .social_platform_capability import SocialPlatformCapability
@@ -626,9 +629,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RevokeWebhookEndpointInput": ".revoke_webhook_endpoint_input",
     "RollbackAdChangeInput": ".rollback_ad_change_input",
     "SchedulePostInput": ".schedule_post_input",
+    "ServiceUnavailableErrorBody": ".service_unavailable_error_body",
     "SetXAnalyticsOptInInput": ".set_x_analytics_opt_in_input",
     "ShareLinkExpiryOutOfRangeEncoded": ".share_link_expiry_out_of_range_encoded",
     "ShareLinkExpiryOutOfRangeEncodedTag": ".share_link_expiry_out_of_range_encoded_tag",
+    "SignInCheckUnavailableEncoded": ".sign_in_check_unavailable_encoded",
+    "SignInCheckUnavailableEncodedTag": ".sign_in_check_unavailable_encoded_tag",
     "SocialLoginKind": ".social_login_kind",
     "SocialPlatform": ".social_platform",
     "SocialPlatformCapability": ".social_platform_capability",
@@ -983,9 +989,12 @@ __all__ = [
     "RevokeWebhookEndpointInput",
     "RollbackAdChangeInput",
     "SchedulePostInput",
+    "ServiceUnavailableErrorBody",
     "SetXAnalyticsOptInInput",
     "ShareLinkExpiryOutOfRangeEncoded",
     "ShareLinkExpiryOutOfRangeEncodedTag",
+    "SignInCheckUnavailableEncoded",
+    "SignInCheckUnavailableEncodedTag",
     "SocialLoginKind",
     "SocialPlatform",
     "SocialPlatformCapability",
