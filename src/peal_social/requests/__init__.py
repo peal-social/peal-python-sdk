@@ -176,8 +176,10 @@ if typing.TYPE_CHECKING:
     from .revoke_webhook_endpoint_input import RevokeWebhookEndpointInputParams
     from .rollback_ad_change_input import RollbackAdChangeInputParams
     from .schedule_post_input import SchedulePostInputParams
+    from .service_unavailable_error_body import ServiceUnavailableErrorBodyParams
     from .set_x_analytics_opt_in_input import SetXAnalyticsOptInInputParams
     from .share_link_expiry_out_of_range_encoded import ShareLinkExpiryOutOfRangeEncodedParams
+    from .sign_in_check_unavailable_encoded import SignInCheckUnavailableEncodedParams
     from .social_platform_capability import SocialPlatformCapabilityParams
     from .stream_commit import StreamCommitParams
     from .submit_post_for_review_input import SubmitPostForReviewInputParams
@@ -377,8 +379,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RevokeWebhookEndpointInputParams": ".revoke_webhook_endpoint_input",
     "RollbackAdChangeInputParams": ".rollback_ad_change_input",
     "SchedulePostInputParams": ".schedule_post_input",
+    "ServiceUnavailableErrorBodyParams": ".service_unavailable_error_body",
     "SetXAnalyticsOptInInputParams": ".set_x_analytics_opt_in_input",
     "ShareLinkExpiryOutOfRangeEncodedParams": ".share_link_expiry_out_of_range_encoded",
+    "SignInCheckUnavailableEncodedParams": ".sign_in_check_unavailable_encoded",
     "SocialPlatformCapabilityParams": ".social_platform_capability",
     "StreamCommitParams": ".stream_commit",
     "SubmitPostForReviewInputParams": ".submit_post_for_review_input",
@@ -602,8 +606,10 @@ __all__ = [
     "RevokeWebhookEndpointInputParams",
     "RollbackAdChangeInputParams",
     "SchedulePostInputParams",
+    "ServiceUnavailableErrorBodyParams",
     "SetXAnalyticsOptInInputParams",
     "ShareLinkExpiryOutOfRangeEncodedParams",
+    "SignInCheckUnavailableEncodedParams",
     "SocialPlatformCapabilityParams",
     "StreamCommitParams",
     "SubmitPostForReviewInputParams",

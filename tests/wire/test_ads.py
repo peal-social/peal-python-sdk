@@ -308,6 +308,19 @@ def test_ads_approve_change_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ApproveAdChange", None, 1)
 
 
+def test_ads_approve_change_throws_service_unavailable_error() -> None:
+    """Test approveChange endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.approve_change.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.approve_change(
+            input={"ad_account_id": "x", "expected_daily_budget_cents": 1, "proposal_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ApproveAdChange", None, 1)
+
+
 def test_ads_configure_writes() -> None:
     """Test configureWrites endpoint with WireMock"""
     test_id = "ads.configure_writes.0"
@@ -377,6 +390,25 @@ def test_ads_configure_writes_throws_unprocessable_entity_error() -> None:
             },
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ConfigureAdAccountWrites", None, 1)
+
+
+def test_ads_configure_writes_throws_service_unavailable_error() -> None:
+    """Test configureWrites endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.configure_writes.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.configure_writes(
+            input={
+                "ad_account_id": "x",
+                "daily_budget_cap_cents": 1,
+                "enable_writes": True,
+                "monthly_spend_ceiling_cents": 1,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ConfigureAdAccountWrites", None, 1)
 
@@ -483,6 +515,27 @@ def test_ads_connect_account_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ConnectAdAccount", None, 1)
 
 
+def test_ads_connect_account_throws_service_unavailable_error() -> None:
+    """Test connectAccount endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.connect_account.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.connect_account(
+            input={
+                "ad_account_id": "x",
+                "default_attribution_window": "1d_view_7d_click",
+                "display_name": "x",
+                "external_account_id": "x",
+                "network": "meta",
+                "vault_ref": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ConnectAdAccount", None, 1)
+
+
 def test_ads_disconnect_account() -> None:
     """Test disconnectAccount endpoint with WireMock"""
     test_id = "ads.disconnect_account.0"
@@ -528,6 +581,19 @@ def test_ads_disconnect_account_throws_unprocessable_entity_error() -> None:
             input={"ad_account_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/DisconnectAdAccount", None, 1)
+
+
+def test_ads_disconnect_account_throws_service_unavailable_error() -> None:
+    """Test disconnectAccount endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.disconnect_account.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.disconnect_account(
+            input={"ad_account_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/DisconnectAdAccount", None, 1)
 
@@ -670,6 +736,34 @@ def test_ads_propose_change_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ProposeAdChange", None, 1)
 
 
+def test_ads_propose_change_throws_service_unavailable_error() -> None:
+    """Test proposeChange endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.propose_change.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.propose_change(
+            input={
+                "ad_account_id": "x",
+                "campaign_id": None,
+                "current_value": "currentValue",
+                "estimated_daily_spend_delta_cents": 1,
+                "field": "x",
+                "kind": "pauseCampaign",
+                "linked_post_id": None,
+                "network": "meta",
+                "proposal_id": "x",
+                "proposed_daily_budget_cents": 1,
+                "proposed_value": "proposedValue",
+                "rationale": "x",
+                "target_ref": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ProposeAdChange", None, 1)
+
+
 def test_ads_reject_change() -> None:
     """Test rejectChange endpoint with WireMock"""
     test_id = "ads.reject_change.0"
@@ -715,6 +809,19 @@ def test_ads_reject_change_throws_unprocessable_entity_error() -> None:
             input={"proposal_id": "x", "reason": "reason", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RejectAdChange", None, 1)
+
+
+def test_ads_reject_change_throws_service_unavailable_error() -> None:
+    """Test rejectChange endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.reject_change.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.reject_change(
+            input={"proposal_id": "x", "reason": "reason", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/RejectAdChange", None, 1)
 
@@ -770,6 +877,19 @@ def test_ads_rollback_change_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/RollbackAdChange", None, 1)
 
 
+def test_ads_rollback_change_throws_service_unavailable_error() -> None:
+    """Test rollbackChange endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.rollback_change.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.rollback_change(
+            input={"ad_account_id": "x", "proposal_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RollbackAdChange", None, 1)
+
+
 def test_ads_get() -> None:
     """Test get endpoint with WireMock"""
     test_id = "ads.get.0"
@@ -819,6 +939,19 @@ def test_ads_get_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "GET", "/v1/WorkspaceAds/key", None, 1)
 
 
+def test_ads_get_throws_service_unavailable_error() -> None:
+    """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.get.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.ads.get(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceAds/key", None, 1)
+
+
 def test_ads_watch() -> None:
     """Test watch endpoint with WireMock"""
     test_id = "ads.watch.0"
@@ -854,5 +987,19 @@ def test_ads_watch_throws_forbidden_error() -> None:
         ):
             pass
     assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceAds/key/watch", None, 1)
+
+
+def test_ads_watch_throws_service_unavailable_error() -> None:
+    """Test watch endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "ads.watch.3"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        for _ in client.ads.watch(
+            key="key",
+        ):
+            pass
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceAds/key/watch", None, 1)
