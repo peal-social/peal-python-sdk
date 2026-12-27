@@ -49,6 +49,11 @@ class GetPostsResponsePostsValueTargetsItem(UncheckedBaseModel):
     Opaque identifier using only ASCII letters, digits, underscores, and hyphens
     """
 
+    permalink: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Address of the live post on the network.
+    """
+
     status: typing.Optional[GetPostsResponsePostsValueTargetsItemStatus] = None
 
     if IS_PYDANTIC_V2:

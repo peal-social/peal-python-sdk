@@ -14,6 +14,13 @@ class GetEntitlementsBillingResponseParams(typing_extensions.TypedDict):
     cancel_at_period_end: typing_extensions.Annotated[bool, FieldMetadata(alias="cancelAtPeriodEnd")]
     closed: bool
     has_payment_method: typing_extensions.Annotated[bool, FieldMetadata(alias="hasPaymentMethod")]
+    payment_overdue: typing_extensions.NotRequired[
+        typing_extensions.Annotated[bool, FieldMetadata(alias="paymentOverdue")]
+    ]
+    """
+    A renewal payment failed, and Stripe is still trying to collect it.
+    """
+
     tier: PlanTier
     usage_month: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="usageMonth")]]
     """

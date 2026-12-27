@@ -25,6 +25,17 @@ class GetEntitlementsBillingResponse(UncheckedBaseModel):
     has_payment_method: typing_extensions.Annotated[
         bool, FieldMetadata(alias="hasPaymentMethod"), pydantic.Field(alias="hasPaymentMethod")
     ]
+    payment_overdue: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="paymentOverdue"),
+        pydantic.Field(
+            alias="paymentOverdue", description="A renewal payment failed, and Stripe is still trying to collect it."
+        ),
+    ] = None
+    """
+    A renewal payment failed, and Stripe is still trying to collect it.
+    """
+
     tier: PlanTier
     usage_month: typing_extensions.Annotated[
         typing.Optional[str],
