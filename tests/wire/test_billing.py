@@ -62,6 +62,19 @@ def test_billing_cancel_subscription_throws_unprocessable_entity_error() -> None
     verify_request_count(test_id, "POST", "/v1/CancelSubscription", None, 1)
 
 
+def test_billing_cancel_subscription_throws_service_unavailable_error() -> None:
+    """Test cancelSubscription endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "billing.cancel_subscription.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.billing.cancel_subscription(
+            input={"cancel_immediately": True, "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CancelSubscription", None, 1)
+
+
 def test_billing_configure_x_guardrail() -> None:
     """Test configureXGuardrail endpoint with WireMock"""
     test_id = "billing.configure_x_guardrail.0"
@@ -111,6 +124,19 @@ def test_billing_configure_x_guardrail_throws_unprocessable_entity_error() -> No
     verify_request_count(test_id, "POST", "/v1/ConfigureXGuardrail", None, 1)
 
 
+def test_billing_configure_x_guardrail_throws_service_unavailable_error() -> None:
+    """Test configureXGuardrail endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "billing.configure_x_guardrail.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.billing.configure_x_guardrail(
+            input={"mode": "includedAllowance", "monthly_cap_cents": 1, "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ConfigureXGuardrail", None, 1)
+
+
 def test_billing_remove_payment_method() -> None:
     """Test removePaymentMethod endpoint with WireMock"""
     test_id = "billing.remove_payment_method.0"
@@ -156,6 +182,19 @@ def test_billing_remove_payment_method_throws_unprocessable_entity_error() -> No
             input={"workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RemovePaymentMethod", None, 1)
+
+
+def test_billing_remove_payment_method_throws_service_unavailable_error() -> None:
+    """Test removePaymentMethod endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "billing.remove_payment_method.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.billing.remove_payment_method(
+            input={"workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/RemovePaymentMethod", None, 1)
 
@@ -282,5 +321,18 @@ def test_billing_get_entitlements_throws_unprocessable_entity_error() -> None:
             key="key",
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceEntitlements/key", None, 1)
+
+
+def test_billing_get_entitlements_throws_service_unavailable_error() -> None:
+    """Test getEntitlements endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "billing.get_entitlements.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.billing.get_entitlements(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceEntitlements/key", None, 1)

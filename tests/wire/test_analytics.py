@@ -370,6 +370,19 @@ def test_analytics_get_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "GET", "/v1/WorkspaceAnalytics/key", None, 1)
 
 
+def test_analytics_get_throws_service_unavailable_error() -> None:
+    """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "analytics.get.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.analytics.get(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceAnalytics/key", None, 1)
+
+
 def test_analytics_get_organic() -> None:
     """Test getOrganic endpoint with WireMock"""
     test_id = "analytics.get_organic.0"
@@ -415,5 +428,18 @@ def test_analytics_get_organic_throws_unprocessable_entity_error() -> None:
             key="key",
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)
+
+
+def test_analytics_get_organic_throws_service_unavailable_error() -> None:
+    """Test getOrganic endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "analytics.get_organic.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.analytics.get_organic(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceOrganicAnalytics/key", None, 1)
