@@ -168,6 +168,40 @@
       }
     },
     {
+      "id": "ccf2c2df-dc94-4761-b8d4-e3a7b1d5e3c7",
+      "name": "Accept an invitation - default - workspaces.accept_invitation.4",
+      "request": {
+        "urlPathTemplate": "/v1/AcceptInvitation",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.accept_invitation.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ccf2c2df-dc94-4761-b8d4-e3a7b1d5e3c7",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "99999518-7aa5-40d3-bdff-f575fa27bb75",
       "name": "Change a member's role - default",
       "request": {
@@ -323,6 +357,40 @@
         }
       },
       "uuid": "c5f09b3a-69cc-4255-a02c-05c3334e8d3f",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "60d26922-72b8-4b09-9229-b2f8591c9e32",
+      "name": "Change a member's role - default - workspaces.change_member_role.4",
+      "request": {
+        "urlPathTemplate": "/v1/ChangeMemberRole",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.change_member_role.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "60d26922-72b8-4b09-9229-b2f8591c9e32",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -502,6 +570,40 @@
       }
     },
     {
+      "id": "02ea81d8-3360-4d94-9e5f-6485759061ae",
+      "name": "Create a workspace - default - workspaces.create.4",
+      "request": {
+        "urlPathTemplate": "/v1/CreateWorkspace",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.create.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "02ea81d8-3360-4d94-9e5f-6485759061ae",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "f6b4a259-4c8c-4953-b641-31c34959576a",
       "name": "Delete a workspace - default",
       "request": {
@@ -657,6 +759,40 @@
         }
       },
       "uuid": "41cdebb0-1d04-41e7-9282-0e1a727d2454",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d72a5ff9-4ae7-4488-9e07-c086f3f287b3",
+      "name": "Delete a workspace - default - workspaces.erase.4",
+      "request": {
+        "urlPathTemplate": "/v1/EraseWorkspace",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.erase.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d72a5ff9-4ae7-4488-9e07-c086f3f287b3",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -870,6 +1006,40 @@
       }
     },
     {
+      "id": "563af2f7-959f-4f54-acc6-38f1996236d4",
+      "name": "Invite a member - default - workspaces.invite_member.5",
+      "request": {
+        "urlPathTemplate": "/v1/InviteMember",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.invite_member.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "563af2f7-959f-4f54-acc6-38f1996236d4",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "4554e46e-7ccb-49b7-9f92-d03685db0363",
       "name": "Create an API key - default",
       "request": {
@@ -1071,6 +1241,40 @@
       }
     },
     {
+      "id": "f78cfafe-d60f-432f-a344-7354534e8458",
+      "name": "Create an API key - default - workspaces.issue_api_key.5",
+      "request": {
+        "urlPathTemplate": "/v1/IssueApiKey",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.issue_api_key.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f78cfafe-d60f-432f-a344-7354534e8458",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "d224272a-7431-4d85-ba74-faae29e4fe5e",
       "name": "Remove a member - default",
       "request": {
@@ -1226,6 +1430,40 @@
         }
       },
       "uuid": "90e86780-6bd9-46f8-9fa8-799b334b5111",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2b71eaba-1c03-467e-bdd9-49887ba59674",
+      "name": "Remove a member - default - workspaces.remove_member.4",
+      "request": {
+        "urlPathTemplate": "/v1/RemoveMember",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.remove_member.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2b71eaba-1c03-467e-bdd9-49887ba59674",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -1405,6 +1643,40 @@
       }
     },
     {
+      "id": "2324d435-c513-4533-a9e0-7b6b49794a14",
+      "name": "Update a workspace - default - workspaces.rename.4",
+      "request": {
+        "urlPathTemplate": "/v1/RenameWorkspace",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.rename.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2324d435-c513-4533-a9e0-7b6b49794a14",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "1895d119-610b-411d-8613-f55722fac7ef",
       "name": "Revoke an API key - default",
       "request": {
@@ -1572,6 +1844,40 @@
       }
     },
     {
+      "id": "91470ebf-49c1-4892-adc0-4d39f9946d9d",
+      "name": "Revoke an API key - default - workspaces.revoke_api_key.4",
+      "request": {
+        "urlPathTemplate": "/v1/RevokeApiKey",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.revoke_api_key.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "91470ebf-49c1-4892-adc0-4d39f9946d9d",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "e586da37-17de-455d-bd2b-0915f2281929",
       "name": "Revoke an invitation - default",
       "request": {
@@ -1727,6 +2033,40 @@
         }
       },
       "uuid": "f510e734-906d-487d-a5d8-375ddf6d38b5",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f9444a08-08f7-4ba2-a2e3-e81d638916ac",
+      "name": "Revoke an invitation - default - workspaces.revoke_invitation.4",
+      "request": {
+        "urlPathTemplate": "/v1/RevokeInvitation",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.revoke_invitation.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f9444a08-08f7-4ba2-a2e3-e81d638916ac",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -1931,6 +2271,45 @@
       }
     },
     {
+      "id": "c66311dc-147e-4ea0-9f99-65dd9cc1f8ed",
+      "name": "List API keys - default - workspaces.get_keys.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceKeys/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.get_keys.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c66311dc-147e-4ea0-9f99-65dd9cc1f8ed",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "6ec853c0-5d0b-4b02-bb19-702a68fc8f25",
       "name": "List members - default",
       "request": {
@@ -2111,6 +2490,45 @@
         }
       },
       "uuid": "c56a3bf0-3cab-4edf-8832-c19ef905ced0",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "27aa8ce3-ebc3-4811-af78-fb0698d5b657",
+      "name": "List members - default - workspaces.get_members.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceMembers/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "workspaces.get_members.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "27aa8ce3-ebc3-4811-af78-fb0698d5b657",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -2868,6 +3286,40 @@
       }
     },
     {
+      "id": "9b0ca1e9-aca7-41f8-acb6-098453be2b59",
+      "name": "Approve an ad change - default - ads.approve_change.4",
+      "request": {
+        "urlPathTemplate": "/v1/ApproveAdChange",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.approve_change.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9b0ca1e9-aca7-41f8-acb6-098453be2b59",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "28747307-8578-42b2-9661-3314332821bb",
       "name": "Set ad account limits - default",
       "request": {
@@ -3023,6 +3475,40 @@
         }
       },
       "uuid": "9f8cc38a-928a-475c-a01f-17810afe65e7",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "46db5aad-468e-429a-b967-7298f6f7958d",
+      "name": "Set ad account limits - default - ads.configure_writes.4",
+      "request": {
+        "urlPathTemplate": "/v1/ConfigureAdAccountWrites",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.configure_writes.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "46db5aad-468e-429a-b967-7298f6f7958d",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -3236,6 +3722,40 @@
       }
     },
     {
+      "id": "174a974e-cf3e-466c-afc4-eb7ee61c0dd1",
+      "name": "Connect an ad account - default - ads.connect_account.5",
+      "request": {
+        "urlPathTemplate": "/v1/ConnectAdAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.connect_account.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "174a974e-cf3e-466c-afc4-eb7ee61c0dd1",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "eaa527bb-3182-45d5-8485-ca762a688cd2",
       "name": "Disconnect an ad account - default",
       "request": {
@@ -3391,6 +3911,40 @@
         }
       },
       "uuid": "e24b0767-d683-4168-865e-e23c2ae0f64d",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "63bb0a2b-5940-4752-b48f-8e917a035553",
+      "name": "Disconnect an ad account - default - ads.disconnect_account.4",
+      "request": {
+        "urlPathTemplate": "/v1/DisconnectAdAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.disconnect_account.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "63bb0a2b-5940-4752-b48f-8e917a035553",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -3604,6 +4158,40 @@
       }
     },
     {
+      "id": "bf5e4354-028c-4e1d-ac88-0b9771545151",
+      "name": "Propose an ad change - default - ads.propose_change.5",
+      "request": {
+        "urlPathTemplate": "/v1/ProposeAdChange",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.propose_change.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bf5e4354-028c-4e1d-ac88-0b9771545151",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "c93ac033-61ec-449f-a85b-6cf08e66eb24",
       "name": "Reject an ad change - default",
       "request": {
@@ -3771,6 +4359,40 @@
       }
     },
     {
+      "id": "2d28f8ac-1b56-4907-9199-c77e762e3af4",
+      "name": "Reject an ad change - default - ads.reject_change.4",
+      "request": {
+        "urlPathTemplate": "/v1/RejectAdChange",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.reject_change.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2d28f8ac-1b56-4907-9199-c77e762e3af4",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "aa80aaa7-cb4b-40bb-9ac7-2afdbb2e9d5d",
       "name": "Undo an ad change - default",
       "request": {
@@ -3926,6 +4548,40 @@
         }
       },
       "uuid": "1f47bc80-3b88-4b37-b5e5-6b7441223e8e",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2d46e0ec-61fb-46f3-9189-bd57c5d3d9b9",
+      "name": "Undo an ad change - default - ads.rollback_change.4",
+      "request": {
+        "urlPathTemplate": "/v1/RollbackAdChange",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.rollback_change.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2d46e0ec-61fb-46f3-9189-bd57c5d3d9b9",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -4130,6 +4786,45 @@
       }
     },
     {
+      "id": "7508faea-aafe-413d-a3a4-70f75d9ddd4c",
+      "name": "List ad accounts and changes - default - ads.get.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceAds/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.get.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7508faea-aafe-413d-a3a4-70f75d9ddd4c",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "cd5250f4-4347-46fd-81aa-4dbcec6a39d0",
       "name": "Stream ad updates - default",
       "request": {
@@ -4271,6 +4966,45 @@
         }
       },
       "uuid": "cac245a6-c46d-4c99-a9d1-41b87d484f8b",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "cc84c008-b17e-49e3-9f5b-d3a6857117e9",
+      "name": "Stream ad updates - default - ads.watch.3",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceAds/{key}/watch",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "ads.watch.3"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "cc84c008-b17e-49e3-9f5b-d3a6857117e9",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -5583,6 +6317,45 @@
       }
     },
     {
+      "id": "bff2a1e7-b8a1-4326-a2b2-468cb95c4998",
+      "name": "Get workspace analytics - default - analytics.get.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceAnalytics/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "analytics.get.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bff2a1e7-b8a1-4326-a2b2-468cb95c4998",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "781c5b55-5eca-47d9-b17d-11d07a79758d",
       "name": "Get workspace post results - default",
       "request": {
@@ -5775,6 +6548,45 @@
       }
     },
     {
+      "id": "4df5cd3e-3e1a-4399-99c2-9c3df0fe19e0",
+      "name": "Get workspace post results - default - analytics.get_organic.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceOrganicAnalytics/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "analytics.get_organic.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4df5cd3e-3e1a-4399-99c2-9c3df0fe19e0",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "7a59aed6-f8c0-4738-bcdf-ee293ff2ef2d",
       "name": "Cancel a post - default",
       "request": {
@@ -5930,6 +6742,40 @@
         }
       },
       "uuid": "65e6897f-70c0-4352-8763-5f86b6804367",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "bfee1a75-0f8f-4c14-acd5-4e9d30554c4b",
+      "name": "Cancel a post - default - posts.cancel.4",
+      "request": {
+        "urlPathTemplate": "/v1/CancelPost",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.cancel.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bfee1a75-0f8f-4c14-acd5-4e9d30554c4b",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -6980,6 +7826,40 @@
       }
     },
     {
+      "id": "020f29d8-8983-4953-a6d2-e5d381f3422b",
+      "name": "Review a post - default - posts.review.5",
+      "request": {
+        "urlPathTemplate": "/v1/ReviewPost",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.review.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "020f29d8-8983-4953-a6d2-e5d381f3422b",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "c93619ca-a39b-4546-9508-f7f5897f7e06",
       "name": "Schedule a post - default",
       "request": {
@@ -7181,6 +8061,40 @@
       }
     },
     {
+      "id": "0f112778-7f6c-4e6e-baa4-625afd168cde",
+      "name": "Schedule a post - default - posts.schedule.5",
+      "request": {
+        "urlPathTemplate": "/v1/SchedulePost",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.schedule.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0f112778-7f6c-4e6e-baa4-625afd168cde",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "655f528b-6ee2-4d2d-b4ba-84beedd24b21",
       "name": "Send a post for review - default",
       "request": {
@@ -7336,6 +8250,40 @@
         }
       },
       "uuid": "b19c54e4-484b-4618-aac3-260845f57fb8",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "19440515-ab38-4a1e-a768-68cb3f03b292",
+      "name": "Send a post for review - default - posts.submit_for_review.4",
+      "request": {
+        "urlPathTemplate": "/v1/SubmitPostForReview",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.submit_for_review.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "19440515-ab38-4a1e-a768-68cb3f03b292",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -7775,6 +8723,45 @@
       }
     },
     {
+      "id": "7a1d8b8e-62c7-474c-a2ad-e90358a9c964",
+      "name": "List posts - default - posts.get.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspacePosts/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.get.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7a1d8b8e-62c7-474c-a2ad-e90358a9c964",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "cd734c29-f53f-4698-8063-9c3a8ff067cb",
       "name": "Stream post updates - default",
       "request": {
@@ -7916,6 +8903,45 @@
         }
       },
       "uuid": "8cfc88db-88e0-4b5d-a552-2b3965b8e58d",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "66505459-02ae-4f39-9af9-efdbb2b78666",
+      "name": "Stream post updates - default - posts.watch.3",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspacePosts/{key}/watch",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "posts.watch.3"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "66505459-02ae-4f39-9af9-efdbb2b78666",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -8095,6 +9121,40 @@
       }
     },
     {
+      "id": "6ef59254-cc81-4e97-a78e-7fc90fd52d5f",
+      "name": "Cancel the subscription - default - billing.cancel_subscription.4",
+      "request": {
+        "urlPathTemplate": "/v1/CancelSubscription",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "billing.cancel_subscription.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6ef59254-cc81-4e97-a78e-7fc90fd52d5f",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "d7bcd00b-82e9-4729-8bb3-94ed2f21d1a8",
       "name": "Set X spending - default",
       "request": {
@@ -8262,6 +9322,40 @@
       }
     },
     {
+      "id": "509ce87a-f942-4b96-9f87-29ceb235cf52",
+      "name": "Set X spending - default - billing.configure_x_guardrail.4",
+      "request": {
+        "urlPathTemplate": "/v1/ConfigureXGuardrail",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "billing.configure_x_guardrail.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "509ce87a-f942-4b96-9f87-29ceb235cf52",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "7d6fe7d8-0c76-46a2-93f3-406dbea1ef9e",
       "name": "Remove the saved card - default",
       "request": {
@@ -8417,6 +9511,40 @@
         }
       },
       "uuid": "07733f08-0113-4415-a342-fc6b5a3a7ded",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "44d4a572-8c4c-483d-8a75-3d7409fdee70",
+      "name": "Remove the saved card - default - billing.remove_payment_method.4",
+      "request": {
+        "urlPathTemplate": "/v1/RemovePaymentMethod",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "billing.remove_payment_method.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "44d4a572-8c4c-483d-8a75-3d7409fdee70",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -8898,6 +10026,45 @@
       }
     },
     {
+      "id": "6602630a-ef3d-4272-b4b9-d7ba0092b442",
+      "name": "Get plan limits - default - billing.get_entitlements.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceEntitlements/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "billing.get_entitlements.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6602630a-ef3d-4272-b4b9-d7ba0092b442",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "4588afe4-24e0-475d-97e5-f96d7b3443db",
       "name": "Get capabilities - default",
       "request": {
@@ -9132,6 +10299,40 @@
       }
     },
     {
+      "id": "009d291a-c4f5-4ca5-8cde-f4266bfb3e62",
+      "name": "Set queue slots - default - queues.configure_slots.4",
+      "request": {
+        "urlPathTemplate": "/v1/ConfigureQueueSlots",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "queues.configure_slots.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "009d291a-c4f5-4ca5-8cde-f4266bfb3e62",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "78e51ad9-279f-4715-89ad-65214d651913",
       "name": "Get recurring queue slots - default",
       "request": {
@@ -9312,6 +10513,45 @@
         }
       },
       "uuid": "8b838a7d-27d6-431c-a8c9-0d9273f34c78",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a437cd95-8f95-4a17-82f4-287bbcb354ce",
+      "name": "Get recurring queue slots - default - queues.get_slots.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceQueueSlots/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "queues.get_slots.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a437cd95-8f95-4a17-82f4-287bbcb354ce",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -10647,6 +11887,40 @@
       }
     },
     {
+      "id": "674bd2d4-c311-4c82-816a-2bbb16e26269",
+      "name": "Connect a social account - default - connections.connect.4",
+      "request": {
+        "urlPathTemplate": "/v1/ConnectSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.connect.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "674bd2d4-c311-4c82-816a-2bbb16e26269",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "5049d77a-cc14-44ad-8d44-c1ccc6c17128",
       "name": "Create a client connect link - default",
       "request": {
@@ -10882,6 +12156,40 @@
       }
     },
     {
+      "id": "a15730c3-5412-409b-9883-2a534ffafdb1",
+      "name": "Create a client connect link - default - connections.create_connect_link.6",
+      "request": {
+        "urlPathTemplate": "/v1/CreateConnectLink",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.create_connect_link.6"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a15730c3-5412-409b-9883-2a534ffafdb1",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "3eedee08-8e5d-472b-83ec-7259cf68dcc9",
       "name": "Disconnect a social account - default",
       "request": {
@@ -11037,6 +12345,40 @@
         }
       },
       "uuid": "7af7d1b5-8d06-412b-bc0f-9d8479cf821a",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "fbbf97b0-9c01-41ce-92cf-859b24ffd65e",
+      "name": "Disconnect a social account - default - connections.disconnect.4",
+      "request": {
+        "urlPathTemplate": "/v1/DisconnectSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.disconnect.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fbbf97b0-9c01-41ce-92cf-859b24ffd65e",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -11216,6 +12558,40 @@
       }
     },
     {
+      "id": "1d90c8a2-a492-4277-b148-3e1cbf6fc5f8",
+      "name": "Resume a paused account - default - connections.resume_social_account.4",
+      "request": {
+        "urlPathTemplate": "/v1/ResumeSocialAccount",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.resume_social_account.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1d90c8a2-a492-4277-b148-3e1cbf6fc5f8",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "911f2148-1b24-4ebc-a07b-c400e54a6936",
       "name": "Revoke a client connect link - default",
       "request": {
@@ -11383,6 +12759,40 @@
       }
     },
     {
+      "id": "2cf1fc45-2e45-4349-91f4-8f7903356377",
+      "name": "Revoke a client connect link - default - connections.revoke_connect_link.4",
+      "request": {
+        "urlPathTemplate": "/v1/RevokeConnectLink",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.revoke_connect_link.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2cf1fc45-2e45-4349-91f4-8f7903356377",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "066877b0-cba7-4867-bf4a-2d633e82f41d",
       "name": "Turn X analytics on or off - default",
       "request": {
@@ -11538,6 +12948,40 @@
         }
       },
       "uuid": "d25a5b11-1c9e-407c-b7c5-cdc2dfca3524",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0325e49b-09e0-41da-a568-9aaa87f75b97",
+      "name": "Turn X analytics on or off - default - connections.set_x_analytics_opt_in.4",
+      "request": {
+        "urlPathTemplate": "/v1/SetXAnalyticsOptIn",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.set_x_analytics_opt_in.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0325e49b-09e0-41da-a568-9aaa87f75b97",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -11742,6 +13186,45 @@
       }
     },
     {
+      "id": "0da248cc-7f21-4831-b921-8844b740cf53",
+      "name": "List connections - default - connections.get.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceConnections/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.get.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0da248cc-7f21-4831-b921-8844b740cf53",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "6cb474bd-7119-41a8-9fe4-1b1fdf6b4390",
       "name": "Stream connection updates - default",
       "request": {
@@ -11883,6 +13366,45 @@
         }
       },
       "uuid": "b49276a6-940e-4ff3-b8ab-a22350582acc",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f927081c-2e22-4333-8f1f-74f94e5c695b",
+      "name": "Stream connection updates - default - connections.watch.3",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceConnections/{key}/watch",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "connections.watch.3"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f927081c-2e22-4333-8f1f-74f94e5c695b",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -12130,6 +13652,40 @@
       }
     },
     {
+      "id": "dfad44fc-a981-4628-b907-ab4c3bd0d6bf",
+      "name": "Create a review batch - default - reviews.create_batch.6",
+      "request": {
+        "urlPathTemplate": "/v1/CreateReviewBatch",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "reviews.create_batch.6"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "dfad44fc-a981-4628-b907-ab4c3bd0d6bf",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "edb83cb1-bde9-4e06-a446-c0deea26a2d6",
       "name": "Record a review decision - default",
       "request": {
@@ -12331,6 +13887,40 @@
       }
     },
     {
+      "id": "2eabb3a0-0fd8-4590-b9d4-6b8ec154d6a7",
+      "name": "Record a review decision - default - reviews.record_decision.5",
+      "request": {
+        "urlPathTemplate": "/v1/RecordReviewDecision",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "reviews.record_decision.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2eabb3a0-0fd8-4590-b9d4-6b8ec154d6a7",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "e828982c-a1a6-4096-8cbe-cca926681a6a",
       "name": "Revoke a review batch - default",
       "request": {
@@ -12486,6 +14076,40 @@
         }
       },
       "uuid": "144ed3e3-9b49-4653-a935-bafc20c9a9e4",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "00341bab-034e-4c1e-8742-a2081c89b43b",
+      "name": "Revoke a review batch - default - reviews.revoke_batch.4",
+      "request": {
+        "urlPathTemplate": "/v1/RevokeReviewBatch",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "reviews.revoke_batch.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "00341bab-034e-4c1e-8742-a2081c89b43b",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -12690,6 +14314,45 @@
       }
     },
     {
+      "id": "9d00c37b-2f4c-4eca-93c5-cc0e3e3703b8",
+      "name": "List review batches - default - reviews.get.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceReviews/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "reviews.get.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9d00c37b-2f4c-4eca-93c5-cc0e3e3703b8",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "8fab6053-861d-4b2c-b3d7-37b9ea0f719b",
       "name": "Delete media - default",
       "request": {
@@ -12857,6 +14520,40 @@
       }
     },
     {
+      "id": "c5f97140-a717-4e16-9daf-afdf3108ba48",
+      "name": "Delete media - default - media.delete.4",
+      "request": {
+        "urlPathTemplate": "/v1/DeleteMediaAsset",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "media.delete.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c5f97140-a717-4e16-9daf-afdf3108ba48",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "53ebf4d7-f055-4df5-a5ee-0258e491c091",
       "name": "Confirm an upload - default",
       "request": {
@@ -13012,6 +14709,40 @@
         }
       },
       "uuid": "4798acac-a224-463d-a749-cf2e9711aa3c",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d680c09c-b66f-4368-a989-017cb30d10d2",
+      "name": "Confirm an upload - default - media.mark_ready.4",
+      "request": {
+        "urlPathTemplate": "/v1/MarkMediaReady",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "media.mark_ready.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d680c09c-b66f-4368-a989-017cb30d10d2",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -14656,6 +16387,40 @@
       }
     },
     {
+      "id": "8afe4ffa-9901-402b-a42c-3cef48eda0ce",
+      "name": "Reserve a media file - default - media.reserve_upload.4",
+      "request": {
+        "urlPathTemplate": "/v1/ReserveMediaUpload",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "media.reserve_upload.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8afe4ffa-9901-402b-a42c-3cef48eda0ce",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "e53a5d13-c784-4468-8994-632ad3e4013c",
       "name": "List profiles - default",
       "request": {
@@ -16021,6 +17786,40 @@
       }
     },
     {
+      "id": "169c7185-93ec-4edd-a5f7-e4565778911f",
+      "name": "Add a webhook - default - webhooks.register.5",
+      "request": {
+        "urlPathTemplate": "/v1/RegisterWebhookEndpoint",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "webhooks.register.5"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "169c7185-93ec-4edd-a5f7-e4565778911f",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "8b4d3c1f-ea10-446a-90e4-9a4285c4a0d6",
       "name": "Remove a webhook - default",
       "request": {
@@ -16176,6 +17975,40 @@
         }
       },
       "uuid": "8597a3c8-b311-410a-9d60-c4b5df752830",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "460f7ce6-a5d1-42e2-82b0-42a05b10ef2d",
+      "name": "Remove a webhook - default - webhooks.revoke.4",
+      "request": {
+        "urlPathTemplate": "/v1/RevokeWebhookEndpoint",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "webhooks.revoke.4"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "460f7ce6-a5d1-42e2-82b0-42a05b10ef2d",
       "persistent": true,
       "priority": 1,
       "metadata": {
@@ -17020,9 +18853,48 @@
           }
         }
       }
+    },
+    {
+      "id": "bb0e95e5-91d8-4e75-bcc3-a50aacabe79d",
+      "name": "List webhook endpoints - default - webhooks.list_.4",
+      "request": {
+        "urlPathTemplate": "/v1/WorkspaceWebhooks/{key}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          },
+          "X-Test-Id": {
+            "equalTo": "webhooks.list_.4"
+          }
+        },
+        "pathParameters": {
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": "{\n  \"key\": \"value\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bb0e95e5-91d8-4e75-bcc3-a50aacabe79d",
+      "persistent": true,
+      "priority": 1,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     }
   ],
   "meta": {
-    "total": 482
+    "total": 535
   }
 }
