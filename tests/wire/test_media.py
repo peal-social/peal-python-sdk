@@ -62,6 +62,19 @@ def test_media_delete_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/DeleteMediaAsset", None, 1)
 
 
+def test_media_delete_throws_service_unavailable_error() -> None:
+    """Test delete endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "media.delete.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.media.delete(
+            input={"media_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/DeleteMediaAsset", None, 1)
+
+
 def test_media_mark_ready() -> None:
     """Test markReady endpoint with WireMock"""
     test_id = "media.mark_ready.0"
@@ -139,6 +152,27 @@ def test_media_mark_ready_throws_unprocessable_entity_error() -> None:
             },
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/MarkMediaReady", None, 1)
+
+
+def test_media_mark_ready_throws_service_unavailable_error() -> None:
+    """Test markReady endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "media.mark_ready.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.media.mark_ready(
+            input={
+                "byte_size": 1,
+                "duration_ms": None,
+                "height": None,
+                "media_id": "x",
+                "sha256": "x",
+                "width": None,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/MarkMediaReady", None, 1)
 
@@ -700,5 +734,25 @@ def test_media_reserve_upload_throws_unprocessable_entity_error() -> None:
             },
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ReserveMediaUpload", None, 1)
+
+
+def test_media_reserve_upload_throws_service_unavailable_error() -> None:
+    """Test reserveUpload endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "media.reserve_upload.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.media.reserve_upload(
+            input={
+                "byte_size": 1,
+                "content_type": "image/gif",
+                "file_name": "x",
+                "media_id": "x",
+                "storage_key": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/ReserveMediaUpload", None, 1)

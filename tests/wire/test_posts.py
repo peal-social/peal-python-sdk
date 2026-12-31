@@ -62,6 +62,19 @@ def test_posts_cancel_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/CancelPost", None, 1)
 
 
+def test_posts_cancel_throws_service_unavailable_error() -> None:
+    """Test cancel endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.cancel.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.cancel(
+            input={"post_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CancelPost", None, 1)
+
+
 def test_posts_create() -> None:
     """Test create endpoint with WireMock"""
     test_id = "posts.create.0"
@@ -78,7 +91,7 @@ def test_posts_create() -> None:
                 {"platform": "x", "social_account_id": "conn_x_northstar", "target_id": "tgt_x_01"},
                 {"platform": "bluesky", "social_account_id": "conn_bsky_northstar", "target_id": "tgt_bsky_01"},
             ],
-            "title": "Peal V2 Launch Announcement",
+            "title": "Peal Launch Announcement",
             "workspace_id": "ws_northstar",
         },
     )
@@ -503,6 +516,26 @@ def test_posts_review_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/ReviewPost", None, 1)
 
 
+def test_posts_review_throws_service_unavailable_error() -> None:
+    """Test review endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.review.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.review(
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/ReviewPost", None, 1)
+
+
 def test_posts_schedule() -> None:
     """Test schedule endpoint with WireMock"""
     test_id = "posts.schedule.0"
@@ -572,6 +605,19 @@ def test_posts_schedule_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/SchedulePost", None, 1)
 
 
+def test_posts_schedule_throws_service_unavailable_error() -> None:
+    """Test schedule endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.schedule.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.schedule(
+            input={"post_id": "x", "scheduled_at": "scheduledAt", "time_zone": "timeZone", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/SchedulePost", None, 1)
+
+
 def test_posts_submit_for_review() -> None:
     """Test submitForReview endpoint with WireMock"""
     test_id = "posts.submit_for_review.0"
@@ -617,6 +663,19 @@ def test_posts_submit_for_review_throws_unprocessable_entity_error() -> None:
             input={"post_id": "x", "workspace_id": "x"},
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/SubmitPostForReview", None, 1)
+
+
+def test_posts_submit_for_review_throws_service_unavailable_error() -> None:
+    """Test submitForReview endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.submit_for_review.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.submit_for_review(
+            input={"post_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "POST", "/v1/SubmitPostForReview", None, 1)
 
@@ -805,6 +864,19 @@ def test_posts_get_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "GET", "/v1/WorkspacePosts/key", None, 1)
 
 
+def test_posts_get_throws_service_unavailable_error() -> None:
+    """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.get.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.posts.get(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspacePosts/key", None, 1)
+
+
 def test_posts_watch() -> None:
     """Test watch endpoint with WireMock"""
     test_id = "posts.watch.0"
@@ -840,5 +912,19 @@ def test_posts_watch_throws_forbidden_error() -> None:
         ):
             pass
     assert exc_info.value.status_code == 403
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspacePosts/key/watch", None, 1)
+
+
+def test_posts_watch_throws_service_unavailable_error() -> None:
+    """Test watch endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "posts.watch.3"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        for _ in client.posts.watch(
+            key="key",
+        ):
+            pass
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspacePosts/key/watch", None, 1)

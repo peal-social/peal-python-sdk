@@ -1,7 +1,14 @@
 import pytest
 from .conftest import get_client, verify_request_count
 
-from peal_social import BadRequestError, ConflictError, ForbiddenError, UnauthorizedError, UnprocessableEntityError
+from peal_social import (
+    BadRequestError,
+    ConflictError,
+    ForbiddenError,
+    ServiceUnavailableError,
+    UnauthorizedError,
+    UnprocessableEntityError,
+)
 from peal_social.core.jsonable_encoder import jsonable_encoder
 
 
@@ -117,6 +124,25 @@ def test_reviews_create_batch_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/CreateReviewBatch", None, 1)
 
 
+def test_reviews_create_batch_throws_service_unavailable_error() -> None:
+    """Test createBatch endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "reviews.create_batch.6"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.reviews.create_batch(
+            input={
+                "expires_at": "expiresAt",
+                "post_ids": ["postIds", "postIds"],
+                "review_batch_id": "x",
+                "title": "x",
+                "workspace_id": "x",
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/CreateReviewBatch", None, 1)
+
+
 def test_reviews_record_decision() -> None:
     """Test recordDecision endpoint with WireMock"""
     test_id = "reviews.record_decision.0"
@@ -219,6 +245,27 @@ def test_reviews_record_decision_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/RecordReviewDecision", None, 1)
 
 
+def test_reviews_record_decision_throws_service_unavailable_error() -> None:
+    """Test recordDecision endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "reviews.record_decision.5"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.reviews.record_decision(
+            input={
+                "comment": None,
+                "decision": "approved",
+                "post_id": "x",
+                "review_batch_id": "x",
+                "reviewer_name": "x",
+                "revision": 1,
+                "token_digest": None,
+            },
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RecordReviewDecision", None, 1)
+
+
 def test_reviews_revoke_batch() -> None:
     """Test revokeBatch endpoint with WireMock"""
     test_id = "reviews.revoke_batch.0"
@@ -268,6 +315,19 @@ def test_reviews_revoke_batch_throws_unprocessable_entity_error() -> None:
     verify_request_count(test_id, "POST", "/v1/RevokeReviewBatch", None, 1)
 
 
+def test_reviews_revoke_batch_throws_service_unavailable_error() -> None:
+    """Test revokeBatch endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "reviews.revoke_batch.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.reviews.revoke_batch(
+            input={"review_batch_id": "x", "workspace_id": "x"},
+        )
+    assert exc_info.value.status_code == 503
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "POST", "/v1/RevokeReviewBatch", None, 1)
+
+
 def test_reviews_get() -> None:
     """Test get endpoint with WireMock"""
     test_id = "reviews.get.0"
@@ -313,5 +373,18 @@ def test_reviews_get_throws_unprocessable_entity_error() -> None:
             key="key",
         )
     assert exc_info.value.status_code == 422
+    assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
+    verify_request_count(test_id, "GET", "/v1/WorkspaceReviews/key", None, 1)
+
+
+def test_reviews_get_throws_service_unavailable_error() -> None:
+    """Test get endpoint error response (ServiceUnavailableError) with WireMock"""
+    test_id = "reviews.get.4"
+    client = get_client(test_id)
+    with pytest.raises(ServiceUnavailableError) as exc_info:
+        client.reviews.get(
+            key="key",
+        )
+    assert exc_info.value.status_code == 503
     assert jsonable_encoder(exc_info.value.body) == {"key": "value"}
     verify_request_count(test_id, "GET", "/v1/WorkspaceReviews/key", None, 1)
