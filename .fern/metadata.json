@@ -30,10 +30,10 @@
     "timeout_in_seconds": 60,
     "use_typeddict_requests": true
   },
-  "originGitCommit": "a84ba9e872586d60084b5a5117c73dfb555fd451",
+  "originGitCommit": "6aadf6aed59858e199d914e91b5099578e221bb5",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "2.0.0-alpha.3",
+  "requestedVersion": "0.1.0",
   "ciProvider": "github",
-  "sdkVersion": "2.0.0a3"
+  "sdkVersion": "0.1.0"
 }

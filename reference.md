@@ -2972,7 +2972,7 @@ client.posts.create(
                 "target_id": "tgt_bsky_01"
             }
         ],
-        "title": "Peal V2 Launch Announcement",
+        "title": "Peal Launch Announcement",
         "workspace_id": "ws_northstar"
     },
 )
